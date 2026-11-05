@@ -2,7 +2,8 @@
 ^data-raw$
 ^_pkgdown\.yml$
 ^docs$
+^dev$
 ^pkgdown$
 ^\.github$
-^dev$
 ^app\.R$
+^manifest\.json$

@@ -32,11 +32,16 @@ minutes.
 }
 
 \author{
-\strong{Maintainer}: inSileco \email{cloudinfo@insileco.io}
+\strong{Maintainer}: Kevin Cazelles \email{kevin.cazelles@insileco.io}
 
 Authors:
 \itemize{
-  \item inSileco \email{cloudinfo@insileco.io}
+  \item Kevin Cazelles \email{kevin.cazelles@insileco.io}
+}
+
+Other contributors:
+\itemize{
+  \item inSileco [copyright holder, funder]
 }
 
 }

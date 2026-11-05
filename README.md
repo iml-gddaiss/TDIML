@@ -10,8 +10,8 @@ St. Lawrence from the [SLGO ERDDAP server](https://erddap.ogsl.ca/erddap/).
 ## Installation
 
 ```r
-# install.packages("devtools")
-devtools::install("gulfwatch")
+# install.packages("pak")
+pak::pak("inSileco/gulfwatch")
 ```
 
 ## Usage
