@@ -55,5 +55,12 @@ glf_fetch(
   latitude = c(48, 49),
   longitude = c(-63, -62)
 )
+glf_fetch(
+  "chl",
+  c("2026-04-01", "2026-04-21"),
+  stride = 5,
+  latitude = c(48, 49),
+  longitude = c(-63, -62)
+)
 }
 }

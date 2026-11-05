@@ -34,6 +34,13 @@
 #'   latitude = c(48, 49),
 #'   longitude = c(-63, -62)
 #' )
+#' glf_fetch(
+#'   "chl",
+#'   c("2026-04-01", "2026-04-21"),
+#'   stride = 5,
+#'   latitude = c(48, 49),
+#'   longitude = c(-63, -62)
+#' )
 #' }
 glf_fetch <- function(
   variable,
@@ -62,7 +69,11 @@ glf_fetch <- function(
       fmt = "nc"
     )
   )
-  keep_requested(tidy_griddap(out$data, variable), time)
+  # attr(out, "url")
+  # attr(out, "path")
+  # NB out$data is a dataframe
+  tidy_griddap(out$data, variable)  |>
+    keep_requested(time)
 }
 
 
@@ -176,7 +187,8 @@ check_size <- function(cells, max_cells) {
 }
 
 # ERDDAP answers with the closest available date when a requested bound falls
-# in a gap, which can be outside the requested range.
+# in a gap, which can be outside the requested range, keep_requested checks
+# whether the
 keep_requested <- function(data, time) {
   inside <- data$time >= time[1] & data$time <= time[2]
   if (!any(inside)) {

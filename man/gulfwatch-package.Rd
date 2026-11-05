@@ -15,6 +15,22 @@ Download a variable with \code{\link[=glf_fetch]{glf_fetch()}} and map it with \
 \code{glf_plot_map(glf_fetch("sst", "2026-04-22"))} maps sea surface temperature
 for 22 April 2026.
 }
+\section{Options}{
+
+\itemize{
+\item \code{gulfwatch.url}: the URL of the ERDDAP server to query. Defaults to
+\code{"https://erddap.ogsl.ca/erddap/"}. See \code{\link[=glf_server]{glf_server()}}.
+\item \code{gulfwatch.info_max_age}: how long, in seconds, dataset metadata is kept
+in memory before it is downloaded again. Defaults to \code{3600} (one hour).
+Lower it to see newly published dates sooner, or set it to \code{0} to
+download the metadata on every call.
+}
+
+Set them with \code{\link[=options]{options()}}, for example
+\code{options(gulfwatch.info_max_age = 600)} to refresh metadata every ten
+minutes.
+}
+
 \author{
 \strong{Maintainer}: inSileco \email{cloudinfo@insileco.io}
 

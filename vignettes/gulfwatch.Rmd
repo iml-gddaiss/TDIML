@@ -12,19 +12,77 @@ vignette: >
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  eval = identical(Sys.getenv("IN_PKGDOWN"), "true"),
+  eval = TRUE,#identical(Sys.getenv("IN_PKGDOWN"), "true"),
   fig.width = 7,
   fig.height = 5
 )
 ```
 
-gulfwatch downloads daily satellite ocean data for the Estuary and Gulf of
-St. Lawrence. `glf_fetch()` downloads one variable at a time, and
-`glf_datasets()` lists the available variables.
+The `{gulfwatch}` package downloads daily satellite ocean data for the Estuary
+and Gulf of St. Lawrence. It leverages the `{rerddap}` package to retrieve data using the St. Lawrence Global Observatory (SLGO) ERDDAP server. This vignette starts by briefly explaining how to call the server and then walks the user through the `{gulfwatch}` main functions to download datasets and draw maps.
+
+
+
+## Working with SLGO's ERDDAP server
+
+As explained on NOAA website <https://www.ncei.noaa.gov/erddap/index.html>:
+
+> ERDDAP is a data server that gives you a simple, consistent way to download subsets of scientific datasets in common file formats and make graphs and maps.
+
+In a nutshell, an ERDDAP (acronym that stands for Environmental Research Division's Data Access Program) server:
+- serves gridded and tabular data through one interface;
+- allow to download specific slice of data needed (a variable, a time range, a latitude/longitude box);
+- handles the conversion between various formats;
+- publishes metadata.
+
+All of these are done using plain URLs, so it works with any system that performs HTPP requests, including R. Fortunately, there already is an R package that facilitates the interaction with ERDDAP servers: `{rerddap}` (<https://docs.ropensci.org/rerddap/>). `{gulfwatch}` leverages `{rerddap}` to download the data on oceanographic conditions at the surface of the St. Lawrence estuary and gulf (<https://catalogue.ogsl.ca/dataset/ca-cioos_28435c4a-f309-47d1-905c-c89e27a3d3f9>) hosted by the St. Lawrence Global Observatory (SLGO) hosts an ERDDAP server (<https://erddap.ogsl.ca/erddap/index.html>).
+
+There are two main dataset types:
+
+- griddap: gridded data, such as daily satellite maps on a lat/lon grid, see
+https://erddap.ogsl.ca/erddap/griddap/index.html?page=1&itemsPerPage=1000.
+- tabledap: tabular data, such as station or cruise measurements, see https://erddap.ogsl.ca/erddap/tabledap/index.html?page=1&itemsPerPage=1000.
+
+
+Here is how to search datasets using the `{rerddap}` package:
+
+```{r}
+# grids
+rerddap::ed_search(
+     query = "Gulf",
+     which = "griddap",
+     url   = "https://erddap.ogsl.ca/erddap/"
+   )
+# tables
+rerddap::ed_search(
+     query = "Gulf",
+     which = "tabledap",
+     url   = "https://erddap.ogsl.ca/erddap/"
+   )
+```
+
+The `{gulfwatch}` sits on top of  `{rerddap}` to specifically (and easly) download certains datasets from the STGO' ERDDAP.
+
+
+
+
+# Working with gulfwatch
+
+
 
 ```{r}
 library(gulfwatch)
 ```
+
+
+https://erddap.ogsl.ca/erddap/griddap/mpoDailySatelliteDataSst.csv?sst[(last)][(48):10:(48.5)][(-62):10:(-61.5)]
+
+
+```{r}
+glf_datasets()
+```
+
+
 
 ## Download a map
 
