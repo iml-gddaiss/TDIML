@@ -23,28 +23,29 @@ and Gulf of St. Lawrence. It leverages the `{rerddap}` package to retrieve data 
 
 
 
-## Working with SLGO's ERDDAP server
+# Working with SLGO's ERDDAP server
 
-As explained on NOAA website <https://www.ncei.noaa.gov/erddap/index.html>:
+As explained on the NOAA website <https://www.ncei.noaa.gov/erddap/index.html>:
 
 > ERDDAP is a data server that gives you a simple, consistent way to download subsets of scientific datasets in common file formats and make graphs and maps.
 
-In a nutshell, an ERDDAP (acronym that stands for Environmental Research Division's Data Access Program) server:
+In a nutshell, an ERDDAP (Environmental Research Division's Data Access Program) server:
+
 - serves gridded and tabular data through one interface;
-- allow to download specific slice of data needed (a variable, a time range, a latitude/longitude box);
-- handles the conversion between various formats;
+- lets you download only the slice of data you need (a variable, a time range, a latitude/longitude box);
+- handles conversion between various formats;
 - publishes metadata.
 
-All of these are done using plain URLs, so it works with any system that performs HTPP requests, including R. Fortunately, there already is an R package that facilitates the interaction with ERDDAP servers: `{rerddap}` (<https://docs.ropensci.org/rerddap/>). `{gulfwatch}` leverages `{rerddap}` to download the data on oceanographic conditions at the surface of the St. Lawrence estuary and gulf (<https://catalogue.ogsl.ca/dataset/ca-cioos_28435c4a-f309-47d1-905c-c89e27a3d3f9>) hosted by the St. Lawrence Global Observatory (SLGO) hosts an ERDDAP server (<https://erddap.ogsl.ca/erddap/index.html>).
+All of this is done through plain URLs, so it works with any system that can make HTTP requests, including R. Fortunately, there is already an R package that facilitates the interaction with ERDDAP servers: `{rerddap}` (<https://docs.ropensci.org/rerddap/>). `{gulfwatch}` leverages `{rerddap}` to download data on surface oceanographic conditions in the St. Lawrence Estuary and Gulf (<https://catalogue.ogsl.ca/dataset/ca-cioos_28435c4a-f309-47d1-905c-c89e27a3d3f9>), hosted on the ERDDAP server of the St. Lawrence Global Observatory (SLGO) (<https://erddap.ogsl.ca/erddap/index.html>).
 
 There are two main dataset types:
 
-- griddap: gridded data, such as daily satellite maps on a lat/lon grid, see
-https://erddap.ogsl.ca/erddap/griddap/index.html?page=1&itemsPerPage=1000.
-- tabledap: tabular data, such as station or cruise measurements, see https://erddap.ogsl.ca/erddap/tabledap/index.html?page=1&itemsPerPage=1000.
+- griddap: gridded data, such as daily satellite maps on a lat/lon grid; see
+<https://erddap.ogsl.ca/erddap/griddap/index.html?page=1&itemsPerPage=1000>.
+- tabledap: tabular data, such as station or cruise measurements; see <https://erddap.ogsl.ca/erddap/tabledap/index.html?page=1&itemsPerPage=1000>.
 
 
-Here is how to search datasets using the `{rerddap}` package:
+Here is how to search for datasets using the `{rerddap}` package:
 
 ```{r}
 # grids
@@ -61,43 +62,52 @@ rerddap::ed_search(
    )
 ```
 
-The `{gulfwatch}` sits on top of  `{rerddap}` to specifically (and easly) download certains datasets from the STGO' ERDDAP.
+`{gulfwatch}` sits on top of `{rerddap}` to easily download specific datasets from SLGO's ERDDAP server.
 
 
 
 
-# Working with gulfwatch
+# Working with `{gulfwatch}`
 
-
+The rest of the vignette demonstrates how to work with `{gulfwatch}`; we therefore load it now.
 
 ```{r}
 library(gulfwatch)
 ```
 
+A little helper function, `glf_ping()`, checks that the server is up and running:
 
-https://erddap.ogsl.ca/erddap/griddap/mpoDailySatelliteDataSst.csv?sst[(last)][(48):10:(48.5)][(-62):10:(-61.5)]
+```{r}
+glf_ping()
+```
 
+
+## Download a dataset
+
+`{gulfwatch}` was designed to retrieve some---not all---datasets available on SLGO's ERDDAP server. `glf_datasets()` returns a data frame with the available datasets.
 
 ```{r}
 glf_datasets()
 ```
 
+The `variable` column holds the names that can be passed to `glf_fetch()`, which uses `dataset_id` along with other arguments to construct a URL to fetch the desired slice of data.
 
+For instance: `glf_fetch("sst", "2026-04-22")` generates the following URL:
 
-## Download a map
+- <https://erddap.ogsl.ca/erddap/griddap/mpoDailySatelliteDataSst.nc?sst[(2026-04-22):1:(2026-04-22)][(51.90104):1:(45.20313)][(-71.29688):1:(-55.40104)]>
 
-Give `glf_fetch()` a variable and a date to download, here sea surface
-temperature for the whole grid.
+The HTTP request is then sent, and the response is parsed and returned as a data frame.
 
 ```{r}
 sst <- glf_fetch("sst", "2026-04-22")
-sst
+sst |> head()
 ```
 
-The result is a data frame with one row per grid cell. Values are missing where
-clouds or ice hide the surface.
+For the datasets handled, we can further narrow the request: `latitude` and `longitude` select an area, and two dates select a
+period.
 
-## Draw it
+
+## Draw maps
 
 `glf_plot_map()` works with the output of `glf_fetch()`, for any variable.
 
@@ -105,10 +115,7 @@ clouds or ice hide the surface.
 glf_plot_map(sst)
 ```
 
-## Narrow the request
-
-Use `latitude` and `longitude` to select an area, and two dates to select a
-period. Each date is drawn as a facet.
+When there are more than one date, each date is drawn as a facet.
 
 ```{r, fig.width = 10, fig.height = 3.5}
 estuary <- glf_fetch(
@@ -118,4 +125,21 @@ estuary <- glf_fetch(
   longitude = c(-69, -66)
 )
 glf_plot_map(estuary)
+```
+
+
+
+## Caching
+
+For downloaded datasets, `{gulfwatch}` relies on the default caching behavior of `{rerddap}`, i.e. using session-specific temporary files:
+
+```{r}
+rerddap::cache_info()
+```
+
+However, `{gulfwatch}` caches metadata (calls to `rerddap::info()`) for 1 hour. The option `gulfwatch.info_max_age` adjusts this duration:
+
+```{r}
+options(gulfwatch.info_max_age = 600)  # refresh metadata every 10 minutes
+options(gulfwatch.info_max_age = 0)    # never reuse cached metadata
 ```
