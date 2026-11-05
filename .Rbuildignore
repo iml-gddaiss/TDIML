@@ -5,3 +5,5 @@
 ^pkgdown$
 ^STRATEGY\.md$
 ^\.github$
+^dev$
+^app\.R$

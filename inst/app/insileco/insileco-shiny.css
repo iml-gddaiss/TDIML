@@ -1,0 +1,684 @@
+/*
+ * insileco-shiny.css
+ *
+ * inSileco brand for Shiny apps built on Bootstrap 5 (bslib). Load it after
+ * Bootstrap, as an HTML dependency (see references/shiny.md): it overrides Bootstrap's CSS variables and a few component
+ * rules, so it works with any bs_theme(version = 5). Colours, type, and shape
+ * come from references/guidelines.md in the insileco-brand skill.
+ *
+ * Files next to this stylesheet, in the app's www/insileco/:
+ *   fonts/Poppins-{Regular,Italic,SemiBold,SemiBoldItalic}.ttf
+ *   img/insileco-logo-{horizontal,icone}-{bleu,blanc}.svg
+ *   icons/icon-{analysis,people,data,ecology}-{dark,lime,green,blue,white}.svg
+ *
+ * Logo markup (see references/shiny.md for an R helper):
+ *   <span class="insileco-brand">
+ *     <img class="insileco-logo insileco-on-light" src="insileco/img/insileco-logo-horizontal-bleu.svg" alt="inSileco">
+ *     <img class="insileco-logo insileco-on-dark" src="insileco/img/insileco-logo-horizontal-blanc.svg" alt="inSileco">
+ *     <span class="insileco-app-name">App name</span>
+ *   </span>
+ *
+ * Light mode is the Light theme of the guidelines; dark mode
+ * (data-bs-theme="dark") is the Dark theme: dark-800 background, dark-700
+ * surfaces, white text, lime accent. Buttons and links follow the Figma
+ * Theme tokens in references/figma-tokens.json.
+ */
+
+/* ---------- fonts ---------- */
+
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-SemiBoldItalic.ttf") format("truetype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- tokens ---------- */
+
+:root,
+[data-bs-theme="light"] {
+  /* Swatch */
+  --ins-dark-800: #07485e;
+  --ins-dark-800-rgb: 7, 72, 94;
+  --ins-dark-700: #396d7e;
+  --ins-dark-600: #6a919e;
+  --ins-dark-400: #9cb6bf;
+  --ins-dark-200: #cddadf;
+  --ins-light-200: #edf3f7;
+  --ins-light-200-rgb: 237, 243, 247;
+  --ins-yellow-500: #ceee60;
+  --ins-yellow-500-rgb: 206, 238, 96;
+  --ins-yellow-400: #d8f180;
+  --ins-yellow-300: #e2f5a0;
+  --ins-green-500: #67c78e;
+  --ins-blue-500: #a4d8ff;
+  --ins-blue-500-rgb: 164, 216, 255;
+  --ins-blue-400: #b6e0ff;
+  --ins-blue-100: #edf7ff;
+
+  /* Status colours */
+  --ins-success-bg: #defbea;
+  --ins-success: #64a77e;
+  --ins-warning-bg: #ffeed7;
+  --ins-warning: #df9733;
+  --ins-warning-text: #a1673f;
+  --ins-error-bg: #ffe2e8;
+  --ins-error: #923448;
+
+  /* Theme roles: Light */
+  --ins-mark: var(--ins-dark-800);        /* rules and underlines that mark a state */
+  --ins-on-primary: #ffffff;              /* text on a primary fill */
+  --ins-button-2-text: var(--ins-dark-800);
+  --ins-button-2-border: var(--ins-dark-800);
+  --ins-button-2-text-hover: #ffffff;
+  --ins-link-underline: rgba(var(--ins-dark-800-rgb), 0.2);
+  --ins-link-underline-hover: var(--ins-dark-800);
+
+  /* Bootstrap */
+  --bs-font-sans-serif: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
+  --bs-body-color: var(--ins-dark-800);
+  --bs-body-color-rgb: var(--ins-dark-800-rgb);
+  --bs-body-bg: #ffffff;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-emphasis-color: var(--ins-dark-800);
+  --bs-secondary-color: var(--ins-dark-700);
+  --bs-secondary-bg: var(--ins-light-200);
+  --bs-tertiary-color: var(--ins-dark-700);
+  --bs-tertiary-bg: var(--ins-light-200);
+  --bs-heading-color: var(--ins-dark-800);
+  --bs-border-color: rgba(var(--ins-dark-800-rgb), 0.2);
+  --bs-border-color-translucent: rgba(var(--ins-dark-800-rgb), 0.2);
+  --bs-border-radius: 8px;
+  --bs-border-radius-sm: 8px;
+  --bs-border-radius-lg: 16px;
+  --bs-border-radius-xl: 16px;
+  --bs-border-radius-pill: 50rem;
+
+  --bs-primary: var(--ins-dark-800);
+  --bs-primary-rgb: var(--ins-dark-800-rgb);
+  --bs-primary-text-emphasis: var(--ins-dark-800);
+  --bs-primary-bg-subtle: var(--ins-dark-200);
+  --bs-primary-border-subtle: var(--ins-dark-400);
+  --bs-secondary: var(--ins-dark-700);
+  --bs-info: var(--ins-blue-500);
+  --bs-info-rgb: var(--ins-blue-500-rgb);
+  --bs-info-text-emphasis: var(--ins-dark-800);
+  --bs-info-bg-subtle: var(--ins-blue-100);
+  --bs-info-border-subtle: var(--ins-blue-500);
+  --bs-success: var(--ins-success);
+  --bs-success-rgb: 100, 167, 126;
+  --bs-success-text-emphasis: var(--ins-dark-800);
+  --bs-success-bg-subtle: var(--ins-success-bg);
+  --bs-success-border-subtle: var(--ins-success);
+  --bs-warning: var(--ins-warning);
+  --bs-warning-rgb: 223, 151, 51;
+  --bs-warning-text-emphasis: var(--ins-dark-800);
+  --bs-warning-bg-subtle: var(--ins-warning-bg);
+  --bs-warning-border-subtle: var(--ins-warning);
+  --bs-danger: var(--ins-error);
+  --bs-danger-rgb: 146, 52, 72;
+  --bs-danger-text-emphasis: var(--ins-error);
+  --bs-danger-bg-subtle: var(--ins-error-bg);
+  --bs-danger-border-subtle: var(--ins-error);
+  --bs-form-invalid-color: var(--ins-error);
+  --bs-form-invalid-border-color: var(--ins-error);
+
+  --bs-link-color: var(--ins-dark-800);
+  --bs-link-color-rgb: var(--ins-dark-800-rgb);
+  --bs-link-hover-color: var(--ins-dark-800);
+  --bs-link-hover-color-rgb: var(--ins-dark-800-rgb);
+  --bs-focus-ring-color: rgba(var(--ins-dark-800-rgb), 0.25);
+  --bs-highlight-bg: rgba(var(--ins-yellow-500-rgb), 0.5);
+  --bs-highlight-color: var(--ins-dark-800);
+
+  --shiny-spinner-color: var(--bs-primary);
+}
+
+[data-bs-theme="dark"] {
+  /* Theme roles: Dark */
+  --ins-mark: var(--ins-yellow-500);
+  --ins-on-primary: var(--ins-dark-800);
+  --ins-button-2-text: #ffffff;
+  --ins-button-2-border: rgba(255, 255, 255, 0.2);
+  --ins-button-2-text-hover: var(--ins-dark-800);
+  --ins-link-underline: rgba(255, 255, 255, 0.2);
+  --ins-link-underline-hover: var(--ins-yellow-500);
+
+  --bs-body-color: #ffffff;
+  --bs-body-color-rgb: 255, 255, 255;
+  --bs-body-bg: var(--ins-dark-800);
+  --bs-body-bg-rgb: var(--ins-dark-800-rgb);
+  --bs-emphasis-color: #ffffff;
+  --bs-secondary-color: var(--ins-light-200);
+  --bs-secondary-bg: var(--ins-dark-700);
+  --bs-tertiary-color: var(--ins-light-200);
+  --bs-tertiary-bg: rgba(255, 255, 255, 0.06);
+  --bs-heading-color: #ffffff;
+  --bs-border-color: rgba(255, 255, 255, 0.2);
+  --bs-border-color-translucent: rgba(255, 255, 255, 0.2);
+
+  --bs-primary: var(--ins-yellow-500);
+  --bs-primary-rgb: var(--ins-yellow-500-rgb);
+  --bs-primary-text-emphasis: var(--ins-yellow-500);
+  --bs-primary-bg-subtle: var(--ins-dark-700);
+  --bs-primary-border-subtle: rgba(var(--ins-yellow-500-rgb), 0.4);
+  --bs-secondary: var(--ins-light-200);
+  --bs-info-text-emphasis: var(--ins-dark-800);
+  --bs-success-text-emphasis: var(--ins-dark-800);
+  --bs-warning-text-emphasis: var(--ins-dark-800);
+  --bs-danger-text-emphasis: var(--ins-error);
+  --bs-info-bg-subtle: var(--ins-blue-100);
+  --bs-success-bg-subtle: var(--ins-success-bg);
+  --bs-warning-bg-subtle: var(--ins-warning-bg);
+  --bs-danger-bg-subtle: var(--ins-error-bg);
+  /* The error colour does not read on dark-800: invalid borders and icons
+     take the error background instead. */
+  --bs-form-invalid-color: var(--ins-error-bg);
+  --bs-form-invalid-border-color: var(--ins-error-bg);
+
+  --bs-link-color: #ffffff;
+  --bs-link-color-rgb: 255, 255, 255;
+  --bs-link-hover-color: #ffffff;
+  --bs-link-hover-color-rgb: 255, 255, 255;
+  --bs-focus-ring-color: rgba(var(--ins-yellow-500-rgb), 0.35);
+  --bs-highlight-bg: rgba(var(--ins-yellow-500-rgb), 0.35);
+  --bs-highlight-color: #ffffff;
+}
+
+/* ---------- base ---------- */
+
+body {
+  font-family: var(--bs-body-font-family);
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  color: var(--bs-heading-color);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Headings on the Figma scale, one level below the website's, as in
+   documents: h1 is H4, h2 H5, h3 H6 (guidelines, Typography). Below 768 px,
+   the mobile sizes apply. */
+h1, .h1 { font-size: 32px; line-height: 1.1; }
+h2, .h2 { font-size: 24px; line-height: 1.1; }
+h3, .h3 { font-size: 18px; line-height: 1.3; }
+h4, .h4, h5, .h5 { font-size: 16px; line-height: 1.4; letter-spacing: 0; }
+h6, .h6 { font-size: 14px; line-height: 1.4; letter-spacing: 0; }
+
+@media (max-width: 767.98px) {
+  h1, .h1 { font-size: 28px; }
+  h2, .h2 { font-size: 22px; }
+  h3, .h3 { font-size: 16px; }
+}
+
+b, strong, th {
+  font-weight: 600;
+}
+
+/* Links: underlined in the border colour; the underline takes the text
+   colour on hover, and lime in dark mode. */
+a {
+  text-decoration-color: var(--ins-link-underline);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: var(--ins-link-underline-hover);
+}
+
+::selection {
+  background-color: rgba(var(--ins-yellow-500-rgb), 0.6);
+  color: var(--ins-dark-800);
+}
+
+/* ---------- brand / logo ---------- */
+
+.insileco-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.insileco-logo {
+  height: 2rem;
+  width: auto;
+}
+
+.insileco-logo-icon {
+  height: 2rem;
+  width: auto;
+}
+
+/* Brand icons (insileco_icon() in app.R). */
+.insileco-icon {
+  height: 3rem;
+  width: auto;
+}
+
+/* Each logo is in the markup twice; the theme shows one. */
+.insileco-on-dark,
+[data-bs-theme="dark"] .insileco-on-light {
+  display: none;
+}
+
+[data-bs-theme="dark"] .insileco-on-dark {
+  display: inline-block;
+}
+
+.insileco-app-name {
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--ins-mark);
+  font-weight: 600;
+  color: var(--bs-heading-color);
+  line-height: 1.2;
+}
+
+/* ---------- navbar ---------- */
+
+.navbar,
+.bslib-page-navbar > .navbar {
+  --bs-navbar-color: var(--bs-body-color);
+  --bs-navbar-hover-color: var(--bs-body-color);
+  --bs-navbar-active-color: var(--bs-body-color);
+  --bs-navbar-brand-color: var(--bs-heading-color);
+  --bs-navbar-brand-hover-color: var(--bs-heading-color);
+  background-color: var(--bs-body-bg) !important;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.navbar .nav-link {
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+
+.navbar .nav-link.active,
+.navbar .nav-link:hover {
+  border-bottom-color: var(--ins-mark);
+}
+
+/* ---------- buttons ---------- */
+
+/* Buttons follow the Figma Theme tokens (references/figma-tokens.json):
+   primary is lime with dark-800 text and turns dark-800 on hover; secondary
+   has no fill, an outline in the text colour, and fills on hover. */
+
+.btn {
+  --bs-btn-font-weight: 600;
+  --bs-btn-border-radius: var(--bs-border-radius-pill);
+  --bs-btn-padding-x: 1.25rem;
+}
+
+/* Primary: actionButton(class = "btn-primary"), or "btn-accent". Written as
+   .btn.btn-accent, and under [data-bs-theme], to outrank bslib's rules for
+   default buttons. */
+.btn-primary,
+.btn.btn-accent,
+[data-bs-theme] .btn.btn-accent {
+  --bs-btn-color: var(--ins-dark-800);
+  --bs-btn-bg: var(--ins-yellow-500);
+  --bs-btn-border-color: var(--ins-yellow-500);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--ins-dark-800);
+  --bs-btn-hover-border-color: var(--ins-dark-800);
+  --bs-btn-focus-shadow-rgb: var(--ins-yellow-500-rgb);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--ins-dark-800);
+  --bs-btn-active-border-color: var(--ins-dark-800);
+  --bs-btn-disabled-color: var(--ins-dark-800);
+  --bs-btn-disabled-bg: var(--ins-yellow-500);
+  --bs-btn-disabled-border-color: var(--ins-yellow-500);
+}
+
+/* Secondary: a plain actionButton(), or class "btn-outline-primary". bslib
+   draws default buttons with a selector of specificity (0,2,0); this one
+   matches it and loads later. */
+.btn-outline-default,
+.btn.btn-outline-primary,
+.btn-default:not(.btn-primary, .btn-secondary, .btn-info, .btn-success, .btn-danger, .btn-warning, .btn-light, .btn-dark, .btn-link, [class*="btn-outline-"]) {
+  --bs-btn-color: var(--ins-button-2-text);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--ins-button-2-border);
+  --bs-btn-hover-color: var(--ins-button-2-text-hover);
+  --bs-btn-hover-bg: var(--ins-button-2-text);
+  --bs-btn-hover-border-color: var(--ins-button-2-text);
+  --bs-btn-focus-shadow-rgb: var(--bs-body-color-rgb);
+  --bs-btn-active-color: var(--ins-button-2-text-hover);
+  --bs-btn-active-bg: var(--ins-button-2-text);
+  --bs-btn-active-border-color: var(--ins-button-2-text);
+}
+
+[data-bs-theme="dark"] .btn-outline-default,
+[data-bs-theme="dark"] .btn.btn-outline-primary,
+[data-bs-theme="dark"] .btn-default:not(.btn-primary, .btn-secondary, .btn-info, .btn-success, .btn-danger, .btn-warning, .btn-light, .btn-dark, .btn-link, [class*="btn-outline-"]) {
+  --bs-btn-color: var(--ins-button-2-text);
+  --bs-btn-border-color: var(--ins-button-2-border);
+  --bs-btn-hover-color: var(--ins-button-2-text-hover);
+  --bs-btn-hover-bg: var(--ins-button-2-text);
+  --bs-btn-hover-border-color: var(--ins-button-2-text);
+  --bs-btn-active-color: var(--ins-button-2-text-hover);
+  --bs-btn-active-bg: var(--ins-button-2-text);
+  --bs-btn-active-border-color: var(--ins-button-2-text);
+}
+
+.btn-info {
+  --bs-btn-color: var(--ins-dark-800);
+  --bs-btn-bg: var(--ins-blue-500);
+  --bs-btn-border-color: var(--ins-blue-500);
+  --bs-btn-hover-color: var(--ins-dark-800);
+  --bs-btn-hover-bg: var(--ins-blue-400);
+  --bs-btn-hover-border-color: var(--ins-blue-400);
+  --bs-btn-active-color: var(--ins-dark-800);
+  --bs-btn-active-bg: var(--ins-blue-400);
+  --bs-btn-active-border-color: var(--ins-blue-400);
+  --bs-btn-focus-shadow-rgb: var(--ins-blue-500-rgb);
+}
+
+/* Success and warning strong colours are too light for text: the buttons
+   take the status background, a strong border, and dark-800 text. */
+.btn-success {
+  --bs-btn-color: var(--ins-dark-800);
+  --bs-btn-bg: var(--ins-success-bg);
+  --bs-btn-border-color: var(--ins-success);
+  --bs-btn-hover-color: var(--ins-dark-800);
+  --bs-btn-hover-bg: var(--ins-success);
+  --bs-btn-hover-border-color: var(--ins-success);
+  --bs-btn-active-color: var(--ins-dark-800);
+  --bs-btn-active-bg: var(--ins-success);
+  --bs-btn-active-border-color: var(--ins-success);
+  --bs-btn-focus-shadow-rgb: 100, 167, 126;
+}
+
+.btn-warning {
+  --bs-btn-color: var(--ins-dark-800);
+  --bs-btn-bg: var(--ins-warning-bg);
+  --bs-btn-border-color: var(--ins-warning);
+  --bs-btn-hover-color: var(--ins-dark-800);
+  --bs-btn-hover-bg: var(--ins-warning);
+  --bs-btn-hover-border-color: var(--ins-warning);
+  --bs-btn-active-color: var(--ins-dark-800);
+  --bs-btn-active-bg: var(--ins-warning);
+  --bs-btn-active-border-color: var(--ins-warning);
+  --bs-btn-focus-shadow-rgb: 223, 151, 51;
+}
+
+.btn-danger {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--ins-error);
+  --bs-btn-border-color: var(--ins-error);
+  --bs-btn-hover-color: var(--ins-error);
+  --bs-btn-hover-bg: var(--ins-error-bg);
+  --bs-btn-hover-border-color: var(--ins-error);
+  --bs-btn-active-color: var(--ins-error);
+  --bs-btn-active-bg: var(--ins-error-bg);
+  --bs-btn-active-border-color: var(--ins-error);
+  --bs-btn-focus-shadow-rgb: 146, 52, 72;
+}
+
+/* ---------- forms ---------- */
+
+.form-control,
+.form-select,
+.selectize-input {
+  border-radius: var(--bs-border-radius);
+}
+
+.form-control:focus,
+.form-select:focus,
+.selectize-input.focus {
+  border-color: rgba(var(--bs-primary-rgb), 0.6);
+  box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+
+/* Validation (shinyvalidate, Bootstrap's .is-invalid and .invalid-feedback).
+   The message is a status message in both themes: dark-800 text on the
+   error background, with the error colour as a left rule. Bootstrap draws
+   the icon in the input with its own red; these SVGs use the error colour,
+   and the error background in dark mode. */
+.invalid-feedback,
+.shiny-validation-message {
+  margin-top: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  color: var(--ins-dark-800);
+  background-color: var(--ins-error-bg);
+  border-left: 4px solid var(--ins-error);
+  border-radius: var(--bs-border-radius);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid,
+.shiny-input-container.is-invalid .selectize-input {
+  border-color: var(--bs-form-invalid-border-color);
+}
+
+.form-control.is-invalid {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23923448'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23923448' stroke='none'/%3e%3c/svg%3e");
+}
+
+[data-bs-theme="dark"] .form-control.is-invalid {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23ffe2e8'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23ffe2e8' stroke='none'/%3e%3c/svg%3e");
+}
+
+/* The widget rules below start with body: the selectize and ion.rangeSlider
+   stylesheets load after this one. */
+body .form-check-input:checked,
+body .shiny-input-container .checkbox input:checked,
+body .shiny-input-container .checkbox-inline input:checked,
+body .shiny-input-container .radio input:checked,
+body .shiny-input-container .radio-inline input:checked {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+/* On the lime fill of dark mode, the tick and dot are dark-800. */
+[data-bs-theme="dark"] body .form-check-input:checked[type="checkbox"],
+[data-bs-theme="dark"] body .shiny-input-container input:checked[type="checkbox"] {
+  --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%2307485e' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+}
+
+[data-bs-theme="dark"] body .form-check-input:checked[type="radio"],
+[data-bs-theme="dark"] body .shiny-input-container input:checked[type="radio"] {
+  --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%2307485e'/%3e%3c/svg%3e");
+}
+
+.control-label,
+.form-label {
+  font-weight: 600;
+}
+
+/* selectize (selectInput) */
+body .selectize-dropdown .active {
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--bs-body-color);
+}
+
+body .selectize-control.multi .selectize-input > div {
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--bs-body-color);
+  border-radius: var(--bs-border-radius-pill);
+}
+
+/* ion.rangeSlider (sliderInput) */
+body .irs--shiny .irs-bar,
+body .irs--shiny .irs-from,
+body .irs--shiny .irs-to,
+body .irs--shiny .irs-single {
+  background: var(--bs-primary);
+  border-color: var(--bs-primary);
+  color: var(--ins-on-primary);
+}
+
+body .irs--shiny .irs-handle {
+  border-color: var(--bs-primary);
+  background-color: var(--bs-body-bg);
+}
+
+body .irs--shiny .irs-handle.state_hover,
+body .irs--shiny .irs-handle:hover {
+  background-color: var(--bs-primary);
+}
+
+/* fileInput and other progress bars */
+.progress {
+  --bs-progress-bar-bg: var(--bs-primary);
+  --bs-progress-bar-color: var(--ins-on-primary);
+}
+
+/* ---------- cards / bslib ---------- */
+
+.card {
+  --bs-card-border-color: var(--bs-border-color);
+  --bs-card-cap-bg: var(--bs-secondary-bg);
+  --bs-card-border-radius: var(--bs-border-radius-lg);
+  --bs-card-inner-border-radius: calc(var(--bs-border-radius-lg) - 1px);
+}
+
+.card-header {
+  color: var(--bs-heading-color);
+  font-weight: 600;
+}
+
+.bslib-sidebar-layout > .sidebar {
+  background-color: var(--bs-secondary-bg);
+}
+
+.bslib-value-box.bg-primary,
+.bg-primary {
+  background-color: var(--bs-primary) !important;
+  color: var(--ins-on-primary) !important;
+}
+
+.accordion {
+  --bs-accordion-active-color: var(--bs-body-color);
+  --bs-accordion-active-bg: var(--bs-primary-bg-subtle);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+  --bs-accordion-border-radius: var(--bs-border-radius-lg);
+}
+
+/* ---------- alerts ---------- */
+
+.alert {
+  --bs-alert-border-radius: var(--bs-border-radius);
+  border-left-width: 4px;
+}
+
+/* ---------- navs / pagination ---------- */
+
+.nav {
+  --bs-nav-link-color: var(--bs-link-color);
+  --bs-nav-link-hover-color: var(--bs-link-hover-color);
+}
+
+.nav-pills {
+  --bs-nav-pills-border-radius: var(--bs-border-radius-pill);
+  --bs-nav-pills-link-active-bg: var(--bs-primary);
+  --bs-nav-pills-link-active-color: var(--ins-on-primary);
+}
+
+.nav-tabs .nav-link.active {
+  border-top: 3px solid var(--ins-mark);
+  font-weight: 600;
+}
+
+.pagination {
+  --bs-pagination-active-bg: var(--bs-primary);
+  --bs-pagination-active-border-color: var(--bs-primary);
+  --bs-pagination-active-color: var(--ins-on-primary);
+}
+
+/* ---------- tables (incl. DT) ---------- */
+
+.table {
+  --bs-table-color: var(--bs-body-color);
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: rgba(var(--ins-blue-500-rgb), 0.2);
+  --bs-table-striped-bg: rgba(var(--ins-light-200-rgb), 0.7);
+}
+
+[data-bs-theme="dark"] .table {
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.08);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+}
+
+.table > thead th {
+  color: var(--bs-heading-color);
+  border-bottom: 2px solid var(--ins-mark);
+}
+
+/* ---------- shiny notifications / busy state ---------- */
+
+/* Notifications float above the page: the same light card in both themes,
+   with the status colour as a left rule. bslib styles them with a doubled
+   class, .shiny-notification.shiny-notification; these selectors outrank it. */
+body .shiny-notification.shiny-notification {
+  font-family: var(--bs-body-font-family);
+  border-radius: var(--bs-border-radius);
+  border: 1px solid rgba(var(--ins-dark-800-rgb), 0.2);
+  border-left: 6px solid var(--ins-dark-800);
+  background-color: #ffffff;
+  color: var(--ins-dark-800);
+  box-shadow: 0 0.5rem 1.5rem rgba(var(--ins-dark-800-rgb), 0.15);
+  opacity: 1;
+}
+
+body .shiny-notification.shiny-notification-message {
+  border-left-color: var(--ins-blue-500);
+}
+
+body .shiny-notification.shiny-notification-warning {
+  background-color: var(--ins-warning-bg);
+  border-left-color: var(--ins-warning);
+}
+
+body .shiny-notification.shiny-notification-error {
+  background-color: var(--ins-error-bg);
+  border-left-color: var(--ins-error);
+}
+
+body .shiny-notification-close {
+  color: var(--ins-dark-800);
+}
+
+body .shiny-progress .progress-text {
+  background-color: var(--ins-dark-800);
+  color: #ffffff;
+}
+
+/* ---------- footer ---------- */
+
+.insileco-footer {
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+  border-top: 1px solid var(--bs-border-color);
+}

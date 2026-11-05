@@ -7,7 +7,7 @@ Authors@R:
     )
 Description: Downloads daily surface ocean conditions for the Estuary and Gulf
     of St. Lawrence from the ERDDAP server of the St. Lawrence Global
-    Observatory.
+    Observatory, and includes a Shiny application to map them.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Language: en-CA
@@ -16,12 +16,25 @@ Roxygen: list(markdown = TRUE)
 Depends:
     R (>= 4.2.0)
 Imports:
+    bslib,
     cli,
+    config,
     curl,
     ggplot2,
-    rerddap
+    glue,
+    golem,
+    htmltools,
+    leafem,
+    leaflet,
+    logger,
+    rerddap,
+    shiny,
+    terra,
+    viridisLite,
+    yaml
 Suggests:
     knitr,
+    pkgload (>= 1.4.0),
     rmarkdown,
     testthat (>= 3.0.0),
     withr

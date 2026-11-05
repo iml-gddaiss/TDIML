@@ -1,0 +1,22 @@
+default:
+  golem_name: gulfwatch
+  golem_version: 0.0.0.9000
+  app_prod: no
+  # log level threshold (see R/utils_logging.R): DEBUG, INFO, WARN, ERROR
+  log_level: INFO
+  # default map view (and "Reset view"), and default area of the request, in
+  # degrees (WGS84)
+  map_bbox:
+    lng1: -66.5
+    lat1: 46.5
+    lng2: -60.5
+    lat2: 50.5
+  # default date of the request (YYYY-MM-DD)
+  default_date: "2026-04-22"
+
+production:
+  app_prod: yes
+
+dev:
+  golem_wd: !expr golem::pkg_path()
+  log_level: DEBUG

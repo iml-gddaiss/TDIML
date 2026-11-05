@@ -1,0 +1,71 @@
+/*
+ * App-specific rules. Colours and fonts come from insileco/insileco-shiny.css;
+ * the rules below only extend the brand to Leaflet and set layout. They use
+ * the stylesheet's tokens (--ins-*).
+ */
+
+/* ---------- layout ---------- */
+
+/* The map fills the card; keep it usable on small screens. */
+#map {
+    min-height: 400px;
+}
+
+/* ---------- Leaflet ---------- */
+
+/* Controls sit on the map tiles, which stay light in both modes, so they
+   keep a light surface in dark mode too. */
+.leaflet-container {
+    font-family: inherit;
+    color-scheme: light;
+}
+
+.leaflet-bar,
+.leaflet-control-layers,
+.leaflet-touch .leaflet-bar,
+.leaflet-touch .leaflet-control-layers {
+    border: 1px solid rgba(var(--ins-dark-800-rgb), 0.2);
+    border-radius: 8px;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover,
+.leaflet-touch .leaflet-bar a {
+    color: var(--ins-dark-800);
+    background-color: #ffffff;
+    border-bottom-color: rgba(var(--ins-dark-800-rgb), 0.2);
+}
+
+.leaflet-bar a:hover,
+.leaflet-bar a:focus-visible {
+    background-color: var(--ins-light-200);
+}
+
+.leaflet-control-layers,
+.leaflet-control-layers-expanded,
+.leaflet-container .info.legend {
+    color: var(--ins-dark-800);
+    background-color: #ffffff;
+}
+
+.leaflet-control-layers-expanded {
+    padding: 8px 12px;
+}
+
+.leaflet-control-layers input {
+    accent-color: var(--ins-dark-800);
+}
+
+.leaflet-container .info.legend {
+    border-radius: 8px;
+    border: 1px solid rgba(var(--ins-dark-800-rgb), 0.2);
+    box-shadow: none;
+}
+
+.leaflet-container .leaflet-control-attribution {
+    color: var(--ins-dark-700);
+    background-color: rgba(255, 255, 255, 0.85);
+    font-size: 11px;
+}

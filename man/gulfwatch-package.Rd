@@ -6,7 +6,7 @@
 \alias{gulfwatch-package}
 \title{gulfwatch: Access Satellite Ocean Data for the Gulf of St. Lawrence}
 \description{
-Downloads daily surface ocean conditions for the Estuary and Gulf of St. Lawrence from the ERDDAP server of the St. Lawrence Global Observatory.
+Downloads daily surface ocean conditions for the Estuary and Gulf of St. Lawrence from the ERDDAP server of the St. Lawrence Global Observatory, and includes a Shiny application to map them.
 }
 \details{
 Here add details about the package gulfwatch.
