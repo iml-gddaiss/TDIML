@@ -40,6 +40,32 @@ glf_plot_map(estuary)
 | `"sst"`    | Sea surface temperature     |
 | `"wsp"`    | Wind speed                  |
 
+## Shiny app
+
+The package includes a Shiny app, built with
+[golem](https://github.com/ThinkR-open/golem) from the inSileco Shiny
+template, to download a variable for an area and a date or a period, and map
+it:
+
+```r
+gulfwatch::run_app()
+```
+
+During development, use `source("dev/run_dev.R")`. `app.R` is the entry point
+for deployment on Posit Connect.
+
+Settings are in `inst/golem-config.yml`, picked with the `GOLEM_CONFIG_ACTIVE`
+environment variable (`default`, `production`, or `dev`):
+
+| Key            | Description                                                       |
+|----------------|-------------------------------------------------------------------|
+| `log_level`    | Log threshold: `DEBUG`, `INFO`, `WARN`, or `ERROR`.               |
+| `map_bbox`     | Default map view and request area (`lng1`, `lat1`, `lng2`, `lat2`). |
+| `default_date` | Default date of the request.                                      |
+
+The welcome message is in `inst/app/www/static_docs/disclaimer.md`; the
+inSileco brand assets are in `inst/app/insileco/`.
+
 
 ## Data
 
