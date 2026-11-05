@@ -1,0 +1,63 @@
+---
+title: "Get started"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Get started}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+# Code runs only on the website, so that package checks need no server.
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = identical(Sys.getenv("IN_PKGDOWN"), "true"),
+  fig.width = 7,
+  fig.height = 5
+)
+```
+
+gulfwatch downloads daily satellite ocean data for the Estuary and Gulf of
+St. Lawrence. `glf_fetch()` downloads one variable at a time, and
+`glf_datasets()` lists the available variables.
+
+```{r}
+library(gulfwatch)
+```
+
+## Download a map
+
+Give `glf_fetch()` a variable and a date to download, here sea surface
+temperature for the whole grid.
+
+```{r}
+sst <- glf_fetch("sst", "2026-04-22")
+sst
+```
+
+The result is a data frame with one row per grid cell. Values are missing where
+clouds or ice hide the surface.
+
+## Draw it
+
+`glf_plot_map()` works with the output of `glf_fetch()`, for any variable.
+
+```{r}
+glf_plot_map(sst)
+```
+
+## Narrow the request
+
+Use `latitude` and `longitude` to select an area, and two dates to select a
+period. Each date is drawn as a facet.
+
+```{r, fig.width = 10, fig.height = 3.5}
+estuary <- glf_fetch(
+  "chl",
+  c("2026-06-01", "2026-06-03"),
+  latitude = c(48, 49.5),
+  longitude = c(-69, -66)
+)
+glf_plot_map(estuary)
+```
