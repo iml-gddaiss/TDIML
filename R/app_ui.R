@@ -1,0 +1,68 @@
+#' The application user interface
+#'
+#' @param request Internal parameter for `{shiny}`.
+#'
+#' @noRd
+app_ui <- function(request) {
+  tagList(
+    # Leave this function for adding external resources
+    golem_add_external_resources(),
+    # Your application UI logic
+    page_navbar(
+      id = "tabset_main",
+      title = insileco_brand("Gulfwatch"),
+      window_title = "Gulfwatch",
+      # Colours and fonts come from the inSileco stylesheet
+      theme = bs_theme(version = 5),
+      header = insileco_css(),
+      sidebar = sidebar(
+        width = 360,
+        mod_request_ui("request"),
+        hr(),
+        selectInput("date_shown", "Date shown", choices = NULL),
+        uiOutput("data_summary"),
+        actionButton("reset_view", "Reset view", icon = icon("rotate-left"))
+      ),
+      nav_panel(
+        title = "Map",
+        icon = icon("map"),
+        # fills the page body (the nav panel is fillable); see extra.css for
+        # the minimum height on small screens
+        leaflet::leafletOutput("map", height = "100%")
+      ),
+      nav_spacer(),
+      nav_item(input_dark_mode(id = "dark_mode", mode = "light")),
+      footer = tags$footer(
+        class = "insileco-footer container-fluid",
+        "inSileco | Data: St. Lawrence Global Observatory (SLGO)"
+      )
+    )
+  )
+}
+
+#' Add external resources to the application
+#'
+#' This function is internally used to add external
+#' resources inside the Shiny application.
+#'
+#' @importFrom golem add_resource_path activate_js favicon bundle_resources
+#' @noRd
+golem_add_external_resources <- function() {
+  add_resource_path(
+    "www",
+    app_sys("app/www")
+  )
+  # inSileco brand assets (stylesheet, fonts, logos, icons)
+  add_resource_path(
+    "insileco",
+    app_sys("app/insileco")
+  )
+
+  tags$head(
+    favicon(ext = "svg"),
+    bundle_resources(
+      path = app_sys("app/www"),
+      app_title = "Gulfwatch"
+    )
+  )
+}

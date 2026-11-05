@@ -1,0 +1,134 @@
+#' Map helpers
+#'
+#' @description `base_map()` creates the map; `add_data_layer()` draws one
+#' date of the data returned by [glf_fetch()] on it, and `add_request_area()`
+#' the outline of the area requested.
+#'
+#' @noRd
+base_map <- function() {
+  # the height is set by the output (see app_ui()), not by the widget
+  leaflet::leaflet() |>
+    leafem::addMouseCoordinates() |>
+    leaflet::addProviderTiles("Esri.OceanBasemap", group = "Ocean Basemap") |>
+    leaflet::addProviderTiles("OpenStreetMap", group = "OpenStreetMap") |>
+    leaflet::addLayersControl(
+      baseGroups = c("Ocean Basemap", "OpenStreetMap"),
+      overlayGroups = c("Data", "Request area"),
+      position = "bottomleft"
+    ) |>
+    fit_bbox(default_bbox())
+}
+
+# Fit a leaflet map (or proxy) to a bounding box (lng1, lat1, lng2, lat2).
+fit_bbox <- function(map, bbox) {
+  map |>
+    leaflet::fitBounds(
+      lng1 = bbox$lng1,
+      lat1 = bbox$lat1,
+      lng2 = bbox$lng2,
+      lat2 = bbox$lat2
+    )
+}
+
+# Outline of the area requested, in the brand colours (dark-800).
+add_request_area <- function(map, bbox) {
+  map |>
+    leaflet::clearGroup("Request area") |>
+    leaflet::addRectangles(
+      lng1 = bbox$lng1,
+      lat1 = bbox$lat1,
+      lng2 = bbox$lng2,
+      lat2 = bbox$lat2,
+      group = "Request area",
+      color = "#07485e",
+      weight = 2,
+      dashArray = "6,4",
+      fill = FALSE
+    )
+}
+
+# Values of the variable on the scale used for colours: log10 for the
+# variables mapped on a log scale (see glf_datasets()).
+scale_values <- function(x, trans) {
+  if (identical(trans, "log10")) {
+    x[!is.na(x) & x <= 0] <- NA
+    return(log10(x))
+  }
+  x
+}
+
+# Raster of one date of `data` (from glf_fetch()), in WGS84.
+data_to_raster <- function(data, variable, date) {
+  day <- data[data$time == as.Date(date), , drop = FALSE]
+  if (nrow(day) == 0) {
+    return(NULL)
+  }
+  terra::rast(
+    day[, c("longitude", "latitude", variable)],
+    type = "xyz",
+    crs = "EPSG:4326",
+    digits = 4
+  )
+}
+
+# Palette shared by all dates of `data`, so that maps can be compared.
+data_palette <- function(data, variable, trans) {
+  values <- scale_values(data[[variable]], trans)
+  if (all(is.na(values))) {
+    return(NULL)
+  }
+  # widened a little: terra stores values as single precision floats, which
+  # can fall just outside the range of the original values
+  domain <- range(values, na.rm = TRUE)
+  domain <- domain + c(-1, 1) * max(1e-6, 1e-6 * diff(domain))
+  pal <- leaflet::colorNumeric(
+    viridisLite::viridis(256),
+    domain = domain,
+    na.color = "transparent"
+  )
+  attr(pal, "domain") <- domain
+  pal
+}
+
+# Draw one date of `data` on a leaflet map (or proxy), with its legend. Only
+# clears the layer when the date has no data.
+add_data_layer <- function(map, data, spec, date) {
+  map <- map |>
+    leaflet::clearGroup("Data") |>
+    leaflet::removeControl("legend")
+  variable <- spec$variable
+  rst <- data_to_raster(data, variable, date)
+  pal <- data_palette(data, variable, spec$trans)
+  if (is.null(rst) || is.null(pal) || all(is.na(terra::values(rst)))) {
+    return(map)
+  }
+  rst[] <- scale_values(terra::values(rst), spec$trans)
+  back <- if (identical(spec$trans, "log10")) function(x) 10^x else identity
+  map |>
+    leaflet::addRasterImage(
+      rst,
+      colors = pal,
+      opacity = 0.85,
+      group = "Data",
+      method = "ngb",
+      maxBytes = 32 * 1024^2
+    ) |>
+    leaflet::addLegend(
+      pal = pal,
+      values = attr(pal, "domain"),
+      title = sprintf("%s (%s)", spec$long_name, spec$units),
+      position = "topright",
+      layerId = "legend",
+      opacity = 0.85,
+      labFormat = leaflet::labelFormat(transform = back, digits = 2)
+    )
+}
+
+# Share of the cells of a date that have a value, in percent.
+coverage <- function(data, variable, date) {
+  x <- data[[variable]][data$time == as.Date(date)]
+  if (length(x) == 0) {
+    return(0)
+  }
+  round(100 * mean(!is.na(x)), 1)
+}
