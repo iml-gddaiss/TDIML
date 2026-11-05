@@ -1,13 +1,13 @@
 Package: gulfwatch
 Title: Access Satellite Ocean Data for the Gulf of St. Lawrence
-Version: 0.0.0.9000
+Version: 0.0.0.9001
 Authors@R:
     person(
     "inSileco", email = "cloudinfo@insileco.io", role = c("aut", "cre")
     )
 Description: Downloads daily surface ocean conditions for the Estuary and Gulf
     of St. Lawrence from the ERDDAP server of the St. Lawrence Global
-    Observatory
+    Observatory.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Language: en-CA
@@ -19,9 +19,7 @@ Imports:
     cli,
     curl,
     ggplot2,
-    rerddap,
-    tools,
-    utils
+    rerddap
 Suggests:
     knitr,
     rmarkdown,
