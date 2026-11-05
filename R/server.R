@@ -81,6 +81,7 @@ glf_server <- function() {
   getOption("gulfwatch.url", "https://erddap.ogsl.ca/erddap/")
 }
 
+
 # Dataset metadata, kept in memory for `gulfwatch.info_max_age` seconds (one
 # hour by default) so that new dates published by the server show up.
 info_cache <- new.env(parent = emptyenv())

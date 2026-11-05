@@ -97,3 +97,9 @@ test_that("dfo_info() reuses metadata until it is too old", {
   withr::local_options(gulfwatch.info_max_age = 0)
   expect_equal(dfo_info("sst"), 3)
 })
+
+test_that("glf_ping() reports an unreachable server", {
+  withr::local_options(gulfwatch.url = "http://127.0.0.1:9/erddap/")
+  expect_message(up <- glf_ping(timeout = 2), "not responding")
+  expect_false(up)
+})

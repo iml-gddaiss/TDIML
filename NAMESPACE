@@ -2,5 +2,6 @@
 
 export(glf_datasets)
 export(glf_fetch)
+export(glf_ping)
 export(glf_plot_map)
 export(glf_server)
