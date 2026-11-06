@@ -9,6 +9,10 @@ base_map <- function() {
   # the height is set by the output (see app_ui()), not by the widget
   leaflet::leaflet() |>
     leafem::addMouseCoordinates() |>
+    # the data are drawn as tiles: in their own pane, above the basemaps
+    # (tilePane, 200) so that switching basemap does not cover them, and
+    # below the request area (overlayPane, 400)
+    leaflet::addMapPane("data", zIndex = 300) |>
     leaflet::addProviderTiles("Esri.OceanBasemap", group = "Ocean Basemap") |>
     leaflet::addProviderTiles("OpenStreetMap", group = "OpenStreetMap") |>
     leaflet::addLayersControl(
@@ -111,7 +115,8 @@ add_data_layer <- function(map, data, spec, date) {
       opacity = 0.85,
       group = "Data",
       method = "ngb",
-      maxBytes = 32 * 1024^2
+      maxBytes = 32 * 1024^2,
+      options = leaflet::gridOptions(pane = "data")
     ) |>
     leaflet::addLegend(
       pal = pal,
