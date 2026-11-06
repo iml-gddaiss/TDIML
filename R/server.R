@@ -23,7 +23,8 @@
 #'   about one million cells.
 #'
 #' @return A data frame with columns `time`, `latitude`, `longitude`, and one
-#'  column named after the variable.
+#'  column named after the variable. Its attribute `nc_file` is the path to
+#'  the netCDF file downloaded from the server (kept in the rerddap cache).
 #'
 #' @export
 #' @examples
@@ -69,11 +70,11 @@ glf_fetch <- function(
       fmt = "nc"
     )
   )
-  # attr(out, "url")
-  # attr(out, "path")
-  # NB out$data is a dataframe
-  tidy_griddap(out$data, variable)  |>
+  # NB out$data is a dataframe; attr(out, "path") is the cached nc file
+  data <- tidy_griddap(out$data, variable) |>
     keep_requested(time)
+  attr(data, "nc_file") <- attr(out, "path")
+  data
 }
 
 

@@ -41,7 +41,8 @@ about one million cells.}
 }
 \value{
 A data frame with columns \code{time}, \code{latitude}, \code{longitude}, and one
-column named after the variable.
+column named after the variable. Its attribute \code{nc_file} is the path to
+the netCDF file downloaded from the server (kept in the rerddap cache).
 }
 \description{
 Downloads one variable for a period and an area. Coverage differs between

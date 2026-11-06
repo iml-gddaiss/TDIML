@@ -97,7 +97,7 @@ mod_request_server <- function(id, r) {
       app_log(
         "INFO",
         "data",
-        "Downloaded {label}: {nrow(values)} cells in {elapsed_secs(start)} s"
+        "Downloaded {request_label(args)}: {nrow(values)} cells in {elapsed_secs(start)} s"
       )
       r$data <- list(values = values, spec = dfo_spec(args$variable))
     })

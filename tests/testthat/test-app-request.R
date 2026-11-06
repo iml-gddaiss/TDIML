@@ -18,9 +18,15 @@ test_that("check_request() catches what the user can fix", {
   for (bad in list(0, 1.5, NA, NULL)) {
     expect_match(check_request(modifyList(ok, list(stride = bad))), "stride")
   }
-  expect_match(check_request(modifyList(ok, list(latitude = c(46, NA)))), "coordinates")
   expect_match(
-    check_request(modifyList(ok, list(time = as.Date(c("2026-04-22", "2026-04-01"))))),
+    check_request(modifyList(ok, list(latitude = c(46, NA)))),
+    "coordinates"
+  )
+  expect_match(
+    check_request(modifyList(
+      ok,
+      list(time = as.Date(c("2026-04-22", "2026-04-01")))
+    )),
     "before"
   )
 })

@@ -1,6 +1,6 @@
 Package: gulfwatch
 Title: Access Satellite Ocean Data for the Gulf of St. Lawrence
-Version: 0.1.0
+Version: 0.1.0.9000
 Authors@R: c(
     person(
         "Kevin", "Cazelles", role = c("aut", "cre"),
@@ -33,6 +33,7 @@ Imports:
     rerddap,
     shiny,
     terra,
+    utils,
     viridisLite,
     yaml
 Suggests:
