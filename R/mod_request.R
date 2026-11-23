@@ -18,18 +18,6 @@ mod_request_ui <- function(id) {
       choices = stats::setNames(reg$variable, reg$long_name),
       selected = "sst"
     ),
-    tags$label(class = "control-label", "Longitude (decimal degrees)"),
-    layout_columns(
-      col_widths = c(6, 6),
-      numericInput(ns("lon_min"), "West", bbox$lng1, step = 0.5),
-      numericInput(ns("lon_max"), "East", bbox$lng2, step = 0.5)
-    ),
-    tags$label(class = "control-label", "Latitude (decimal degrees)"),
-    layout_columns(
-      col_widths = c(6, 6),
-      numericInput(ns("lat_min"), "South", bbox$lat1, step = 0.5),
-      numericInput(ns("lat_max"), "North", bbox$lat2, step = 0.5)
-    ),
     radioButtons(
       ns("period"),
       "Time",
@@ -46,17 +34,37 @@ mod_request_ui <- function(id) {
       ns = ns,
       dateRangeInput(ns("range"), NULL, start = date - 6, end = date)
     ),
-    numericInput(ns("stride"), "Stride", value = 1, min = 1, step = 1),
-    myhelptxt(
-      "Keep every n-th value: 2 halves the resolution, and also skips every other day."
-    ),
+    # stride input disabled for now: requests use stride = 1 (see server)
+    # numericInput(ns("stride"), "Stride", value = 1, min = 1, step = 1),
+    # myhelptxt(
+    #   "Keep every n-th value: 2 halves the resolution, and also skips every other day."
+    # ),
     # disabled, with a spinner, while the data download
     input_task_button(
       ns("fetch"),
-      label = "Get data",
-      icon = icon("download"),
+      label = "Show data",
+      icon = icon("eye"),
       label_busy = "Downloading...",
       type = "primary"
+    ),
+    # area of the request: the whole grid by default (see `map_bbox`)
+    accordion(
+      open = FALSE,
+      accordion_panel(
+        "Advanced parameters",
+        tags$label(class = "control-label", "Longitude (decimal degrees)"),
+        layout_columns(
+          col_widths = c(6, 6),
+          numericInput(ns("lon_min"), "West", bbox$lng1, step = 0.5),
+          numericInput(ns("lon_max"), "East", bbox$lng2, step = 0.5)
+        ),
+        tags$label(class = "control-label", "Latitude (decimal degrees)"),
+        layout_columns(
+          col_widths = c(6, 6),
+          numericInput(ns("lat_min"), "South", bbox$lat1, step = 0.5),
+          numericInput(ns("lat_max"), "North", bbox$lat2, step = 0.5)
+        )
+      )
     )
   )
 }
@@ -80,7 +88,7 @@ mod_request_server <- function(id, r) {
         time = if (input$period == "date") input$date else input$range,
         longitude = c(input$lon_min, input$lon_max),
         latitude = c(input$lat_min, input$lat_max),
-        stride = input$stride
+        stride = input$stride %||% 1
       )
       problem <- check_request(args)
       if (!is.null(problem)) {
