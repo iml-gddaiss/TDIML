@@ -1,13 +1,12 @@
 #' @details
 #' Here add details about the package TDIML.
-#' Download a variable with [tdi_fetch()] and map it with [tdi_plot_map()];
-#' [tdi_datasets()] lists the available variables. For example,
-#' `tdi_plot_map(tdi_fetch("sst", "2026-04-22"))` maps sea surface temperature
-#' for 22 April 2026.
 #'
 #' @section Options:
 #' * `TDIML.url`: the URL of the ERDDAP server to query. Defaults to
 #'   `"https://erddap.ogsl.ca/erddap/"`. See [tdi_server()].
+#' * `TDIML.file_url`: the URL of the file server used by [tdi_download()].
+#'   Defaults to `"https://tdiml.que.digitaloceans.ca/TDIML/data/"`. See
+#'   [tdi_file_server()].
 #' * `TDIML.info_max_age`: how long, in seconds, dataset metadata is kept
 #'   in memory before it is downloaded again. Defaults to `3600` (one hour).
 #'   Lower it to see newly published dates sooner, or set it to `0` to

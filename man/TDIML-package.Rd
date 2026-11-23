@@ -10,16 +10,15 @@ Downloads daily surface ocean conditions for the Estuary and Gulf of St. Lawrenc
 }
 \details{
 Here add details about the package TDIML.
-Download a variable with \code{\link[=tdi_fetch]{tdi_fetch()}} and map it with \code{\link[=tdi_plot_map]{tdi_plot_map()}};
-\code{\link[=tdi_datasets]{tdi_datasets()}} lists the available variables. For example,
-\code{tdi_plot_map(tdi_fetch("sst", "2026-04-22"))} maps sea surface temperature
-for 22 April 2026.
 }
 \section{Options}{
 
 \itemize{
 \item \code{TDIML.url}: the URL of the ERDDAP server to query. Defaults to
 \code{"https://erddap.ogsl.ca/erddap/"}. See \code{\link[=tdi_server]{tdi_server()}}.
+\item \code{TDIML.file_url}: the URL of the file server used by \code{\link[=tdi_download]{tdi_download()}}.
+Defaults to \code{"https://tdiml.que.digitaloceans.ca/TDIML/data/"}. See
+\code{\link[=tdi_file_server]{tdi_file_server()}}.
 \item \code{TDIML.info_max_age}: how long, in seconds, dataset metadata is kept
 in memory before it is downloaded again. Defaults to \code{3600} (one hour).
 Lower it to see newly published dates sooner, or set it to \code{0} to

@@ -143,3 +143,8 @@ However, `{TDIML}` caches metadata (calls to `rerddap::info()`) for 1 hour. The 
 options(TDIML.info_max_age = 600)  # refresh metadata every 10 minutes
 options(TDIML.info_max_age = 0)    # never reuse cached metadata
 ```
+
+
+
+
+# Working directly with the file server
