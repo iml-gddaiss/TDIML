@@ -7,3 +7,4 @@
 ^\.github$
 ^app\.R$
 ^manifest\.json$
+^tmp$

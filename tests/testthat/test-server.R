@@ -3,6 +3,12 @@ test_that("the registry lists one dataset per variable", {
     tdi_datasets()$variable,
     c("chl", "mld", "sic", "sss", "sst", "wsp")
   )
+  # one viridisLite palette per variable
+  palettes <- tdi_datasets()$palette
+  expect_false(anyDuplicated(palettes) > 0)
+  for (option in palettes) {
+    expect_length(viridisLite::viridis(2, option = option), 2)
+  }
   expect_error(dfo_spec("par"), "Unknown variable")
   expect_error(dfo_spec("par"), "chl")
   expect_error(tdi_fetch("par", "2026-04-22"), "Available variables")

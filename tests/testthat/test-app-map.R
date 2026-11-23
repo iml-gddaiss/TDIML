@@ -15,7 +15,8 @@ spec <- data.frame(
   variable = "chl",
   long_name = "Chlorophyll-a concentration",
   units = "mg m-3",
-  trans = "log10"
+  trans = "log10",
+  palette = "viridis"
 )
 
 test_that("data_to_raster() builds a raster for one date", {

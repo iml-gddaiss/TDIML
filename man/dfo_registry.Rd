@@ -5,13 +5,15 @@
 \alias{dfo_registry}
 \title{Registry of the available datasets}
 \format{
-A data frame with one row per variable and 5 columns:
+A data frame with one row per variable and 6 columns:
 \describe{
 \item{variable}{Variable name, as passed to \code{\link[=tdi_fetch]{tdi_fetch()}}.}
 \item{dataset_id}{ERDDAP dataset identifier.}
 \item{long_name}{Long name of the variable.}
 \item{units}{Units of the variable.}
 \item{trans}{Scale transformation used by \code{\link[=tdi_plot_map]{tdi_plot_map()}}.}
+\item{palette}{Colour palette used to map the variable: an \code{option} of
+\code{\link[viridisLite:viridis]{viridisLite::viridis()}}.}
 }
 }
 \usage{

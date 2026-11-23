@@ -15,7 +15,9 @@ dfo_registry <- data.frame(
     "Wind speed"
   ),
   units = c("mg m-3", "m", "%", "g kg-1", "°C", "m s-1"),
-  trans = c("log10", "identity", "identity", "identity", "identity", "identity")
+  trans = c("log10", "identity", "identity", "identity", "identity", "identity"),
+  # viridisLite palette (`option`) used to map the variable
+  palette = c("viridis", "cividis", "mako", "plasma", "inferno", "rocket")
 )
 
 usethis::use_data(dfo_registry, overwrite = TRUE)

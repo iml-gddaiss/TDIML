@@ -26,6 +26,7 @@ tdi_plot_map <- function(data, date = NULL) {
     ggplot2::scale_fill_viridis_c(
       name = spec$units,
       transform = spec$trans,
+      option = spec$palette,
       na.value = "grey85"
     ) +
     ggplot2::coord_quickmap(expand = FALSE) +

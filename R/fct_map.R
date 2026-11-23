@@ -76,14 +76,15 @@ data_to_raster <- function(data, variable, date) {
   )
 }
 
-# Palette shared by all dates of `data`, so that maps can be compared.
-data_palette <- function(data, variable, trans) {
-  scaled_palette(scale_values(data[[variable]], trans))
+# Palette shared by all dates of `data`, so that maps can be compared;
+# `option` is a viridisLite palette (see tdi_datasets()).
+data_palette <- function(data, variable, trans, option = "viridis") {
+  scaled_palette(scale_values(data[[variable]], trans), option)
 }
 
 # Palette spanning `values`, already on the scale used for colours (see
 # scale_values()); NULL when there is no value.
-scaled_palette <- function(values) {
+scaled_palette <- function(values, option = "viridis") {
   values <- values[is.finite(values)]
   if (length(values) == 0) {
     return(NULL)
@@ -93,7 +94,7 @@ scaled_palette <- function(values) {
   domain <- range(values, na.rm = TRUE)
   domain <- domain + c(-1, 1) * max(1e-6, 1e-6 * diff(domain))
   pal <- leaflet::colorNumeric(
-    viridisLite::viridis(256),
+    viridisLite::viridis(256, option = option),
     domain = domain,
     na.color = "transparent"
   )
@@ -106,7 +107,7 @@ add_data_layer <- function(map, data, spec, date) {
   add_raster_layer(
     map,
     data_to_raster(data, spec$variable, date),
-    data_palette(data, spec$variable, spec$trans),
+    data_palette(data, spec$variable, spec$trans, spec$palette),
     spec
   )
 }

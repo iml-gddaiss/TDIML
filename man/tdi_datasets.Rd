@@ -8,8 +8,8 @@ tdi_datasets()
 }
 \value{
 A data frame with one row per variable: its name, ERDDAP dataset
-identifier, long name, units, and the scale transformation used by
-\code{\link[=tdi_plot_map]{tdi_plot_map()}}.
+identifier, long name, units, and the scale transformation and colour
+palette used by \code{\link[=tdi_plot_map]{tdi_plot_map()}}.
 }
 \description{
 List the available datasets

@@ -21,7 +21,7 @@ shown_erddap <- function(values, spec) {
     spec = spec,
     labels = format(sort(unique(values$time))),
     raster = function(label) data_to_raster(values, spec$variable, label),
-    palette = data_palette(values, spec$variable, spec$trans),
+    palette = data_palette(values, spec$variable, spec$trans, spec$palette),
     # the netCDF file holds all dates
     file = function(label) {
       list(path = nc_file(values), name = nc_filename(values, spec$variable))
@@ -41,7 +41,7 @@ shown_files <- function(paths, args) {
     spec = spec,
     labels = names(paths),
     raster = function(label) terra::rast(paths[[label]]),
-    palette = scaled_palette(unlist(ranges)),
+    palette = scaled_palette(unlist(ranges), spec$palette),
     file = function(label) {
       list(path = paths[[label]], name = basename(paths[[label]]))
     }
