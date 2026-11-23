@@ -1,7 +1,9 @@
 #' request UI Function
 #'
-#' @description A Shiny module to choose a variable, an area, and a date or a
-#' period, and download the data with [tdi_fetch()].
+#' @description A Shiny module to choose a server and a variable. From the
+#' file server, files are downloaded with `mod_files_ui()`; from the ERDDAP
+#' server, an area and a date or a period are chosen, and the data downloaded
+#' with [tdi_fetch()] and mapped.
 #'
 #' @param id,input,output,session Internal parameters for {shiny}.
 #'
@@ -12,57 +14,57 @@ mod_request_ui <- function(id) {
   bbox <- default_bbox()
   date <- default_date()
   tagList(
+    radioButtons(
+      ns("server"),
+      "Server",
+      choices = c("File server" = "file", "ERDDAP server" = "erddap"),
+      inline = TRUE
+    ),
     selectInput(
       ns("variable"),
       "Variable",
       choices = stats::setNames(reg$variable, reg$long_name),
       selected = "sst"
     ),
-    radioButtons(
-      ns("period"),
-      "Time",
-      choices = c("Single date" = "date", "Date range" = "range"),
-      inline = TRUE
+    conditionalPanel(
+      "input.server == 'file'",
+      ns = ns,
+      mod_files_ui(ns("files"))
     ),
     conditionalPanel(
-      "input.period == 'date'",
+      "input.server == 'erddap'",
       ns = ns,
-      dateInput(ns("date"), NULL, value = date)
-    ),
-    conditionalPanel(
-      "input.period == 'range'",
-      ns = ns,
-      dateRangeInput(ns("range"), NULL, start = date - 6, end = date)
-    ),
-    # stride input disabled for now: requests use stride = 1 (see server)
-    # numericInput(ns("stride"), "Stride", value = 1, min = 1, step = 1),
-    # myhelptxt(
-    #   "Keep every n-th value: 2 halves the resolution, and also skips every other day."
-    # ),
-    # disabled, with a spinner, while the data download
-    input_task_button(
-      ns("fetch"),
-      label = "Show data",
-      icon = icon("eye"),
-      label_busy = "Downloading...",
-      type = "primary"
-    ),
-    # area of the request: the whole grid by default (see `map_bbox`)
-    accordion(
-      open = FALSE,
-      accordion_panel(
-        "Advanced parameters",
-        tags$label(class = "control-label", "Longitude (decimal degrees)"),
-        layout_columns(
-          col_widths = c(6, 6),
-          numericInput(ns("lon_min"), "West", bbox$lng1, step = 0.5),
-          numericInput(ns("lon_max"), "East", bbox$lng2, step = 0.5)
-        ),
-        tags$label(class = "control-label", "Latitude (decimal degrees)"),
-        layout_columns(
-          col_widths = c(6, 6),
-          numericInput(ns("lat_min"), "South", bbox$lat1, step = 0.5),
-          numericInput(ns("lat_max"), "North", bbox$lat2, step = 0.5)
+      date_inputs(ns, date),
+      # stride input disabled for now: requests use stride = 1 (see server)
+      # numericInput(ns("stride"), "Stride", value = 1, min = 1, step = 1),
+      # myhelptxt(
+      #   "Keep every n-th value: 2 halves the resolution, and also skips every other day."
+      # ),
+      # disabled, with a spinner, while the data download
+      input_task_button(
+        ns("fetch"),
+        label = "Show data",
+        icon = icon("eye"),
+        label_busy = "Downloading...",
+        type = "primary"
+      ),
+      # area of the request: the whole grid by default (see `map_bbox`)
+      accordion(
+        open = FALSE,
+        accordion_panel(
+          "Advanced parameters",
+          tags$label(class = "control-label", "Longitude (decimal degrees)"),
+          layout_columns(
+            col_widths = c(6, 6),
+            numericInput(ns("lon_min"), "West", bbox$lng1, step = 0.5),
+            numericInput(ns("lon_max"), "East", bbox$lng2, step = 0.5)
+          ),
+          tags$label(class = "control-label", "Latitude (decimal degrees)"),
+          layout_columns(
+            col_widths = c(6, 6),
+            numericInput(ns("lat_min"), "South", bbox$lat1, step = 0.5),
+            numericInput(ns("lat_max"), "North", bbox$lat2, step = 0.5)
+          )
         )
       )
     )
@@ -78,6 +80,8 @@ mod_request_ui <- function(id) {
 #' @noRd
 mod_request_server <- function(id, r) {
   moduleServer(id, function(input, output, session) {
+    mod_files_server("files", variable = reactive(input$variable))
+
     area <- reactive({
       request_area(input$lon_min, input$lon_max, input$lat_min, input$lat_max)
     })
