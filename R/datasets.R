@@ -8,11 +8,11 @@
 #'
 #' @format A data frame with one row per variable and 5 columns:
 #' \describe{
-#'   \item{variable}{Variable name, as passed to [glf_fetch()].}
+#'   \item{variable}{Variable name, as passed to [tdi_fetch()].}
 #'   \item{dataset_id}{ERDDAP dataset identifier.}
 #'   \item{long_name}{Long name of the variable.}
 #'   \item{units}{Units of the variable.}
-#'   \item{trans}{Scale transformation used by [glf_plot_map()].}
+#'   \item{trans}{Scale transformation used by [tdi_plot_map()].}
 #' }
 "dfo_registry"
 
@@ -20,17 +20,17 @@
 #'
 #' @return A data frame with one row per variable: its name, ERDDAP dataset
 #'   identifier, long name, units, and the scale transformation used by
-#'   [glf_plot_map()].
+#'   [tdi_plot_map()].
 #' @export
 #' @examples
-#' glf_datasets()
-glf_datasets <- function() {
-  gulfwatch::dfo_registry
+#' tdi_datasets()
+tdi_datasets <- function() {
+  TDIML::dfo_registry
 }
 
-# get line from glf_datasets() if exists
+# get line from tdi_datasets() if exists
 dfo_spec <- function(variable, call = sys.call(-1)) {
-  registry <- glf_datasets()
+  registry <- tdi_datasets()
   if (
     !is.character(variable) ||
       length(variable) != 1 ||

@@ -64,7 +64,7 @@ app_server <- function(input, output, session) {
     ))
   })
 
-  # download the data shown: the netCDF file cached by glf_fetch()
+  # download the data shown: the netCDF file cached by tdi_fetch()
   output$download_ui <- renderUI({
     req(nc_file(r$data))
     downloadButton(
@@ -103,11 +103,11 @@ nc_file <- function(data) {
   path
 }
 
-# Name of the file given to the user, e.g. gulfwatch_sst_2026-04-01_2026-04-07.nc
+# Name of the file given to the user, e.g. TDIML_sst_2026-04-01_2026-04-07.nc
 nc_filename <- function(data) {
   dates <- format(range(data$values$time))
   paste0(
-    paste(c("gulfwatch", data$spec$variable, unique(dates)), collapse = "_"),
+    paste(c("TDIML", data$spec$variable, unique(dates)), collapse = "_"),
     ".nc"
   )
 }

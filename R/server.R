@@ -11,7 +11,7 @@
 #'   * `"sst"`: sea surface temperature (degrees Celsius);
 #'   * `"wsp"`: wind speed (m s-1).
 #'
-#'   See [glf_datasets()] for details.
+#'   See [tdi_datasets()] for details.
 #' @param time A date, or two dates giving a period. Dates can be `Date`
 #'   objects or `"YYYY-MM-DD"` strings.
 #' @param latitude,longitude One or two numbers giving the area, in decimal
@@ -29,13 +29,13 @@
 #' @export
 #' @examples
 #' \dontrun{
-#' glf_fetch(
+#' tdi_fetch(
 #'   "sst",
 #'   "2026-04-22",
 #'   latitude = c(48, 49),
 #'   longitude = c(-63, -62)
 #' )
-#' glf_fetch(
+#' tdi_fetch(
 #'   "chl",
 #'   c("2026-04-01", "2026-04-21"),
 #'   stride = 5,
@@ -43,7 +43,7 @@
 #'   longitude = c(-63, -62)
 #' )
 #' }
-glf_fetch <- function(
+tdi_fetch <- function(
   variable,
   time,
   latitude = NULL,
@@ -82,26 +82,26 @@ glf_fetch <- function(
 
 #' Get the URL of the ERDDAP server
 #'
-#' Set the option `gulfwatch.url` to use another server.
+#' Set the option `TDIML.url` to use another server.
 #'
 #' @return The server URL, as a string.
 #' @export
 #' @examples
-#' glf_server()
-glf_server <- function() {
+#' tdi_server()
+tdi_server <- function() {
   # can be set via option
-  getOption("gulfwatch.url", "https://erddap.ogsl.ca/erddap/")
+  getOption("TDIML.url", "https://erddap.ogsl.ca/erddap/")
 }
 
 
-# Dataset metadata, kept in memory for `gulfwatch.info_max_age` seconds (one
+# Dataset metadata, kept in memory for `TDIML.info_max_age` seconds (one
 # hour by default) so that new dates published by the server show up.
 info_cache <- new.env(parent = emptyenv())
 
 dfo_info <- function(variable, call = sys.call(-1)) {
   id <- dfo_spec(variable, call = call)$dataset_id
-  key <- paste0(glf_server(), id)
-  max_age <- getOption("gulfwatch.info_max_age", 3600) #default 1h
+  key <- paste0(tdi_server(), id)
+  max_age <- getOption("TDIML.info_max_age", 3600) #default 1h
   hit <- info_cache[[key]]
   if (!is.null(hit)) {
     age <- Sys.time() |>
@@ -111,7 +111,7 @@ dfo_info <- function(variable, call = sys.call(-1)) {
       return(hit$info)
     }
   }
-  info <- rerddap::info(id, url = glf_server())
+  info <- rerddap::info(id, url = tdi_server())
   info_cache[[key]] <- list(info = info, time = Sys.time())
   info
 }

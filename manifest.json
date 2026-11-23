@@ -4655,16 +4655,16 @@
       "checksum": "9dc729cf3822b1c615a932e7e0c67c6f"
     },
     ".Rbuildignore": {
-      "checksum": "d2537d1cd7eaf6eedca9423f6595747d"
+      "checksum": "88197189e8516a3216890d6643ef148a"
     },
     "app.R": {
-      "checksum": "a2446f9cc8d5a153d06f166cd6fc6328"
+      "checksum": "08c90e1a7ffc90f56f638ae5bf7bac62"
     },
     "data/dfo_registry.rda": {
       "checksum": "6cdf9dda2a3dde7b35b5b1a3405fbf83"
     },
     "DESCRIPTION": {
-      "checksum": "ba7cb0448bde50e94f05f0c22bc8156f"
+      "checksum": "35931253f761d4e0242c97e248caf34d"
     },
     "dev/run_dev.R": {
       "checksum": "8df723af858ea72d6f2b7616246e6605"
@@ -5027,109 +5027,106 @@
       "checksum": "dabd9186aed40969f4688ed8b88d2d8e"
     },
     "inst/app/www/static_docs/disclaimer.md": {
-      "checksum": "385e7e6bf474505f5f8c4e9c8e3735e3"
+      "checksum": "0be52d897bf24dce52616678136c43f5"
     },
     "inst/extdata/dfo_registry.R": {
-      "checksum": "2f663b1d9138078cfe2e1f51a9ba7cc0"
+      "checksum": "56e18e29c792b3060d8665516c8147be"
     },
     "inst/extdata/ne_land_crop_sf.gpkg": {
       "checksum": "d681de773d2d19426a453bbbd7d96d1d"
     },
     "inst/golem-config.yml": {
-      "checksum": "0b7c43101fd6b6b76a0c5c781c2d4221"
+      "checksum": "affce792564d43ea69f62b4c6cb5c29e"
     },
     "LICENSE": {
-      "checksum": "5a501bc27579e3cdb4da0a489655a2b4"
+      "checksum": "3330b7b2da3879cf3602e3039f7de013"
     },
     "LICENSE.md": {
-      "checksum": "06f51c1fdb366be569487d4ae3f37891"
+      "checksum": "5e650861017cd3f0dc0729cfffbd687c"
     },
     "man/dfo_registry.Rd": {
-      "checksum": "2ee158f796adc05b41deef69ae3e69b0"
+      "checksum": "a8a98a5294ad2dffa9fd76bf16c58c28"
     },
     "man/fct_start.Rd": {
       "checksum": "1ae4b89e7a5ecee6ffc70a2426467e91"
     },
-    "man/glf_datasets.Rd": {
-      "checksum": "16a577b5cca3336b4550ebd9af0eba67"
-    },
-    "man/glf_fetch.Rd": {
-      "checksum": "b234562dfd974f8b17b0eda5ac69a7c9"
-    },
-    "man/glf_ping.Rd": {
-      "checksum": "4b6a47b96911920c204bdc0c5564bac6"
-    },
-    "man/glf_plot_map.Rd": {
-      "checksum": "4e07a4453a5241246df599c16e4f8bc3"
-    },
-    "man/glf_server.Rd": {
-      "checksum": "ae1ba20041fa0660c4599371c4d217a4"
-    },
-    "man/gulfwatch-package.Rd": {
-      "checksum": "37d783cfffedbedc1f67b3ceddf7f613"
-    },
     "man/run_app.Rd": {
       "checksum": "9808c599fcd400b40f5e6b801201c59f"
     },
+    "man/tdi_datasets.Rd": {
+      "checksum": "5f9d95d7ae8f97aaa06e9e4e3c922052"
+    },
+    "man/tdi_fetch.Rd": {
+      "checksum": "7c370456f7fec453b16ddf6f08381e78"
+    },
+    "man/tdi_ping.Rd": {
+      "checksum": "87f69ed0a2aa5b45d86cc55055ff32ea"
+    },
+    "man/tdi_plot_map.Rd": {
+      "checksum": "1a9876268cbeeb282344952ff66cb904"
+    },
+    "man/tdi_server.Rd": {
+      "checksum": "ca66a5d506a03d2c4823f3266a26a2b1"
+    },
+    "man/TDIML-package.Rd": {
+      "checksum": "e62a65fac038ebc29547c1bf2b6c417f"
+    },
     "NAMESPACE": {
-      "checksum": "cdcf842b7a0eba2ab27e127d6dae7d12"
+      "checksum": "76e8537e5dfd87add27df70f0bf3d3a2"
     },
     "R/_disable_autoload.R": {
       "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "R/app_config.R": {
-      "checksum": "312026ff12caefa8674d4a55d9403a88"
+      "checksum": "d1f2db2c33d377ddefca0efb675cbdce"
     },
     "R/app_server.R": {
-      "checksum": "13d06b4ac9158415deeeb300afbedb27"
+      "checksum": "fc1b9faf45c5b990a44f3ba3b921257f"
     },
     "R/app_ui.R": {
-      "checksum": "91f4d66dfc4995d4109a6451a2811ffd"
+      "checksum": "311bbf7ba5f7eb880c327404c31119cf"
     },
     "R/datasets.R": {
-      "checksum": "de65ec1a66efc1a058576d08d5c9112a"
+      "checksum": "a5c64a02deaf4209237bef540fc7e8b2"
     },
     "R/fct_map.R": {
-      "checksum": "1948a8cf31b8f7a2d49ba8b516f64c69"
+      "checksum": "d0a2f7a98cf4e722542cdbced0524785"
     },
     "R/fct_start.R": {
       "checksum": "b6cc89fb7860a0e39a25cf3ee44aed73"
-    },
-    "R/gulfwatch-package.R": {
-      "checksum": "4febfd5cafdea501299623c2094f551f"
     },
     "R/mod_dialog_disclaimers.R": {
       "checksum": "9e80f007a8334f2a9b253d42803e47c6"
     },
     "R/mod_request.R": {
-      "checksum": "1aa837d1815e6a45f3b7fb1a503b64a5"
+      "checksum": "274a888566e8929f48b0375bc68076f7"
     },
     "R/ping.R": {
-      "checksum": "99f92e8f1999f12ad207f5f8373adbb6"
+      "checksum": "a096ea713812b3171633a53be634b7a3"
     },
     "R/plot_map.R": {
-      "checksum": "49f9bd059d710af020bf04fa9fc090d5"
+      "checksum": "95f224c93cfd6918e952027321b26b5d"
     },
     "R/run_app.R": {
       "checksum": "af4a94b11d8c89b198ac2ada930ddc23"
     },
     "R/server.R": {
-      "checksum": "f343b08b8eb7475983e932a9581f18a9"
+      "checksum": "05287ec6a6ba5ddd3167e22adc1afe79"
+    },
+    "R/TDIML-package.R": {
+      "checksum": "7c7a42ea36385fd9b86006dfd19ac3cb"
     },
     "R/utils_brand.R": {
       "checksum": "51cd232f5fe8bfbebf387a79d4963b56"
     },
     "R/utils_logging.R": {
-      "checksum": "11b09e8ef88979a163bda9f7ee545ff0"
+      "checksum": "874c7029cd8f53d65b7ce4c64723e39c"
     },
     "README.md": {
-      "checksum": "8fa1e797c2d31bfa577cd9f2d445ed99"
-    },
-    "STRATEGY.md": {
-      "checksum": "f7ef50e5f74261e3a191024726d5025a"
+      "checksum": "f3dac4d09b0bc6042e2ef3f200c924de"
     },
     "tests/testthat.R": {
-      "checksum": "661509aa221c77fe651d85aafc8d7d47"
+      "checksum": "894d1ee2b12581a33d7046db6071f264"
     },
     "tests/testthat/test-app-logging.R": {
       "checksum": "b54dc32347244013fbe14c0966a99d4c"
@@ -5138,22 +5135,22 @@
       "checksum": "fa0e66c0c4c8625284a1791e158df88d"
     },
     "tests/testthat/test-app-request.R": {
-      "checksum": "63436b6e847137bf40dd813742c3dcfa"
+      "checksum": "14aabeae1f1935364cd4cce443384223"
     },
     "tests/testthat/test-app-start.R": {
       "checksum": "49fa41ae547801af435be83571bb9aa2"
     },
     "tests/testthat/test-live.R": {
-      "checksum": "e41fc0e57ab82494de708a4c0b9d2fdf"
+      "checksum": "4063eb2f89209687620ece0a40333ec1"
     },
     "tests/testthat/test-plot_map.R": {
-      "checksum": "4e0cf3ac9eea4aaf7268923aa5bcb141"
+      "checksum": "cbf92e4acd3c706a6f24f92ecd0a6454"
     },
     "tests/testthat/test-server.R": {
-      "checksum": "00609218daae60d6c6355fc76c7f2cb1"
+      "checksum": "818be35a5dd86c1b26a73e4aab5953d8"
     },
-    "vignettes/gulfwatch.Rmd": {
-      "checksum": "92409c55940280e7e1432965746a33a2"
+    "vignettes/TDIML.Rmd": {
+      "checksum": "8d8a012c44a8d5afb1a428cd879eb2e5"
     }
   },
   "users": null

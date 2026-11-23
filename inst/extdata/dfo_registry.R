@@ -1,5 +1,5 @@
 # One row per variable. To add a variable, add a row here, run this script, and
-# list it in the documentation of `variable` in `glf_fetch()` (R/server.R).
+# list it in the documentation of `variable` in `tdi_fetch()` (R/server.R).
 dfo_registry <- data.frame(
   variable = c("chl", "mld", "sic", "sss", "sst", "wsp"),
   dataset_id = paste0(

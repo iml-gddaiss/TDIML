@@ -1,4 +1,4 @@
 library(testthat)
-library(gulfwatch)
+library(TDIML)
 
-test_check("gulfwatch")
+test_check("TDIML")

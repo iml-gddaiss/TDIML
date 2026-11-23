@@ -1,7 +1,7 @@
 #' Map helpers
 #'
 #' @description `base_map()` creates the map; `add_data_layer()` draws one
-#' date of the data returned by [glf_fetch()] on it, and `add_request_area()`
+#' date of the data returned by [tdi_fetch()] on it, and `add_request_area()`
 #' the outline of the area requested.
 #'
 #' @noRd
@@ -52,7 +52,7 @@ add_request_area <- function(map, bbox) {
 }
 
 # Values of the variable on the scale used for colours: log10 for the
-# variables mapped on a log scale (see glf_datasets()).
+# variables mapped on a log scale (see tdi_datasets()).
 scale_values <- function(x, trans) {
   if (identical(trans, "log10")) {
     x[!is.na(x) & x <= 0] <- NA
@@ -61,7 +61,7 @@ scale_values <- function(x, trans) {
   x
 }
 
-# Raster of one date of `data` (from glf_fetch()), in WGS84.
+# Raster of one date of `data` (from tdi_fetch()), in WGS84.
 data_to_raster <- function(data, variable, date) {
   day <- data[data$time == as.Date(date), , drop = FALSE]
   if (nrow(day) == 0) {

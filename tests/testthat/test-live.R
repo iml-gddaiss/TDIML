@@ -1,7 +1,7 @@
 skip_if_offline("erddap.ogsl.ca")
 
-test_that("glf_fetch() returns known values", {
-  sst <- glf_fetch(
+test_that("tdi_fetch() returns known values", {
+  sst <- tdi_fetch(
     "sst",
     "2026-04-22",
     latitude = c(48.5, 48.52),
@@ -17,14 +17,14 @@ test_that("glf_fetch() returns known values", {
 
 test_that("a date in a gap is not replaced by its neighbour", {
   expect_error(
-    glf_fetch("sst", "2026-04-03", latitude = 48.5, longitude = -62),
+    tdi_fetch("sst", "2026-04-03", latitude = 48.5, longitude = -62),
     "closest available date"
   )
 })
 
 test_that("every variable can be fetched", {
-  for (variable in glf_datasets()$variable) {
-    out <- glf_fetch(
+  for (variable in tdi_datasets()$variable) {
+    out <- tdi_fetch(
       variable,
       "2020-07-15",
       latitude = c(48, 48.05),

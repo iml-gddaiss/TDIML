@@ -7,11 +7,11 @@
 \format{
 A data frame with one row per variable and 5 columns:
 \describe{
-\item{variable}{Variable name, as passed to \code{\link[=glf_fetch]{glf_fetch()}}.}
+\item{variable}{Variable name, as passed to \code{\link[=tdi_fetch]{tdi_fetch()}}.}
 \item{dataset_id}{ERDDAP dataset identifier.}
 \item{long_name}{Long name of the variable.}
 \item{units}{Units of the variable.}
-\item{trans}{Scale transformation used by \code{\link[=glf_plot_map]{glf_plot_map()}}.}
+\item{trans}{Scale transformation used by \code{\link[=tdi_plot_map]{tdi_plot_map()}}.}
 }
 }
 \usage{

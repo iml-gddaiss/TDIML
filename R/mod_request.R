@@ -1,14 +1,14 @@
 #' request UI Function
 #'
 #' @description A Shiny module to choose a variable, an area, and a date or a
-#' period, and download the data with [glf_fetch()].
+#' period, and download the data with [tdi_fetch()].
 #'
 #' @param id,input,output,session Internal parameters for {shiny}.
 #'
 #' @noRd
 mod_request_ui <- function(id) {
   ns <- NS(id)
-  reg <- glf_datasets()
+  reg <- tdi_datasets()
   bbox <- default_bbox()
   date <- default_date()
   tagList(
@@ -63,8 +63,8 @@ mod_request_ui <- function(id) {
 
 #' request Server Functions
 #'
-#' @description Sets `r$data`: a list with `values` (from [glf_fetch()]) and
-#' `spec` (its row of [glf_datasets()]). Returns a reactive: the area
+#' @description Sets `r$data`: a list with `values` (from [tdi_fetch()]) and
+#' `spec` (its row of [tdi_datasets()]). Returns a reactive: the area
 #' requested (lng1, lat1, lng2, lat2), or `NULL` when a coordinate is missing.
 #'
 #' @noRd
@@ -121,7 +121,7 @@ request_area <- function(lon_min, lon_max, lat_min, lat_max) {
 }
 
 # Problems the user can fix before the request is sent, as a message; NULL
-# when there is none. Ranges are checked by glf_fetch() against the server.
+# when there is none. Ranges are checked by tdi_fetch() against the server.
 check_request <- function(args) {
   if (anyNA(c(args$longitude, args$latitude))) {
     return("Please fill in all four coordinates.")
@@ -150,12 +150,12 @@ request_label <- function(args) {
   )
 }
 
-# Call glf_fetch(); warnings and errors are shown to the user and logged.
+# Call tdi_fetch(); warnings and errors are shown to the user and logged.
 # Returns the data, or NULL on error.
 fetch_data <- function(args) {
   withCallingHandlers(
     tryCatch(
-      do.call(glf_fetch, args),
+      do.call(tdi_fetch, args),
       error = function(e) {
         msg <- condition_text(e)
         app_log("ERROR", "data", "Download failed: {msg}")

@@ -10,10 +10,10 @@
 #' @export
 #' @examples
 #' \dontrun{
-#' glf_ping()
+#' tdi_ping()
 #' }
-glf_ping <- function(timeout = 12) {
-  url <- paste0(sub("/?$", "/", glf_server()), "version")
+tdi_ping <- function(timeout = 12) {
+  url <- paste0(sub("/?$", "/", tdi_server()), "version")
   handle <- curl::new_handle(timeout = timeout, nobody = TRUE)
   status <- tryCatch(
     curl::curl_fetch_memory(url, handle = handle)$status_code,
@@ -21,10 +21,10 @@ glf_ping <- function(timeout = 12) {
   )
   up <- identical(status, 200L)
   if (up) {
-    cli::cli_inform("{.url {glf_server()}} is up.")
+    cli::cli_inform("{.url {tdi_server()}} is up.")
   } else {
     cli::cli_inform(c(
-      "x" = "{.url {glf_server()}} is not responding.",
+      "x" = "{.url {tdi_server()}} is not responding.",
       "i" = if (is.numeric(status)) "HTTP status {status}." else status
     ))
   }

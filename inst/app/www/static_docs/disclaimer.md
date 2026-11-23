@@ -30,4 +30,4 @@ may change over time.
 
 Have a question, spotted an issue, or have an idea to make the app better?
 Write to us at
-[cloudinfo@insileco.io](mailto:cloudinfo@insileco.io?subject=Gulfwatch%20-%20Feedback).
+[cloudinfo@insileco.io](mailto:cloudinfo@insileco.io?subject=TDIML%20-%20Feedback).

@@ -1,18 +1,18 @@
 test_that("the registry lists one dataset per variable", {
   expect_setequal(
-    glf_datasets()$variable,
+    tdi_datasets()$variable,
     c("chl", "mld", "sic", "sss", "sst", "wsp")
   )
   expect_error(dfo_spec("par"), "Unknown variable")
   expect_error(dfo_spec("par"), "chl")
-  expect_error(glf_fetch("par", "2026-04-22"), "Available variables")
+  expect_error(tdi_fetch("par", "2026-04-22"), "Available variables")
 })
 
 test_that("the server URL can be overridden", {
-  old_url <- getOption("gulfwatch.url")
-  on.exit(options(gulfwatch.url = old_url))
-  options(gulfwatch.url = "https://example.org/erddap/")
-  expect_equal(glf_server(), "https://example.org/erddap/")
+  old_url <- getOption("TDIML.url")
+  on.exit(options(TDIML.url = old_url))
+  options(TDIML.url = "https://example.org/erddap/")
+  expect_equal(tdi_server(), "https://example.org/erddap/")
 })
 
 test_that("check_time() normalises and rejects dates", {
@@ -86,7 +86,7 @@ test_that("dfo_info() reuses metadata until it is too old", {
     },
     .package = "rerddap"
   )
-  withr::local_options(gulfwatch.url = "https://example.org/erddap/")
+  withr::local_options(TDIML.url = "https://example.org/erddap/")
   rm(list = ls(info_cache), envir = info_cache)
   withr::defer(rm(list = ls(info_cache), envir = info_cache))
 
@@ -94,12 +94,12 @@ test_that("dfo_info() reuses metadata until it is too old", {
   expect_equal(dfo_info("sst"), 1)
   expect_equal(dfo_info("chl"), 2)
 
-  withr::local_options(gulfwatch.info_max_age = 0)
+  withr::local_options(TDIML.info_max_age = 0)
   expect_equal(dfo_info("sst"), 3)
 })
 
-test_that("glf_ping() reports an unreachable server", {
-  withr::local_options(gulfwatch.url = "http://127.0.0.1:9/erddap/")
-  expect_message(up <- glf_ping(timeout = 2), "not responding")
+test_that("tdi_ping() reports an unreachable server", {
+  withr::local_options(TDIML.url = "http://127.0.0.1:9/erddap/")
+  expect_message(up <- tdi_ping(timeout = 2), "not responding")
   expect_false(up)
 })

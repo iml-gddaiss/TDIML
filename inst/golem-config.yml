@@ -1,5 +1,5 @@
 default:
-  golem_name: gulfwatch
+  golem_name: TDIML
   golem_version: 0.0.0.9000
   app_prod: no
   # log level threshold (see R/utils_logging.R): DEBUG, INFO, WARN, ERROR

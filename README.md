@@ -1,34 +1,34 @@
-# gulfwatch
+# TDIML
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/inSileco/gulfwatch/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/inSileco/gulfwatch/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/inSileco/TDIML/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/inSileco/TDIML/actions/workflows/R-CMD-check.yaml)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
-gulfwatch downloads daily satellite ocean data for the Estuary and Gulf of
+TDIML downloads daily satellite ocean data for the Estuary and Gulf of
 St. Lawrence from the [SLGO ERDDAP server](https://erddap.ogsl.ca/erddap/).
 
 ## Installation
 
 ```r
 # install.packages("pak")
-pak::pak("inSileco/gulfwatch")
+pak::pak("inSileco/TDIML")
 ```
 
 ## Usage
 
 ```r
-library(gulfwatch)
+library(TDIML)
 
-sst <- glf_fetch("sst", "2026-04-22")
-glf_plot_map(sst)
+sst <- tdi_fetch("sst", "2026-04-22")
+tdi_plot_map(sst)
 
-estuary <- glf_fetch(
+estuary <- tdi_fetch(
   "chl",
   c("2026-06-01", "2026-06-03"),
   latitude = c(48, 49.5),
   longitude = c(-69, -66)
 )
-glf_plot_map(estuary)
+tdi_plot_map(estuary)
 ```
 
 | `variable` | Description                 |
@@ -48,7 +48,7 @@ template, to download a variable for an area and a date or a period, and map
 it:
 
 ```r
-gulfwatch::run_app()
+TDIML::run_app()
 ```
 
 During development, use `source("dev/run_dev.R")`. `app.R` is the entry point

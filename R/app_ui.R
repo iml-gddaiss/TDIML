@@ -11,9 +11,9 @@ app_ui <- function(request) {
     page_navbar(
       id = "tabset_main",
       title = insileco_brand(
-        paste("Gulfwatch", utils::packageVersion("gulfwatch"))
+        paste("TDIML", utils::packageVersion("TDIML"))
       ),
-      window_title = "Gulfwatch",
+      window_title = "TDIML",
       # Colours and fonts come from the inSileco stylesheet
       theme = bs_theme(version = 5),
       header = insileco_css(),
@@ -66,7 +66,7 @@ golem_add_external_resources <- function() {
     favicon(ext = "svg"),
     bundle_resources(
       path = app_sys("app/www"),
-      app_title = "Gulfwatch App"
+      app_title = "TDIML App"
     )
   )
 }

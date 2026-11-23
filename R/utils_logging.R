@@ -23,7 +23,7 @@
 #' @noRd
 
 # logger namespace of the app's messages
-log_namespace <- function() "gulfwatch"
+log_namespace <- function() "TDIML"
 
 # Configure logger for the app: format, output, and threshold.
 setup_logging <- function(level = get_golem_config("log_level") %||% "INFO") {

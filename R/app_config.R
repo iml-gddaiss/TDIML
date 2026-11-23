@@ -9,7 +9,7 @@
 #'
 #' @noRd
 app_sys <- function(...) {
-  system.file(..., package = "gulfwatch")
+  system.file(..., package = "TDIML")
 }
 
 #' Read App Config
