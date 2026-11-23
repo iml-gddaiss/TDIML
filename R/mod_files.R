@@ -1,8 +1,9 @@
 #' files UI Function
 #'
-#' @description A Shiny module to choose a time resolution and a time, and
-#' download the files of the file server with [tdi_download()]. The variable
-#' is chosen in `mod_request_ui()`.
+#' @description A Shiny module to choose a time resolution and a time,
+#' download the files of the file server with [tdi_download()] to a temporary
+#' folder, and show them on the map. The variable is chosen in
+#' `mod_request_ui()`.
 #'
 #' @param id,input,output,session Internal parameters for {shiny}.
 #'
@@ -57,16 +58,27 @@ mod_files_ui <- function(id) {
         inline = TRUE
       )
     ),
-    downloadButton(ns("download"), "Download data", class = "btn-primary")
+    # disabled, with a spinner, while the files download
+    input_task_button(
+      ns("fetch"),
+      label = "Show data",
+      icon = icon("eye"),
+      label_busy = "Downloading...",
+      type = "primary"
+    )
   )
 }
 
 #' files Server Functions
 #'
+#' @description Sets `r$data` (see `shown_files()`) and adds the files to
+#' `r$explored`.
+#'
 #' @param variable A reactive: the variable chosen.
+#' @param r The app's reactiveValues.
 #'
 #' @noRd
-mod_files_server <- function(id, variable) {
+mod_files_server <- function(id, variable, r) {
   moduleServer(id, function(input, output, session) {
     request <- reactive({
       files_request(
@@ -83,31 +95,30 @@ mod_files_server <- function(id, variable) {
       )
     })
 
-    output$download <- downloadHandler(
-      filename = function() files_filename(request()),
-      content = function(file) {
-        args <- request()
-        problem <- check_files_request(args)
-        if (!is.null(problem)) {
-          app_log("WARN", "files", "Invalid request: {problem}")
-          showNotification(problem, type = "warning")
-          stop(problem, call. = FALSE)
-        }
-        label <- files_label(args)
-        app_log("INFO", "files", "Downloading {label}")
-        start <- Sys.time()
-        paths <- download_files(args)
-        if (is.null(paths)) {
-          stop("The files could not be downloaded.", call. = FALSE)
-        }
-        bundle_files(paths, file, zip = is_zip(files_filename(args)))
-        app_log(
-          "INFO",
-          "files",
-          "Sent {label}: {length(paths)} file(s) in {elapsed_secs(start)} s"
-        )
+    observeEvent(input$fetch, {
+      args <- request()
+      problem <- check_files_request(args)
+      if (!is.null(problem)) {
+        app_log("WARN", "files", "Invalid request: {problem}")
+        showNotification(problem, type = "warning")
+        return(invisible())
       }
-    )
+      label <- files_label(args)
+      app_log("INFO", "files", "Downloading {label}")
+      start <- Sys.time()
+      paths <- download_files(args)
+      if (is.null(paths)) {
+        return(invisible())
+      }
+      app_log(
+        "INFO",
+        "files",
+        "Downloaded {label}: {length(paths)} file(s) in {elapsed_secs(start)} s"
+      )
+      shown <- shown_files(paths, args)
+      r$explored <- add_explored(r$explored, shown)
+      r$data <- shown
+    })
   })
 }
 
@@ -196,26 +207,6 @@ files_label <- function(args) {
   )
 }
 
-# Name of the file given to the user: the file itself when there is one,
-# otherwise a zip archive, e.g. TDIML_sst_daily_2026-04-01_2026-04-07.zip
-files_filename <- function(args) {
-  urls <- tryCatch(
-    file_urls(args$variable, args$time, args$time_resolution, args$statistic),
-    error = function(e) character()
-  )
-  if (length(urls) == 1) {
-    return(basename(urls))
-  }
-  parts <- c(
-    "TDIML",
-    args$variable,
-    args$time_resolution,
-    if (args$statistic != "mean") args$statistic,
-    unique(format(args$time))
-  )
-  paste0(paste(parts, collapse = "_"), ".zip")
-}
-
 # Call tdi_download() into a new temporary folder; warnings and errors are
 # shown to the user and logged. Returns the paths, or NULL on error.
 download_files <- function(args) {
@@ -240,16 +231,4 @@ download_files <- function(args) {
       invokeRestart("muffleWarning")
     }
   )
-}
-
-is_zip <- function(filename) grepl("\\.zip$", filename)
-
-# Zip `paths` into `file`, or copy the one file when `zip` is FALSE.
-bundle_files <- function(paths, file, zip) {
-  if (zip) {
-    zip::zip(file, paths, mode = "cherry-pick")
-  } else {
-    file.copy(paths[1], file, overwrite = TRUE)
-  }
-  invisible(file)
 }

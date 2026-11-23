@@ -73,14 +73,14 @@ mod_request_ui <- function(id) {
 
 #' request Server Functions
 #'
-#' @description Sets `r$data`: a list with `values` (from [tdi_fetch()]) and
-#' `spec` (its row of [tdi_datasets()]). Returns a reactive: the area
+#' @description Sets `r$data` (see `shown_erddap()` and `shown_files()`) and
+#' adds the files downloaded to `r$explored`. Returns a reactive: the area
 #' requested (lng1, lat1, lng2, lat2), or `NULL` when a coordinate is missing.
 #'
 #' @noRd
 mod_request_server <- function(id, r) {
   moduleServer(id, function(input, output, session) {
-    mod_files_server("files", variable = reactive(input$variable))
+    mod_files_server("files", variable = reactive(input$variable), r = r)
 
     area <- reactive({
       request_area(input$lon_min, input$lon_max, input$lat_min, input$lat_max)
@@ -111,7 +111,9 @@ mod_request_server <- function(id, r) {
         "data",
         "Downloaded {request_label(args)}: {nrow(values)} cells in {elapsed_secs(start)} s"
       )
-      r$data <- list(values = values, spec = dfo_spec(args$variable))
+      shown <- shown_erddap(values, dfo_spec(args$variable))
+      r$explored <- add_explored(r$explored, shown)
+      r$data <- shown
     })
 
     area

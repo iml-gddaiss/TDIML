@@ -34,24 +34,6 @@ test_that("files_request() reads the inputs of each time resolution", {
   expect_identical(clim$statistic, "sd")
 })
 
-test_that("files_filename() names one file as is and several as a zip", {
-  daily <- do.call(files_request, inputs)
-  expect_identical(files_filename(daily), "sst_daily_2026-04-22.nc")
-  range <- do.call(files_request, modifyList(inputs, list(period = "range")))
-  expect_identical(
-    files_filename(range),
-    "TDIML_sst_daily_2026-04-01_2026-04-07.zip"
-  )
-  clim <- do.call(
-    files_request,
-    modifyList(inputs, list(time_resolution = "climatology"))
-  )
-  expect_identical(
-    files_filename(clim),
-    "sst_climatologystandarddeviation_11.tif"
-  )
-})
-
 test_that("check_files_request() catches a reversed date range", {
   range <- do.call(
     files_request,
@@ -59,13 +41,4 @@ test_that("check_files_request() catches a reversed date range", {
   )
   expect_match(check_files_request(range), "before")
   expect_null(check_files_request(do.call(files_request, inputs)))
-})
-
-test_that("bundle_files() zips several files", {
-  dir <- withr::local_tempdir()
-  paths <- file.path(dir, c("a.nc", "b.nc"))
-  for (p in paths) writeLines("x", p)
-  out <- file.path(dir, "out")
-  bundle_files(paths, out, zip = TRUE)
-  expect_setequal(zip::zip_list(out)$filename, c("a.nc", "b.nc"))
 })

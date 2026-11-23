@@ -1,8 +1,9 @@
 #' Map helpers
 #'
-#' @description `base_map()` creates the map; `add_data_layer()` draws one
-#' date of the data returned by [tdi_fetch()] on it, and `add_request_area()`
-#' the outline of the area requested.
+#' @description `base_map()` creates the map; `add_raster_layer()` draws a
+#' raster on it (see `show_layer()`), `add_data_layer()` one date of the data
+#' returned by [tdi_fetch()], and `add_request_area()` the outline of the area
+#' requested.
 #'
 #' @noRd
 base_map <- function() {
@@ -77,8 +78,14 @@ data_to_raster <- function(data, variable, date) {
 
 # Palette shared by all dates of `data`, so that maps can be compared.
 data_palette <- function(data, variable, trans) {
-  values <- scale_values(data[[variable]], trans)
-  if (all(is.na(values))) {
+  scaled_palette(scale_values(data[[variable]], trans))
+}
+
+# Palette spanning `values`, already on the scale used for colours (see
+# scale_values()); NULL when there is no value.
+scaled_palette <- function(values) {
+  values <- values[is.finite(values)]
+  if (length(values) == 0) {
     return(NULL)
   }
   # widened a little: terra stores values as single precision floats, which
@@ -94,15 +101,23 @@ data_palette <- function(data, variable, trans) {
   pal
 }
 
-# Draw one date of `data` on a leaflet map (or proxy), with its legend. Only
-# clears the layer when the date has no data.
+# Draw one date of `data` on a leaflet map (or proxy), with its legend.
 add_data_layer <- function(map, data, spec, date) {
+  add_raster_layer(
+    map,
+    data_to_raster(data, spec$variable, date),
+    data_palette(data, spec$variable, spec$trans),
+    spec
+  )
+}
+
+# Draw a raster of the values of `spec` on a leaflet map (or proxy), with its
+# legend; `pal` is from scaled_palette(). Only clears the layer when the
+# raster has no value.
+add_raster_layer <- function(map, rst, pal, spec) {
   map <- map |>
     leaflet::clearGroup("Data") |>
     leaflet::removeControl("legend")
-  variable <- spec$variable
-  rst <- data_to_raster(data, variable, date)
-  pal <- data_palette(data, variable, spec$trans)
   if (is.null(rst) || is.null(pal) || all(is.na(terra::values(rst)))) {
     return(map)
   }
@@ -121,7 +136,7 @@ add_data_layer <- function(map, data, spec, date) {
     leaflet::addLegend(
       pal = pal,
       values = attr(pal, "domain"),
-      title = sprintf("%s (%s)", spec$long_name, spec$units),
+      title = glue::glue("{spec$long_name} ({spec$units})"),
       position = "topright",
       layerId = "legend",
       opacity = 0.85,
@@ -129,11 +144,10 @@ add_data_layer <- function(map, data, spec, date) {
     )
 }
 
-# Share of the cells of a date that have a value, in percent.
-coverage <- function(data, variable, date) {
-  x <- data[[variable]][data$time == as.Date(date)]
-  if (length(x) == 0) {
+# Share of the cells of a raster that have a value, in percent.
+raster_coverage <- function(rst) {
+  if (is.null(rst)) {
     return(0)
   }
-  round(100 * mean(!is.na(x)), 1)
+  round(100 * mean(!is.na(terra::values(rst, mat = FALSE))), 1)
 }

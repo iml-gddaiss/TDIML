@@ -37,9 +37,10 @@ test_that("scale_values() drops non-positive values on a log scale", {
   expect_identical(scale_values(c(0, 10), "identity"), c(0, 10))
 })
 
-test_that("coverage() is the share of cells with a value", {
-  expect_identical(coverage(fake_data(), "chl", "2026-04-21"), 83.3)
-  expect_identical(coverage(fake_data(), "chl", "2026-01-01"), 0)
+test_that("raster_coverage() is the share of cells with a value", {
+  rst <- data_to_raster(fake_data(), "chl", "2026-04-21")
+  expect_identical(raster_coverage(rst), 83.3)
+  expect_identical(raster_coverage(NULL), 0)
 })
 
 test_that("add_data_layer() adds the raster and its legend", {
