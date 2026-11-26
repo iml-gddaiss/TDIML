@@ -7,8 +7,14 @@ app_server <- function(input, output, session) {
   app_log("INFO", "session", "Started")
 
   r <- reactiveValues(
-    # data shown on the map (see shown_erddap()), and all files downloaded
+    # data just downloaded (see shown_erddap()), set by the request module
+    new = NULL,
+    # data kept (see add_shown()), the name of those shown on the map, and
+    # those data
+    datasets = list(),
+    current = NULL,
     data = NULL,
+    # all files downloaded
     explored = no_explored(),
     disclaimer_agreed = FALSE
   )
@@ -16,7 +22,7 @@ app_server <- function(input, output, session) {
   # disclaimer
   mod_dialog_disclaimers_server("show_dialog", r)
 
-  # request: sets r$data and returns the area requested
+  # request: sets r$new and returns the area requested
   area <- mod_request_server("request", r)
 
   # map
@@ -29,17 +35,85 @@ app_server <- function(input, output, session) {
     map_proxy() |> add_request_area(area())
   })
 
-  # a new download: list its dates (or months), showing the first one
+  # a new download replaces the data kept, or is added to them ("Keep
+  # previous data"); its first date (or month) is shown
+  first_label <- NULL
+  observeEvent(r$new, {
+    new <- r$new
+    r$explored <- add_explored(r$explored, new)
+    r$datasets <- add_shown(r$datasets, new, keep = isTRUE(input$keep_data))
+    first_label <<- new$labels[1]
+    r$current <- shown_key(new)
+    # files from the file server cover the whole grid
+    bbox <- if (new$source == "erddap") area() else NULL
+    map_proxy() |> fit_bbox(bbox %||% default_bbox())
+  })
+
+  observe({
+    req(r$current)
+    r$data <- r$datasets[[r$current]]
+  })
+
+  # which of the data kept are shown: "Variable" and "Time resolution" list
+  # what was downloaded, when there are several kinds
+  output$several_kinds <- reactive(length(r$datasets) > 1)
+  outputOptions(output, "several_kinds", suspendWhenHidden = FALSE)
+
+  observe({
+    req(r$current)
+    kinds <- shown_kinds(r$datasets)
+    variable <- kinds$variable[kinds$key == r$current]
+    variables <- unique(kinds$variable)
+    reg <- tdi_datasets()
+    updateSelectInput(
+      session,
+      "variable_shown",
+      choices = stats::setNames(
+        variables,
+        reg$long_name[match(variables, reg$variable)]
+      ),
+      selected = variable
+    )
+    same <- kinds[kinds$variable == variable, ]
+    updateSelectInput(
+      session,
+      "resolution_shown",
+      choices = stats::setNames(same$key, kind_label(same$kind)),
+      selected = r$current
+    )
+  })
+
+  observeEvent(input$variable_shown, {
+    kinds <- shown_kinds(r$datasets)
+    req(
+      input$variable_shown %in% kinds$variable,
+      input$variable_shown != kinds$variable[kinds$key == r$current]
+    )
+    r$current <- switch_variable(kinds, r$current, input$variable_shown)
+    app_log("INFO", "map", "Showing {r$current}")
+  })
+
+  observeEvent(input$resolution_shown, {
+    req(
+      input$resolution_shown %in% names(r$datasets),
+      input$resolution_shown != r$current
+    )
+    r$current <- input$resolution_shown
+    app_log("INFO", "map", "Showing {r$current}")
+  })
+
+  # list the dates (or months) of the data shown: the first one of a new
+  # download; else the date shown stays when the data have it
   observeEvent(r$data, {
+    labels <- r$data$labels
+    selected <- c(first_label, intersect(input$date_shown, labels), labels)[1]
+    first_label <<- NULL
     updateSelectInput(
       session,
       "date_shown",
-      choices = r$data$labels,
-      selected = r$data$labels[1]
+      choices = labels,
+      selected = selected
     )
-    # files from the file server cover the whole grid
-    bbox <- if (r$data$source == "erddap") area() else NULL
-    map_proxy() |> fit_bbox(bbox %||% default_bbox())
   })
 
   # raster of the date shown
@@ -74,27 +148,8 @@ app_server <- function(input, output, session) {
 
   # previous and next maps, in the order of "Date shown" (chronological);
   # only when there are several
-  output$map_nav <- renderUI({
-    req(length(r$data$labels) > 1)
-    div(
-      class = "btn-group",
-      role = "group",
-      `aria-label` = "Map shown",
-      actionButton(
-        "map_previous",
-        "Previous",
-        icon = icon("chevron-left"),
-        class = "btn-outline-primary",
-        # a new download shows its first map
-        disabled = TRUE
-      ),
-      actionButton(
-        "map_next",
-        tagList("Next", icon("chevron-right")),
-        class = "btn-outline-primary"
-      )
-    )
-  })
+  output$several_maps <- reactive(length(r$data$labels) > 1)
+  outputOptions(output, "several_maps", suspendWhenHidden = FALSE)
 
   show_neighbour <- function(step) {
     label <- neighbour_label(r$data$labels, input$date_shown, step)
@@ -107,8 +162,6 @@ app_server <- function(input, output, session) {
   # no previous map before the first one, no next map after the last one
   observe({
     req(length(r$data$labels) > 1, input$date_shown %in% r$data$labels)
-    # the buttons are rendered again with each download: run once they are
-    input$map_previous
     labels <- r$data$labels
     updateActionButton(
       session,

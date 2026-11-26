@@ -20,7 +20,15 @@ app_ui <- function(request) {
       sidebar = sidebar(
         width = 360,
         mod_request_ui("request"),
+        # the next download is added to the data explored, not replacing them
+        checkboxInput("keep_data", "Keep previous data", value = FALSE),
         hr(),
+        # which of the data kept are shown, when there are several kinds
+        conditionalPanel(
+          "output.several_kinds",
+          selectInput("variable_shown", "Variable", choices = NULL),
+          selectInput("resolution_shown", "Time resolution", choices = NULL)
+        ),
         selectInput("date_shown", "Date shown", choices = NULL),
         uiOutput("data_summary"),
         actionButton("reset_view", "Reset view", icon = icon("rotate-left"))
@@ -35,7 +43,25 @@ app_ui <- function(request) {
         # (when there are several), files of the data shown on the right
         div(
           class = "map-toolbar pt-2 d-flex flex-wrap align-items-center gap-2",
-          uiOutput("map_nav"),
+          conditionalPanel(
+            "output.several_maps",
+            div(
+              class = "btn-group",
+              role = "group",
+              `aria-label` = "Map shown",
+              actionButton(
+                "map_previous",
+                "Previous",
+                icon = icon("chevron-left"),
+                class = "btn-outline-primary"
+              ),
+              actionButton(
+                "map_next",
+                tagList("Next", icon("chevron-right")),
+                class = "btn-outline-primary"
+              )
+            )
+          ),
           div(class = "map-downloads ms-auto", uiOutput("download_ui"))
         )
       ),

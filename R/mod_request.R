@@ -34,7 +34,7 @@ mod_request_ui <- function(id) {
     conditionalPanel(
       "input.server == 'erddap'",
       ns = ns,
-      date_inputs(ns, date),
+      date_inputs(ns, date, max_days = max_days_erddap()),
       # stride input disabled for now: requests use stride = 1 (see server)
       # numericInput(ns("stride"), "Stride", value = 1, min = 1, step = 1),
       # myhelptxt(
@@ -73,8 +73,7 @@ mod_request_ui <- function(id) {
 
 #' request Server Functions
 #'
-#' @description Sets `r$data` (see `shown_erddap()` and `shown_files()`) and
-#' adds the files downloaded to `r$explored`. Returns a reactive: the area
+#' @description Sets `r$new` (see `shown_erddap()` and `shown_files()`). Returns a reactive: the area
 #' requested (lng1, lat1, lng2, lat2), or `NULL` when a coordinate is missing.
 #'
 #' @noRd
@@ -112,8 +111,7 @@ mod_request_server <- function(id, r) {
         "Downloaded {request_label(args)}: {nrow(values)} cells in {elapsed_secs(start)} s"
       )
       shown <- shown_erddap(values, dfo_spec(args$variable))
-      r$explored <- add_explored(r$explored, shown)
-      r$data <- shown
+      r$new <- shown
     })
 
     area
@@ -145,6 +143,12 @@ check_request <- function(args) {
   }
   if (length(args$time) == 2 && args$time[1] > args$time[2]) {
     return("The start of the date range must come before its end.")
+  }
+  if (length(args$time) == 2) {
+    too_long <- check_n_days(args$time, max_days_erddap())
+    if (!is.null(too_long)) {
+      return(too_long)
+    }
   }
   stride <- args$stride
   if (length(stride) != 1 || is.na(stride) || stride < 1 || stride %% 1 != 0) {

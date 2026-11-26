@@ -115,3 +115,77 @@ test_that("neighbour_label() gives the previous and next labels", {
   expect_null(neighbour_label(labels, "2026-05-01", 1))
   expect_null(neighbour_label(labels, NULL, 1))
 })
+
+test_that("add_shown() keeps data by variable and kind", {
+  dir <- withr::local_tempdir()
+  paths <- fake_files(
+    dir,
+    c(
+      "chl_monthly_2025-01-01.tif",
+      "chl_monthly_2025-02-01.tif",
+      "chl_monthly_2025-03-01.tif",
+      "sst_climatology_02.tif",
+      "sst_climatology_01.tif",
+      "sst_climatologystandarddeviation_01.tif"
+    )
+  )
+  chl <- list(variable = "chl", time_resolution = "monthly", statistic = "mean")
+  sst <- list(
+    variable = "sst",
+    time_resolution = "climatology",
+    statistic = "mean"
+  )
+  sd <- modifyList(sst, list(statistic = "sd"))
+
+  kept <- list() |>
+    add_shown(shown_files(paths[3], chl), keep = TRUE) |>
+    add_shown(shown_files(paths[4], sst), keep = TRUE) |>
+    add_shown(shown_files(paths[1:2], chl), keep = TRUE) |>
+    add_shown(shown_files(paths[5], sst), keep = TRUE) |>
+    add_shown(shown_files(paths[6], sd), keep = TRUE)
+  kinds <- shown_kinds(kept)
+  expect_identical(
+    kinds$key,
+    c(
+      "chl/file_monthly_mean",
+      "sst/file_climatology_mean",
+      "sst/file_climatology_sd"
+    )
+  )
+  expect_identical(
+    kind_label(kinds$kind),
+    c("Monthly", "Climatology", "Climatology: standard deviation")
+  )
+
+  # same variable and kind: shown together, in chronological order
+  months <- kept[["chl/file_monthly_mean"]]
+  expect_identical(months$labels, c("2025-01", "2025-02", "2025-03"))
+  expect_identical(months$file("2025-03")$name, "chl_monthly_2025-03-01.tif")
+  expect_identical(months$file("2025-01")$name, "chl_monthly_2025-01-01.tif")
+  expect_s4_class(months$raster("2025-03"), "SpatRaster")
+  # values are 0.5 to 8, times 1 to 3 (see fake_files())
+  expect_equal(
+    attr(months$palette, "domain"),
+    log10(c(0.5, 24)),
+    tolerance = 1e-5
+  )
+  expect_identical(
+    kept[["sst/file_climatology_mean"]]$labels,
+    c("January", "February")
+  )
+
+  # the kind shown is kept when the variable chosen has it
+  expect_identical(
+    switch_variable(kinds, "sst/file_climatology_sd", "chl"),
+    "chl/file_monthly_mean"
+  )
+  expect_identical(
+    switch_variable(kinds, "chl/file_monthly_mean", "sst"),
+    "sst/file_climatology_mean"
+  )
+
+  # without `keep`, only the new data
+  alone <- add_shown(kept, shown_files(paths[6], sd), keep = FALSE)
+  expect_named(alone, "sst/file_climatology_sd")
+  expect_identical(nrow(shown_kinds(list())), 0L)
+})

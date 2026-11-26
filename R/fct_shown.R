@@ -3,6 +3,9 @@
 #' @description `r$data` holds the data shown on the map, whichever server
 #' they come from: a list with
 #' * `source`: `"erddap"` or `"file"`;
+#' * `kind`: the kind of data, e.g. `"file_monthly_count"` (see
+#'   `kind_label()`); data of the same variable and kind are shown together
+#'   (see `add_shown()`);
 #' * `spec`: the row of [tdi_datasets()] of the variable, with the name,
 #'   units, and scale of the statistic shown;
 #' * `labels`: what can be shown (dates, months), listed in "Date shown";
@@ -18,6 +21,7 @@
 shown_erddap <- function(values, spec) {
   list(
     source = "erddap",
+    kind = "erddap_daily",
     spec = spec,
     labels = format(sort(unique(values$time))),
     raster = function(label) data_to_raster(values, spec$variable, label),
@@ -38,6 +42,7 @@ shown_files <- function(paths, args) {
   ranges <- lapply(paths, raster_range, trans = spec$trans)
   list(
     source = "file",
+    kind = paste("file", args$time_resolution, args$statistic, sep = "_"),
     spec = spec,
     labels = names(paths),
     raster = function(label) terra::rast(paths[[label]]),
@@ -46,6 +51,86 @@ shown_files <- function(paths, args) {
       list(path = paths[[label]], name = basename(paths[[label]]))
     }
   )
+}
+
+# Kinds of data, as listed in "Time resolution".
+kind_label <- function(kind) {
+  labels <- c(
+    file_daily_mean = "Daily",
+    erddap_daily = "Daily (ERDDAP server)",
+    file_monthly_mean = "Monthly",
+    file_monthly_count = "Monthly: number of days",
+    file_climatology_mean = "Climatology",
+    file_climatology_sd = "Climatology: standard deviation"
+  )
+  unname(labels[kind])
+}
+
+# Name of data in the list of the data kept: its variable and kind.
+shown_key <- function(shown) {
+  paste(shown$spec$variable, shown$kind, sep = "/")
+}
+
+# Add the data downloaded (`new`) to the data kept, a list named by
+# shown_key(): with those of the same variable and kind if any (see
+# merge_shown()). Without `keep`, only `new` is kept.
+add_shown <- function(datasets, new, keep) {
+  if (!keep) {
+    datasets <- list()
+  }
+  key <- shown_key(new)
+  old <- datasets[[key]]
+  datasets[[key]] <- if (is.null(old)) new else merge_shown(old, new)
+  datasets
+}
+
+# Data of the same variable and kind, shown together: the labels of both, in
+# chronological order, with a palette spanning both. A label of both is taken
+# from `new`.
+merge_shown <- function(old, new) {
+  pick <- function(label) if (label %in% new$labels) new else old
+  domain <- c(attr(old$palette, "domain"), attr(new$palette, "domain"))
+  utils::modifyList(
+    new,
+    list(
+      labels = sort_labels(c(old$labels, new$labels)),
+      raster = function(label) pick(label)$raster(label),
+      palette = scaled_palette(domain, new$spec$palette),
+      file = function(label) pick(label)$file(label)
+    )
+  )
+}
+
+# Labels in chronological order, each once: months of the climatology by
+# month, dates and months as text.
+sort_labels <- function(labels) {
+  if (all(labels %in% month.name)) {
+    return(month.name[month.name %in% labels])
+  }
+  sort(unique(labels))
+}
+
+# The data kept, as a data frame of `key` (see shown_key()), `variable`, and
+# `kind`.
+shown_kinds <- function(datasets) {
+  data.frame(
+    key = names(datasets) %||% character(),
+    variable = vapply(
+      datasets,
+      function(x) x$spec$variable,
+      "",
+      USE.NAMES = FALSE
+    ),
+    kind = vapply(datasets, `[[`, "", "kind", USE.NAMES = FALSE)
+  )
+}
+
+# Key of the data to show when `variable` is chosen: of the kind shown
+# (`current`, a key) when that variable has it, else the first downloaded.
+switch_variable <- function(kinds, current, variable) {
+  same <- kinds[kinds$variable == variable, ]
+  kind <- kinds$kind[kinds$key == current]
+  c(same$key[same$kind %in% kind], same$key)[1]
 }
 
 # Label shown `step` positions after `label` (before, when negative) in

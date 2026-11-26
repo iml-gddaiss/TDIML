@@ -31,6 +31,19 @@ test_that("check_request() catches what the user can fix", {
   )
 })
 
+test_that("check_request() limits date ranges to a week", {
+  args <- list(
+    variable = "sst",
+    time = as.Date(c("2026-04-01", "2026-04-07")),
+    longitude = c(-65, -60),
+    latitude = c(46, 50),
+    stride = 1
+  )
+  expect_null(check_request(args))
+  args$time[2] <- as.Date("2026-04-08")
+  expect_match(check_request(args), "8 days.*7 days at most")
+})
+
 test_that("condition_text() gives cli messages as plain text", {
   e <- tryCatch(
     cli::cli_abort(c("Unknown variable: {.val x}.", "i" = "Try {.val sst}.")),

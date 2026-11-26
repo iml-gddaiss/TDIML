@@ -31,7 +31,10 @@ test_that("tdi_download() rejects bad arguments before downloading", {
   expect_error(tdi_download("foo", "2026-04-22"), "Unknown variable")
   expect_error(tdi_download("sst", "nope"), "one date or two dates")
   expect_error(tdi_download("sst", 13, "climatology"), "from 1 to 12")
-  expect_error(tdi_download("sst", "2026-04-22", statistic = "sd"), "not available")
+  expect_error(
+    tdi_download("sst", "2026-04-22", statistic = "sd"),
+    "not available"
+  )
   expect_error(tdi_download("sst", "2026-04-22", "hourly"), "should be one of")
 })
 

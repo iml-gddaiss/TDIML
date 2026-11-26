@@ -25,20 +25,42 @@ mod_files_ui <- function(id) {
     conditionalPanel(
       "input.time_resolution == 'daily'",
       ns = ns,
-      date_inputs(ns, date)
+      date_inputs(ns, date, max_days = max_days_files())
     ),
     conditionalPanel(
       "input.time_resolution == 'monthly'",
       ns = ns,
-      layout_columns(
-        col_widths = c(6, 6),
-        selectInput(
-          ns("year"),
-          "Year",
-          choices = rev(seq(1997, as.integer(format(Sys.Date(), "%Y")))),
-          selected = format(date, "%Y")
+      radioButtons(
+        ns("monthly_period"),
+        "Time",
+        choices = c("Single month" = "month", "Month range" = "range"),
+        inline = TRUE
+      ),
+      conditionalPanel(
+        "input.monthly_period == 'month'",
+        ns = ns,
+        year_month_inputs(ns("year"), ns("month"), date)
+      ),
+      conditionalPanel(
+        "input.monthly_period == 'range'",
+        ns = ns,
+        year_month_inputs(
+          ns("start_year"),
+          ns("start_month"),
+          seq(
+            as.Date(format(date, "%Y-%m-01")),
+            by = "-2 months",
+            length.out = 2
+          )[2],
+          prefix = "Start"
         ),
-        month_input(ns("month"), selected = as.integer(format(date, "%m")))
+        year_month_inputs(
+          ns("end_year"),
+          ns("end_month"),
+          date,
+          prefix = "End"
+        ),
+        myhelptxt(glue::glue("At most {max_months_files()} months."))
       ),
       radioButtons(
         ns("monthly_statistic"),
@@ -50,7 +72,22 @@ mod_files_ui <- function(id) {
     conditionalPanel(
       "input.time_resolution == 'climatology'",
       ns = ns,
-      month_input(ns("clim_month"), selected = as.integer(format(date, "%m"))),
+      radioButtons(
+        ns("clim_period"),
+        "Time",
+        choices = c("Selected months" = "months", "All months" = "all"),
+        inline = TRUE
+      ),
+      conditionalPanel(
+        "input.clim_period == 'months'",
+        ns = ns,
+        month_input(
+          ns("clim_month"),
+          selected = as.integer(format(date, "%m")),
+          label = NULL,
+          multiple = TRUE
+        )
+      ),
       radioButtons(
         ns("clim_statistic"),
         "Statistic",
@@ -71,8 +108,7 @@ mod_files_ui <- function(id) {
 
 #' files Server Functions
 #'
-#' @description Sets `r$data` (see `shown_files()`) and adds the files to
-#' `r$explored`.
+#' @description Sets `r$new` (see `shown_files()`).
 #'
 #' @param variable A reactive: the variable chosen.
 #' @param r The app's reactiveValues.
@@ -87,9 +123,15 @@ mod_files_server <- function(id, variable, r) {
         period = input$period,
         date = input$date,
         range = input$range,
+        monthly_period = input$monthly_period,
         year = input$year,
         month = input$month,
+        start_year = input$start_year,
+        start_month = input$start_month,
+        end_year = input$end_year,
+        end_month = input$end_month,
         monthly_statistic = input$monthly_statistic,
+        clim_period = input$clim_period,
         clim_month = input$clim_month,
         clim_statistic = input$clim_statistic
       )
@@ -116,14 +158,30 @@ mod_files_server <- function(id, variable, r) {
         "Downloaded {label}: {length(paths)} file(s) in {elapsed_secs(start)} s"
       )
       shown <- shown_files(paths, args)
-      r$explored <- add_explored(r$explored, shown)
-      r$data <- shown
+      r$new <- shown
     })
   })
 }
 
-# Single date or date range, as for the ERDDAP server (see mod_request_ui()).
-date_inputs <- function(ns, date) {
+# Longest periods downloaded at once: days of a date range (file server and
+# ERDDAP server), and months of a month range.
+max_days_files <- function() 31
+max_days_erddap <- function() 7
+max_months_files <- function() 12
+
+# Number of days of a date range, both ends included.
+n_days <- function(range) {
+  as.integer(diff(as.Date(range))) + 1L
+}
+
+# Number of months of a month range, both ends included.
+n_months <- function(range) {
+  length(seq(range[1], range[2], by = "month"))
+}
+
+# Single date or date range (of `max_days` days at most), as for the ERDDAP
+# server (see mod_request_ui()).
+date_inputs <- function(ns, date, max_days) {
   tagList(
     radioButtons(
       ns("period"),
@@ -139,18 +197,56 @@ date_inputs <- function(ns, date) {
     conditionalPanel(
       "input.period == 'range'",
       ns = ns,
-      dateRangeInput(ns("range"), NULL, start = date - 6, end = date)
+      dateRangeInput(ns("range"), NULL, start = date - 6, end = date),
+      myhelptxt(glue::glue("At most {max_days} days."))
     )
   )
 }
 
-month_input <- function(id, selected) {
+# One month or several (`multiple`), as numbers from 1 to 12.
+month_input <- function(id, selected, label = "Month", multiple = FALSE) {
   selectInput(
     id,
-    "Month",
+    label,
     choices = stats::setNames(1:12, month.name),
-    selected = selected
+    selected = selected,
+    multiple = multiple
   )
+}
+
+# Year and month of a monthly file, side by side; `date` gives the defaults.
+year_month_inputs <- function(year_id, month_id, date, prefix = NULL) {
+  layout_columns(
+    col_widths = c(6, 6),
+    selectInput(
+      year_id,
+      to_sentence(prefix, "Year"),
+      choices = rev(seq(1997, as.integer(format(Sys.Date(), "%Y")))),
+      selected = format(date, "%Y")
+    ),
+    month_input(
+      month_id,
+      selected = as.integer(format(date, "%m")),
+      label = to_sentence(prefix, "Month")
+    )
+  )
+}
+
+# "Year", or "Start year" with a prefix.
+to_sentence <- function(prefix, label) {
+  if (is.null(prefix)) {
+    return(label)
+  }
+  paste(prefix, tolower(label))
+}
+
+# First day of a month, from the values of year_month_inputs(); NA when one
+# is missing.
+month_date <- function(year, month) {
+  if (length(year) != 1 || length(month) != 1) {
+    return(as.Date(NA))
+  }
+  as.Date(sprintf("%s-%02d-01", year, as.integer(month)))
 }
 
 # Arguments of tdi_download() from the inputs of mod_files_ui().
@@ -160,9 +256,15 @@ files_request <- function(
   period,
   date,
   range,
+  monthly_period,
   year,
   month,
+  start_year,
+  start_month,
+  end_year,
+  end_month,
   monthly_statistic,
+  clim_period,
   clim_month,
   clim_statistic
 ) {
@@ -176,13 +278,21 @@ files_request <- function(
     ),
     monthly = list(
       variable = variable,
-      time = as.Date(sprintf("%s-%02d-01", year, as.integer(month))),
+      time = if (identical(monthly_period, "range")) {
+        c(month_date(start_year, start_month), month_date(end_year, end_month))
+      } else {
+        month_date(year, month)
+      },
       time_resolution = "monthly",
       statistic = monthly_statistic
     ),
     climatology = list(
       variable = variable,
-      time = as.integer(clim_month),
+      time = if (identical(clim_period, "all")) {
+        1:12
+      } else {
+        as.integer(clim_month)
+      },
       time_resolution = "climatology",
       statistic = clim_statistic
     )
@@ -192,16 +302,53 @@ files_request <- function(
 # Problems the user can fix, as a message; NULL when there is none.
 check_files_request <- function(args) {
   if (length(args$time) == 0 || anyNA(args$time)) {
-    return("Please choose a date.")
+    return(switch(
+      args$time_resolution,
+      daily = "Please choose a date.",
+      monthly = "Please choose a month.",
+      climatology = "Please choose at least one month."
+    ))
+  }
+  if (args$time_resolution == "climatology") {
+    return(NULL)
   }
   if (length(args$time) == 2 && args$time[1] > args$time[2]) {
-    return("The start of the date range must come before its end.")
+    return(switch(
+      args$time_resolution,
+      daily = "The start of the date range must come before its end.",
+      monthly = "The start of the month range must come before its end."
+    ))
+  }
+  if (args$time_resolution == "daily" && length(args$time) == 2) {
+    return(check_n_days(args$time, max_days_files()))
+  }
+  if (length(args$time) == 2 && n_months(args$time) > max_months_files()) {
+    return(glue::glue(
+      "The month range covers {n_months(args$time)} months: please choose ",
+      "{max_months_files()} months at most."
+    ))
   }
   NULL
 }
 
+# Message when a date range (start before end) covers more than `max_days`
+# days; NULL otherwise.
+check_n_days <- function(range, max_days) {
+  if (n_days(range) <= max_days) {
+    return(NULL)
+  }
+  as.character(glue::glue(
+    "The date range covers {n_days(range)} days: please choose {max_days} ",
+    "days at most."
+  ))
+}
+
 files_label <- function(args) {
-  time <- paste(unique(format(args$time)), collapse = " to ")
+  time <- if (args$time_resolution == "climatology") {
+    if (length(args$time) == 12) "all months" else toString(args$time)
+  } else {
+    paste(unique(format(args$time)), collapse = " to ")
+  }
   glue::glue(
     "{args$variable}, {args$time_resolution}, {args$statistic}, {time}"
   )
