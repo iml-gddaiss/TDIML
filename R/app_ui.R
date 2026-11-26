@@ -65,6 +65,16 @@ app_ui <- function(request) {
           div(class = "map-downloads ms-auto", uiOutput("download_ui"))
         )
       ),
+      nav_panel(
+        title = "Plot",
+        icon = icon("chart-simple"),
+        # boxplot of the values of the map shown, or of all dates available
+        checkboxInput("plot_all", "Show all available dates", value = FALSE),
+        plotOutput("boxplot", height = "100%"),
+        myhelptxt(
+          "Values of the whole map. Whiskers extend to the most extreme value within 1.5 times the height of the box; values beyond are not shown."
+        )
+      ),
       nav_spacer(),
       nav_item(input_dark_mode(id = "dark_mode", mode = "light")),
       footer = tags$footer(

@@ -189,3 +189,29 @@ test_that("add_shown() keeps data by variable and kind", {
   expect_named(alone, "sst/file_climatology_sd")
   expect_identical(nrow(shown_kinds(list())), 0L)
 })
+
+test_that("shown_boxes() gives the boxplot of each map", {
+  dir <- withr::local_tempdir()
+  paths <- fake_files(
+    dir,
+    c("chl_monthly_2025-01-01.tif", "chl_monthly_2025-02-01.tif")
+  )
+  shown <- shown_files(
+    paths,
+    list(variable = "chl", time_resolution = "monthly", statistic = "mean")
+  )
+  boxes <- shown_boxes(shown)
+  expect_identical(levels(boxes$label), c("2025-01", "2025-02"))
+  expect_identical(boxes$n, c(5L, 5L))
+  # values 0.5, 1, 2, 4, 8 (times 2 in February), on a log scale
+  expect_equal(boxes$ymin, c(0.5, 1), tolerance = 1e-5)
+  expect_equal(boxes$middle, c(2, 4), tolerance = 1e-5)
+  expect_equal(boxes$ymax, c(8, 16), tolerance = 1e-5)
+  expect_identical(nrow(shown_boxes(shown, "2025-02")), 1L)
+
+  p <- plot_boxes(boxes, shown$spec, highlight = "2025-02")
+  expect_s3_class(p, "ggplot")
+  built <- ggplot2::ggplot_build(p)$data[[1]]
+  expect_identical(nrow(built), 2L)
+  expect_false(built$fill[1] == built$fill[2])
+})

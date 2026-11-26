@@ -146,6 +146,36 @@ app_server <- function(input, output, session) {
     ))
   })
 
+  # boxplot of the values of the map shown, or one boxplot per date available
+  # (the date shown stands out)
+  all_boxes <- reactive({
+    req(r$data)
+    withProgress(shown_boxes(r$data), message = "Reading the data...")
+  })
+
+  output$boxplot <- renderPlot(
+    {
+      validate(need(
+        r$data,
+        "Choose a server, a variable, and a time, then click Show data."
+      ))
+      req(input$date_shown %in% r$data$labels)
+      boxes <- if (isTRUE(input$plot_all)) {
+        all_boxes()
+      } else {
+        shown_boxes(r$data, input$date_shown)
+      }
+      validate(need(boxes, "The data shown have no value."))
+      plot_boxes(
+        boxes,
+        r$data$spec,
+        highlight = if (nrow(boxes) > 1) input$date_shown,
+        dark = identical(input$dark_mode, "dark")
+      )
+    },
+    bg = "transparent"
+  )
+
   # previous and next maps, in the order of "Date shown" (chronological);
   # only when there are several
   output$several_maps <- reactive(length(r$data$labels) > 1)

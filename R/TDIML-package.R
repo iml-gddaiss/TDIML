@@ -21,6 +21,10 @@
 
 # Columns used in ggplot2::aes() by tdi_plot_map().
 utils::globalVariables(c("longitude", "latitude", "value", "time"))
+# and by plot_boxes()
+utils::globalVariables(
+  c("label", "ymin", "lower", "middle", "upper", "ymax", "highlight")
+)
 
 
 # access to file in extdata
