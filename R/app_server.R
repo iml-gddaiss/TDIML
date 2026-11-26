@@ -72,6 +72,56 @@ app_server <- function(input, output, session) {
     ))
   })
 
+  # previous and next maps, in the order of "Date shown" (chronological);
+  # only when there are several
+  output$map_nav <- renderUI({
+    req(length(r$data$labels) > 1)
+    div(
+      class = "btn-group",
+      role = "group",
+      `aria-label` = "Map shown",
+      actionButton(
+        "map_previous",
+        "Previous",
+        icon = icon("chevron-left"),
+        class = "btn-outline-primary",
+        # a new download shows its first map
+        disabled = TRUE
+      ),
+      actionButton(
+        "map_next",
+        tagList("Next", icon("chevron-right")),
+        class = "btn-outline-primary"
+      )
+    )
+  })
+
+  show_neighbour <- function(step) {
+    label <- neighbour_label(r$data$labels, input$date_shown, step)
+    req(label)
+    updateSelectInput(session, "date_shown", selected = label)
+  }
+  observeEvent(input$map_previous, show_neighbour(-1))
+  observeEvent(input$map_next, show_neighbour(1))
+
+  # no previous map before the first one, no next map after the last one
+  observe({
+    req(length(r$data$labels) > 1, input$date_shown %in% r$data$labels)
+    # the buttons are rendered again with each download: run once they are
+    input$map_previous
+    labels <- r$data$labels
+    updateActionButton(
+      session,
+      "map_previous",
+      disabled = is.null(neighbour_label(labels, input$date_shown, -1))
+    )
+    updateActionButton(
+      session,
+      "map_next",
+      disabled = is.null(neighbour_label(labels, input$date_shown, 1))
+    )
+  })
+
   # downloads: the file of the data shown (for the ERDDAP server, the netCDF
   # file of all dates), and all files downloaded in the session
   shown_file <- reactive({
@@ -84,7 +134,7 @@ app_server <- function(input, output, session) {
   output$download_ui <- renderUI({
     req(shown_file())
     div(
-      class = "d-flex flex-wrap gap-2",
+      class = "d-flex flex-wrap justify-content-end gap-2",
       downloadButton(
         "download_data",
         "Download data shown",

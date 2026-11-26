@@ -48,6 +48,16 @@ shown_files <- function(paths, args) {
   )
 }
 
+# Label shown `step` positions after `label` (before, when negative) in
+# `labels`; NULL when there is none.
+neighbour_label <- function(labels, label, step) {
+  i <- match(label, labels) + step
+  if (length(i) != 1 || is.na(i) || i < 1 || i > length(labels)) {
+    return(NULL)
+  }
+  labels[[i]]
+}
+
 # Row of tdi_datasets() for a statistic of the file server: counts are a
 # number of days, standard deviations are mapped on a linear scale.
 file_spec <- function(variable, statistic) {

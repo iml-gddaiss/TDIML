@@ -1,6 +1,6 @@
 Package: TDIML
 Title: Access Satellite Ocean Data for the Gulf of St. Lawrence
-Version: 0.2.0
+Version: 0.2.0.9000
 Authors@R: c(
     person(
         "Kevin", "Cazelles", role = c("aut", "cre"),
@@ -31,7 +31,7 @@ Imports:
     leaflet,
     logger,
     rerddap,
-    shiny,
+    shiny (>= 1.8.1),
     terra,
     utils,
     viridisLite,
@@ -41,8 +41,10 @@ Suggests:
     knitr,
     pkgload (>= 1.4.0),
     rmarkdown,
+    shinytest2,
     testthat (>= 3.0.0),
     withr
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.0.0
+RoxygenNote: 7.3.3

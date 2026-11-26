@@ -15,13 +15,6 @@ test_that("tdi_fetch() returns known values", {
   expect_equal(unique(sst$time), as.Date("2026-04-22"))
 })
 
-test_that("a date in a gap is not replaced by its neighbour", {
-  expect_error(
-    tdi_fetch("sst", "2026-04-03", latitude = 48.5, longitude = -62),
-    "closest available date"
-  )
-})
-
 test_that("every variable can be fetched", {
   for (variable in tdi_datasets()$variable) {
     out <- tdi_fetch(

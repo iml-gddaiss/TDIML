@@ -11,6 +11,23 @@
     min-height: 400px;
 }
 
+/* No horizontal scroll bar on narrow windows: the main panel shrinks with the
+   window (bslib keeps it at least 576px wide). */
+.bslib-page-main {
+    --bslib-page-main-min-width: 0px;
+}
+
+/* The bar below the map never widens the page: it takes the width of the
+   panel, and its buttons wrap when they do not fit. */
+.map-toolbar {
+    width: 0;
+    min-width: 100%;
+}
+
+.map-downloads {
+    min-width: 0;
+}
+
 /* ---------- Leaflet ---------- */
 
 /* Controls sit on the map tiles, which stay light in both modes, so they

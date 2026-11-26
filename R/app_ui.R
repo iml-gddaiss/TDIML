@@ -31,8 +31,13 @@ app_ui <- function(request) {
         # fills the page body (the nav panel is fillable); see extra.css for
         # the minimum height on small screens
         leaflet::leafletOutput("map", height = "100%"),
-        # the netCDF file of the data shown, once some are downloaded
-        div(class = "pt-2", uiOutput("download_ui"))
+        # once some data are downloaded: previous and next maps on the left
+        # (when there are several), files of the data shown on the right
+        div(
+          class = "map-toolbar pt-2 d-flex flex-wrap align-items-center gap-2",
+          uiOutput("map_nav"),
+          div(class = "map-downloads ms-auto", uiOutput("download_ui"))
+        )
       ),
       nav_spacer(),
       nav_item(input_dark_mode(id = "dark_mode", mode = "light")),

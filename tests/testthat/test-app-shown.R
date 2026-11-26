@@ -105,3 +105,13 @@ test_that("shown_erddap() gives the netCDF file under its own name", {
     "TDIML_sst_2026-04-01_2026-04-02.nc"
   )
 })
+
+test_that("neighbour_label() gives the previous and next labels", {
+  labels <- c("2026-04-01", "2026-04-02", "2026-04-03")
+  expect_identical(neighbour_label(labels, "2026-04-02", -1), "2026-04-01")
+  expect_identical(neighbour_label(labels, "2026-04-02", 1), "2026-04-03")
+  expect_null(neighbour_label(labels, "2026-04-01", -1))
+  expect_null(neighbour_label(labels, "2026-04-03", 1))
+  expect_null(neighbour_label(labels, "2026-05-01", 1))
+  expect_null(neighbour_label(labels, NULL, 1))
+})
