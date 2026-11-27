@@ -163,30 +163,41 @@ app_server <- function(input, output, session) {
     )
   })
 
+  # boxes plotted: of the date shown, or of all dates ("Show all available
+  # dates"); NULL when the data shown have no value
+  plotted_boxes <- reactive({
+    req(r$data, input$date_shown %in% r$data$labels)
+    if (isTRUE(input$plot_all)) {
+      all_boxes()
+    } else {
+      shown_boxes(r$data, input$date_shown)
+    }
+  })
+
+  # "Log scale" is offered only when the boxes plotted can be drawn on one
+  # (values above zero only)
+  log_possible <- reactive({
+    boxes <- plotted_boxes()
+    !is.null(boxes) && all(boxes$ymin > 0)
+  })
+  output$log_possible <- reactive(log_possible())
+  outputOptions(output, "log_possible", suspendWhenHidden = FALSE)
+
   output$boxplot <- renderPlot(
     {
       validate(need(
         r$data,
         "Choose a server, a variable, and a time, then click Show data."
       ))
-      req(input$date_shown %in% r$data$labels)
-      boxes <- if (isTRUE(input$plot_all)) {
-        all_boxes()
-      } else {
-        shown_boxes(r$data, input$date_shown)
-      }
+      boxes <- plotted_boxes()
       validate(need(boxes, "The data shown have no value."))
-      log <- isTRUE(input$plot_log)
-      validate(need(
-        !log || all(boxes$ymin > 0),
-        "A log scale needs positive values only: untick Log scale."
-      ))
       plot_boxes(
         boxes,
         r$data$spec,
         highlight = if (nrow(boxes) > 1) input$date_shown,
         dark = identical(input$dark_mode, "dark"),
-        log = log
+        # the checkbox is hidden when a log scale is not possible
+        log = isTRUE(input$plot_log) && log_possible()
       )
     },
     bg = "transparent"

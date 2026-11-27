@@ -221,4 +221,11 @@ test_that("shown_boxes() gives the boxplot of each map", {
   }
   expect_identical(y_trans(p), "log-10")
   expect_identical(y_trans(plot_boxes(boxes, shown$spec, log = FALSE)), "identity")
+  expect_null(p$labels$caption)
+
+  # values not all positive: the y-axis stays linear, and a caption says why
+  boxes$ymin[1] <- 0
+  p0 <- plot_boxes(boxes, shown$spec, log = TRUE)
+  expect_identical(y_trans(p0), "identity")
+  expect_match(p0$labels$caption, "log scale needs values above zero")
 })

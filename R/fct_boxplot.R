@@ -52,7 +52,8 @@ shown_boxes <- function(shown, labels = shown$labels) {
 # Boxplots of `boxes` (from shown_boxes()), one per label; the box of
 # `highlight` (a label) stands out. `dark` draws for a dark background. `log`
 # puts the y-axis on a log scale; by default, when the variable is mapped on
-# one. Boxes with a value that is not positive cannot be drawn on a log scale.
+# one. Boxes with a value that is not positive cannot be drawn on a log scale:
+# the y-axis then stays linear, and a caption says why.
 plot_boxes <- function(
   boxes,
   spec,
@@ -61,6 +62,9 @@ plot_boxes <- function(
   log = identical(spec$trans, "log10")
 ) {
   ink <- if (dark) "#edf3f7" else "#07485e"
+  log <- isTRUE(log)
+  no_log <- log && !all(boxes$ymin > 0)
+  log <- log && !no_log
   boxes$highlight <- boxes$label %in% highlight
   many <- nrow(boxes) > 8
   p <- ggplot2::ggplot(boxes, ggplot2::aes(x = label)) +
@@ -86,7 +90,13 @@ plot_boxes <- function(
       guide = "none"
     ) +
     ggplot2::scale_x_discrete(drop = FALSE) +
-    ggplot2::labs(x = NULL, y = glue::glue("{spec$long_name} ({spec$units})")) +
+    ggplot2::labs(
+      x = NULL,
+      y = glue::glue("{spec$long_name} ({spec$units})"),
+      caption = if (no_log) {
+        "Linear scale: a log scale needs values above zero, and some are not."
+      }
+    ) +
     ggplot2::theme_minimal(base_size = 16) +
     ggplot2::theme(
       text = ggplot2::element_text(colour = ink),
@@ -100,9 +110,10 @@ plot_boxes <- function(
       panel.grid = ggplot2::element_line(
         colour = if (dark) "#396d7e" else "#cddadf"
       ),
-      plot.background = ggplot2::element_rect(fill = NA, colour = NA)
+      plot.background = ggplot2::element_rect(fill = NA, colour = NA),
+      plot.caption = ggplot2::element_text(colour = ink, hjust = 0)
     )
-  if (isTRUE(log)) {
+  if (log) {
     p <- p + ggplot2::scale_y_log10()
   }
   p

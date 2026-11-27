@@ -74,8 +74,12 @@ app_ui <- function(request) {
           # boxplot of the values of the map shown, or of all dates available
           checkboxInput("plot_all", "Show all available dates", value = FALSE),
           # y-axis on a log scale; ticked by default for the variables mapped
-          # on a log scale (see the server)
-          checkboxInput("plot_log", "Log scale", value = FALSE)
+          # on a log scale, and shown only when the values plotted are all
+          # above zero (see the server)
+          conditionalPanel(
+            "output.log_possible",
+            checkboxInput("plot_log", "Log scale", value = FALSE)
+          )
         ),
         myhelptxt(
           "Values of the whole map. Whiskers extend to the most extreme value within 1.5 times the height of the box; values beyond are not shown."
