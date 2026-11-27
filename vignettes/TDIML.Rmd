@@ -19,11 +19,28 @@ knitr::opts_chunk$set(
 ```
 
 The `{TDIML}` package downloads daily satellite ocean data for the Estuary
-and Gulf of St. Lawrence. It leverages the `{rerddap}` package to retrieve data using the St. Lawrence Global Observatory (SLGO) ERDDAP server. This vignette starts by briefly explaining how to call the server and then walks the user through the `{TDIML}` main functions to download datasets and draw maps.
+and Gulf of St. Lawrence (see <https://catalogue.ogsl.ca/dataset/ca-cioos_28435c4a-f309-47d1-905c-c89e27a3d3f9?local=fr>). It does so by leveraging either the file server where data are hosted or the St. Lawrence Global Observatory (SLGO) ERDDAP server. This vignette starts by briefly explaining how to call the servers and then walks the user through the main functions of `{TDIML}` to download datasets and draw maps.
+
+
+# Downloading data
+
+## Working with the file server
+
+The data are hosted on one of DFO's servers (<https://tdiml.que.digitaloceans.ca/TDIML/data/>) and are available through HTTPS requests (i.e. clicking on the desired file downloads it). Three temporal resolutions are available: climatology (monthly mean over 25 years), monthly (monthly mean) and daily. Below is the list of available variables:
+
+- chl: Chlorophyll-a concentration,
+- mld: Mixed layer depth,
+- sic: Sea ice concentration,
+- sss: Sea surface salinity,
+- sst: Sea surface temperature,
+- wsp: Wind speed.
+
+Note that `par` (light 2FILL) and `moo` (light 2FILL) will be added soon.
 
 
 
-# Working with SLGO's ERDDAP server
+
+## Working with SLGO's ERDDAP server
 
 As explained on the NOAA website <https://www.ncei.noaa.gov/erddap/index.html>:
 
@@ -36,7 +53,7 @@ In a nutshell, an ERDDAP (Environmental Research Division's Data Access Program)
 - handles conversion between various formats;
 - publishes metadata.
 
-All of this is done through plain URLs, so it works with any system that can make HTTP requests, including R. Fortunately, there is already an R package that facilitates the interaction with ERDDAP servers: `{rerddap}` (<https://docs.ropensci.org/rerddap/>). `{TDIML}` leverages `{rerddap}` to download data on surface oceanographic conditions in the St. Lawrence Estuary and Gulf (<https://catalogue.ogsl.ca/dataset/ca-cioos_28435c4a-f309-47d1-905c-c89e27a3d3f9>), hosted on the ERDDAP server of the St. Lawrence Global Observatory (SLGO) (<https://erddap.ogsl.ca/erddap/index.html>).
+All of this is done through plain URLs, so it works with any system that can make HTTP requests, including R. Fortunately, there is already an R package that facilitates interaction with ERDDAP servers: `{rerddap}` (<https://docs.ropensci.org/rerddap/>). `{TDIML}` leverages `{rerddap}` to download data on surface oceanographic conditions in the St. Lawrence Estuary and Gulf (<https://catalogue.ogsl.ca/dataset/ca-cioos_28435c4a-f309-47d1-905c-c89e27a3d3f9>), hosted on the ERDDAP server of the St. Lawrence Global Observatory (SLGO) (<https://erddap.ogsl.ca/erddap/index.html>).
 
 There are two main dataset types:
 
@@ -62,7 +79,7 @@ rerddap::ed_search(
    )
 ```
 
-`{TDIML}` sits on top of `{rerddap}` to easily download specific datasets from SLGO's ERDDAP server.
+`{TDIML}` builds on `{rerddap}` to easily download specific datasets from SLGO's ERDDAP server.
 
 
 
@@ -75,6 +92,65 @@ The rest of the vignette demonstrates how to work with `{TDIML}`; we therefore l
 library(TDIML)
 ```
 
+`{TDIML}` was designed to retrieve most of the data available from the file server and a specific selection of datasets available on SLGO's ERDDAP server. `tdi_datasets()` returns a data frame with the available datasets.
+
+
+```{r}
+tdi_datasets()
+```
+
+
+## Working with the file server
+
+The main function to retrieve files is `tdi_download()`. It takes a variable name and a date.
+
+
+```{r}
+res <- tdi_download("sst", "2026-04-22")
+res
+```
+
+It returns the path to the downloaded file. Here it is a netCDF file that can be opened with `{terra}`:
+
+```{r}
+library(terra)
+ras <- rast(res)
+ras
+```
+
+
+
+It also accepts a range of dates, and lets you select where the files are stored (`dest_dir`).
+
+```{r}
+res_rg <- tdi_download("sst", c("2026-04-01", "2026-04-03"))
+res_rg
+```
+
+Note that if the same request is sent with the same destination directory (`dest_dir`) and with `overwrite = FALSE`, it returns the paths to the files that have already been downloaded.
+
+The time resolution can also be chosen, for instance:
+
+```{r}
+res_mon  <- tdi_download("chl", c("2025-01-01", "2025-03-01"), "monthly")
+```
+
+When available, a statistic other than the mean can also be selected:
+
+```{r}
+tdi_download("sst", 1:3, "climatology", statistic = "sd")
+```
+
+Informative error messages explain why a request fails, for instance:
+
+```{r, error = TRUE}
+tdi_download("wrong", 1:3, "climatology", statistic = "sd")
+tdi_download("sst", 1:3, "climatology", statistic = "wrong")
+```
+
+
+## Working with the ERDDAP server
+
 A little helper function, `tdi_ping()`, checks that the server is up and running:
 
 ```{r}
@@ -82,15 +158,11 @@ tdi_ping()
 ```
 
 
-## Download a dataset
+### Download a dataset
 
-`{TDIML}` was designed to retrieve some---not all---datasets available on SLGO's ERDDAP server. `tdi_datasets()` returns a data frame with the available datasets.
+The function `tdi_fetch()` downloads data via the ERDDAP server.
 
-```{r}
-tdi_datasets()
-```
-
-The `variable` column holds the names that can be passed to `tdi_fetch()`, which uses `dataset_id` along with other arguments to construct a URL to fetch the desired slice of data.
+The `variable` column from `tdi_datasets()` holds the names that can be passed to `tdi_fetch()`, which uses `dataset_id` along with other arguments to construct a URL to fetch the desired slice of data.
 
 For instance: `tdi_fetch("sst", "2026-04-22")` generates the following URL:
 
@@ -103,33 +175,11 @@ sst <- tdi_fetch("sst", "2026-04-22")
 sst |> head()
 ```
 
-For the datasets handled, we can further narrow the request: `latitude` and `longitude` select an area, and two dates select a
+For the datasets handled, the request can be further narrowed: `latitude` and `longitude` select an area, and two dates select a
 period.
 
 
-## Draw maps
-
-`tdi_plot_map()` works with the output of `tdi_fetch()`, for any variable.
-
-```{r}
-tdi_plot_map(sst)
-```
-
-When there are more than one date, each date is drawn as a facet.
-
-```{r, fig.width = 10, fig.height = 3.5}
-estuary <- tdi_fetch(
-  "chl",
-  c("2026-06-01", "2026-06-03"),
-  latitude = c(48, 49.5),
-  longitude = c(-69, -66)
-)
-tdi_plot_map(estuary)
-```
-
-
-
-## Caching
+### Caching
 
 For downloaded datasets, `{TDIML}` relies on the default caching behavior of `{rerddap}`, i.e. using session-specific temporary files:
 
@@ -145,6 +195,38 @@ options(TDIML.info_max_age = 0)    # never reuse cached metadata
 ```
 
 
+## Drawing maps
 
+`tdi_plot_map()` works with the output of `tdi_fetch()`, for any variable.
 
-# Working directly with the file server
+```{r}
+tdi_plot_map(sst)
+```
+
+When there is more than one date, each date is drawn as a facet.
+
+```{r, fig.width = 10, fig.height = 3.5}
+estuary <- tdi_fetch(
+  "chl",
+  c("2026-06-01", "2026-06-03"),
+  latitude = c(48, 49.5),
+  longitude = c(-69, -66)
+)
+tdi_plot_map(estuary)
+```
+
+`tdi_plot_map()` can also draw a file downloaded with `tdi_download()`. A daily
+file is a netCDF file with one layer, named after the variable; once read with
+`{terra}`, it only needs to be converted into a data frame with the columns
+`tdi_plot_map()` expects: `time`, `latitude`, `longitude` and the variable.
+
+```{r}
+ras <- rast(tdi_download("sst", "2026-04-22"))
+sst_file <- as.data.frame(ras, xy = TRUE, na.rm = FALSE)
+names(sst_file)[1:2] <- c("longitude", "latitude")
+sst_file$time <- as.Date(time(ras))
+tdi_plot_map(sst_file)
+```
+
+Note that `na.rm = FALSE` keeps the cells without data (such as land), which
+are drawn in grey.
