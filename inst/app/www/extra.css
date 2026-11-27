@@ -28,6 +28,11 @@
     min-width: 0;
 }
 
+/* Larger tab titles (Map / Plot) in the navbar. */
+.bslib-page-navbar > .navbar .navbar-nav .nav-link {
+    font-size: 1.25rem;
+}
+
 /* ---------- Leaflet ---------- */
 
 /* Controls sit on the map tiles, which stay light in both modes, so they

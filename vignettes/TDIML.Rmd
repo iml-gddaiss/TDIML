@@ -26,7 +26,7 @@ The data are hosted on one of DFO's servers (<https://tdiml.que.digitaloceans.ca
 - sst: Sea surface temperature,
 - wsp: Wind speed.
 
-Note that `par` (light 2FILL) and `moo` (light 2FILL) will be added soon.
+Note that `par` and `moo` will be added soon.
 
 
 
@@ -65,7 +65,7 @@ rerddap::ed_search(
    )
 #> # A tibble: 19 × 2
 #>    title                                                                                                                           dataset_id
-#>    <chr>                                                                                                                           <chr>     
+#>    <chr>                                                                                                                           <chr>
 #>  1 Chlorophyll-a Satellite Data for the Estuary and the Gulf of St. Lawrence: Aqua | Données satellitaires de chlorophylle-a pour… mpoChloro…
 #>  2 Chlorophyll-a Satellite Data for the Estuary and the Gulf of St. Lawrence: CCI | Données satellitaires de chlorophylle-a pour … mpoChloro…
 #>  3 Chlorophyll-a Satellite Data for the Estuary and the Gulf of St. Lawrence: CCI, Monthly Mean | Données satellitaires de chloro… mpoChloro…
@@ -93,7 +93,7 @@ rerddap::ed_search(
    )
 #> # A tibble: 17 × 2
 #>    title                                                                                                                           dataset_id
-#>    <chr>                                                                                                                           <chr>     
+#>    <chr>                                                                                                                           <chr>
 #>  1 Gulf of St. Lawrence and Estuary Dataset (GOSLED): A 20-Year Compilation of Quality-Controlled Biogeochemical Observations (20… dalhousie…
 #>  2 CTD - TReX mission - Estuary and Gulf of St. Lawrence | CTD - mission TReX - Estuaire et golfe du St-Laurent                    uqarIsmer…
 #>  3 Mean Sea Ice Concentration in the Estuary and Gulf of St. Lawrence | Concentration moyenne de glace de mer dans l'estuaire et … ismerMean…
@@ -265,7 +265,7 @@ For downloaded datasets, `{TDIML}` relies on the default caching behavior of `{r
 rerddap::cache_info()
 #> $path
 #> [1] "/tmp/Rtmpr6fLHt/R/rerddap"
-#> 
+#>
 #> $no_files
 #> [1] 2
 ```
