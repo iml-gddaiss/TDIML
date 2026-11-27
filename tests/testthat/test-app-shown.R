@@ -214,4 +214,11 @@ test_that("shown_boxes() gives the boxplot of each map", {
   built <- ggplot2::ggplot_build(p)$data[[1]]
   expect_identical(nrow(built), 2L)
   expect_false(built$fill[1] == built$fill[2])
+
+  # y-axis on a log scale by default for chl (mapped on one), or as asked
+  y_trans <- function(p) {
+    ggplot2::ggplot_build(p)$layout$panel_scales_y[[1]]$trans$name
+  }
+  expect_identical(y_trans(p), "log-10")
+  expect_identical(y_trans(plot_boxes(boxes, shown$spec, log = FALSE)), "identity")
 })

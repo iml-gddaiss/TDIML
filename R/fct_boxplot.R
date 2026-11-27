@@ -50,8 +50,16 @@ shown_boxes <- function(shown, labels = shown$labels) {
 }
 
 # Boxplots of `boxes` (from shown_boxes()), one per label; the box of
-# `highlight` (a label) stands out. `dark` draws for a dark background.
-plot_boxes <- function(boxes, spec, highlight = NULL, dark = FALSE) {
+# `highlight` (a label) stands out. `dark` draws for a dark background. `log`
+# puts the y-axis on a log scale; by default, when the variable is mapped on
+# one. Boxes with a value that is not positive cannot be drawn on a log scale.
+plot_boxes <- function(
+  boxes,
+  spec,
+  highlight = NULL,
+  dark = FALSE,
+  log = identical(spec$trans, "log10")
+) {
   ink <- if (dark) "#edf3f7" else "#07485e"
   boxes$highlight <- boxes$label %in% highlight
   many <- nrow(boxes) > 8
@@ -94,7 +102,7 @@ plot_boxes <- function(boxes, spec, highlight = NULL, dark = FALSE) {
       ),
       plot.background = ggplot2::element_rect(fill = NA, colour = NA)
     )
-  if (identical(spec$trans, "log10")) {
+  if (isTRUE(log)) {
     p <- p + ggplot2::scale_y_log10()
   }
   p

@@ -68,9 +68,15 @@ app_ui <- function(request) {
       nav_panel(
         title = "Plot",
         icon = icon("chart-simple"),
-        # boxplot of the values of the map shown, or of all dates available
-        checkboxInput("plot_all", "Show all available dates", value = FALSE),
         plotOutput("boxplot", height = "100%"),
+        div(
+          class = "d-flex flex-wrap gap-4",
+          # boxplot of the values of the map shown, or of all dates available
+          checkboxInput("plot_all", "Show all available dates", value = FALSE),
+          # y-axis on a log scale; ticked by default for the variables mapped
+          # on a log scale (see the server)
+          checkboxInput("plot_log", "Log scale", value = FALSE)
+        ),
         myhelptxt(
           "Values of the whole map. Whiskers extend to the most extreme value within 1.5 times the height of the box; values beyond are not shown."
         )

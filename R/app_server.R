@@ -153,6 +153,16 @@ app_server <- function(input, output, session) {
     withProgress(shown_boxes(r$data), message = "Reading the data...")
   })
 
+  # "Log scale" follows the scale of the map when the variable shown changes;
+  # the user can then tick or untick it
+  observeEvent(list(r$data$spec$variable, r$data$spec$trans), {
+    updateCheckboxInput(
+      session,
+      "plot_log",
+      value = identical(r$data$spec$trans, "log10")
+    )
+  })
+
   output$boxplot <- renderPlot(
     {
       validate(need(
@@ -166,11 +176,17 @@ app_server <- function(input, output, session) {
         shown_boxes(r$data, input$date_shown)
       }
       validate(need(boxes, "The data shown have no value."))
+      log <- isTRUE(input$plot_log)
+      validate(need(
+        !log || all(boxes$ymin > 0),
+        "A log scale needs positive values only: untick Log scale."
+      ))
       plot_boxes(
         boxes,
         r$data$spec,
         highlight = if (nrow(boxes) > 1) input$date_shown,
-        dark = identical(input$dark_mode, "dark")
+        dark = identical(input$dark_mode, "dark"),
+        log = log
       )
     },
     bg = "transparent"
