@@ -7,16 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
-# Code runs only on the website, so that package checks need no server.
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-  eval = TRUE,#identical(Sys.getenv("IN_PKGDOWN"), "true"),
-  fig.width = 7,
-  fig.height = 5
-)
-```
+
 
 The `{TDIML}` package downloads daily satellite ocean data for the Estuary
 and Gulf of St. Lawrence (see <https://catalogue.ogsl.ca/dataset/ca-cioos_28435c4a-f309-47d1-905c-c89e27a3d3f9?local=fr>). It does so by leveraging either the file server where data are hosted or the St. Lawrence Global Observatory (SLGO) ERDDAP server. This vignette starts by briefly explaining how to call the servers and then walks the user through the main functions of `{TDIML}` to download datasets and draw maps.
@@ -64,19 +55,62 @@ There are two main dataset types:
 
 Here is how to search for datasets using the `{rerddap}` package:
 
-```{r}
+
+``` r
 # grids
 rerddap::ed_search(
      query = "Gulf",
      which = "griddap",
      url   = "https://erddap.ogsl.ca/erddap/"
    )
+#> # A tibble: 19 × 2
+#>    title                                                                                                                           dataset_id
+#>    <chr>                                                                                                                           <chr>     
+#>  1 Chlorophyll-a Satellite Data for the Estuary and the Gulf of St. Lawrence: Aqua | Données satellitaires de chlorophylle-a pour… mpoChloro…
+#>  2 Chlorophyll-a Satellite Data for the Estuary and the Gulf of St. Lawrence: CCI | Données satellitaires de chlorophylle-a pour … mpoChloro…
+#>  3 Chlorophyll-a Satellite Data for the Estuary and the Gulf of St. Lawrence: CCI, Monthly Mean | Données satellitaires de chloro… mpoChloro…
+#>  4 Chlorophyll-a Satellite Data for the Estuary and the Gulf of St. Lawrence: MERIS | Données satellitaires de chlorophylle-a pou… mpoChloro…
+#>  5 Chlorophyll-a Satellite Data for the Estuary and the Gulf of St. Lawrence: SeaWiFS | Données satellitaires de chlorophylle-a p… mpoChloro…
+#>  6 Chlorophyll-a Satellite Data for the Estuary and the Gulf of St. Lawrence: VIIRS | Données satellitaires de chlorophylle-a pou… mpoChloro…
+#>  7 Chlorophyll-a Data Derived From Satellite Images for the Estuary and Gulf of St. Lawrence, Since 1997 | Données de chlorophyll… mpoChloro…
+#>  8 Daily Ocean Variables from Satellite - Chlorophyll a - Estuary and Gulf of St. Lawrence                                         mpoDailyS…
+#>  9 Daily Ocean Variables from Satellite - Wind Speed - Estuary and Gulf of St. Lawrence                                            mpoDailyS…
+#> 10 Daily Ocean Variables from Satellite - Mixed Layer Depth - Estuary and Gulf of St. Lawrence                                     mpoDailyS…
+#> 11 Daily Ocean Variables from Satellite - Sea Ice Concentration - Estuary and Gulf of St. Lawrence                                 mpoDailyS…
+#> 12 Daily Ocean Variables from Satellite - Sea Surface Salinity - Estuary and Gulf of St. Lawrence                                  mpoDailyS…
+#> 13 Daily Ocean Variables from Satellite - Sea Surface Temperature - Estuary and Gulf of St. Lawrence                               mpoDailyS…
+#> 14 Version 03 - Chlorophyll-a and Salinity Data Derived From Satellite Images for the Estuary and Gulf of St. Lawrence Since 1998… mpoChloro…
+#> 15 Average Alexandrium catenella occurrence risk (1-24h)                                                                           mpoAlgues…
+#> 16 Average Alexandrium catenella occurrence risk (25-48h)                                                                          mpoAlgues…
+#> 17 Products of the Regional Deterministic Wave Prediction System | Produits du système régional de prévision déterministe de vague ecccRdwps…
+#> 18 Instantaneous Sea Ice and Ocean Forecast Fields : Sea Water Velocity                                                            ecccCiops…
+#> 19 Products of the High Resolution Deterministic Prediction System | Produits du Système à Haute Résolution de Prévision Détermin… ecccHrdps…
 # tables
 rerddap::ed_search(
      query = "Gulf",
      which = "tabledap",
      url   = "https://erddap.ogsl.ca/erddap/"
    )
+#> # A tibble: 17 × 2
+#>    title                                                                                                                           dataset_id
+#>    <chr>                                                                                                                           <chr>     
+#>  1 Gulf of St. Lawrence and Estuary Dataset (GOSLED): A 20-Year Compilation of Quality-Controlled Biogeochemical Observations (20… dalhousie…
+#>  2 CTD - TReX mission - Estuary and Gulf of St. Lawrence | CTD - mission TReX - Estuaire et golfe du St-Laurent                    uqarIsmer…
+#>  3 Mean Sea Ice Concentration in the Estuary and Gulf of St. Lawrence | Concentration moyenne de glace de mer dans l'estuaire et … ismerMean…
+#>  4 Time Series of Algeal Bloom Predictions in the Estuary and Gulf of Saint-Lawrence | Séries temporelles des prédictions de flor… mpoAlgues…
+#>  5 Analysis of Air Temperatures Related to Sea Ice Formation in the Estuary and Gulf of St. Lawrence | Analyse des températures d… ismerFree…
+#>  6 COR1404 - High-resolution photography of sediment cores collected in the San Jorge Gulf in 2014 | Photographie à haute résolut… uqarIsmer…
+#>  7 COR1404 - Radicarbon dating (14C) analyses of sediment cores collected in the San Jorge Gulf in 2014 | Analyse de datation rad… uqarIsmer…
+#>  8 Groundwater Flow Dynamics in Subarctic Beach Using Radioactive and Stable Isotopes, Gulf of St. Lawrence, Qc                    ismerRivi…
+#>  9 COR1404 - Multi-Sensor Core Logger (MSCL) analyses of sediment cores collected in the San Jorge Gulf in 2014 (split core, XRF)… uqarIsmer…
+#> 10 COR1404 - Multi-Sensor Core Logger (MSCL) analyses of sediment cores collected in the San Jorge Gulf in 2014 (split core, spec… uqarIsmer…
+#> 11 COR1404 - Multi-Sensor Core Logger (MSCL) analyses of sediment cores collected in the San Jorge Gulf in 2014 (whole core) | Ba… uqarIsmer…
+#> 12 Versions Index - Chlorophyll-a and Salinity Data Derived From Satellite Images for the Estuary and Gulf of St. Lawrence Since … mpoChloro…
+#> 13 Biogeochemical Data From the Odyssée Saint Laurent Mission (August 2021) in the Lower Estuary and the Gulf of St. Lawrence | D… uqarOcean…
+#> 14 Biogeochemical Data from the Algae-WISE Project (June and July 2022) in the Coastal Waters of Anticosti Island, Gulf of St. La… uqarBioge…
+#> 15 East Atlantic Coast Aquatic Invasive Species (AIS) Monitoring Program, Temperature Tracking | Programme de suivi des espèces a… mpoEaeTem…
+#> 16 RQM - CTD Data From the Winter Concerted Mssion Aboard the CCGS Amundsen (MOH2019): Odyssée Saint-Laurent 2019 | Données CTD d… rqmMoh201…
+#> 17 RQM - CTD Data From the Winter Concerted Mission Aboard the CCGS Amundsen (MOH2020): Odyssée Saint-Laurent 2020 | Données CTD … rqmMoh202…
 ```
 
 `{TDIML}` builds on `{rerddap}` to easily download specific datasets from SLGO's ERDDAP server.
@@ -88,15 +122,24 @@ rerddap::ed_search(
 
 The rest of the vignette demonstrates how to work with `{TDIML}`; we therefore load it now.
 
-```{r}
+
+``` r
 library(TDIML)
 ```
 
 `{TDIML}` was designed to retrieve most of the data available from the file server and a specific selection of datasets available on SLGO's ERDDAP server. `tdi_datasets()` returns a data frame with the available datasets.
 
 
-```{r}
+
+``` r
 tdi_datasets()
+#>   variable               dataset_id                   long_name  units    trans palette
+#> 1      chl mpoDailySatelliteDataChl Chlorophyll-a concentration mg m-3    log10 viridis
+#> 2      mld mpoDailySatelliteDataMld           Mixed layer depth      m identity cividis
+#> 3      sic mpoDailySatelliteDataSic       Sea ice concentration      % identity    mako
+#> 4      sss mpoDailySatelliteDataSss        Sea surface salinity g kg-1 identity  plasma
+#> 5      sst mpoDailySatelliteDataSst     Sea surface temperature     °C identity inferno
+#> 6      wsp mpoDailySatelliteDataWsp                  Wind speed  m s-1 identity  rocket
 ```
 
 
@@ -105,47 +148,71 @@ tdi_datasets()
 The main function to retrieve files is `tdi_download()`. It takes a variable name and a date.
 
 
-```{r}
+
+``` r
 res <- tdi_download("sst", "2026-04-22")
 res
+#> [1] "/tmp/Rtmpr6fLHt/sst_daily_2026-04-22.nc"
 ```
 
 It returns the path to the downloaded file. Here it is a netCDF file that can be opened with `{terra}`:
 
-```{r}
+
+``` r
 library(terra)
 ras <- rast(res)
 ras
+#> class       : SpatRaster
+#> size        : 644, 1527, 1  (nrow, ncol, nlyr)
+#> dimensions  : lon, lat, time (1527, 644, 1}
+#> resolution  : 0.01041667, 0.01041667  (x, y)
+#> extent      : -71.30208, -55.39583, 45.19792, 51.90625  (xmin, xmax, ymin, ymax)
+#> coord. ref. : lon/lat WGS 84 (CRS84) (OGC:CRS84)
+#> source      : sst_daily_2026-04-22.nc
+#> varname     : sst (sea surface temperature)
+#> name        : sst
+#> unit        : degree celsius
+#> time        : 2026-04-22 00:00:00
 ```
 
 
 
 It also accepts a range of dates, and lets you select where the files are stored (`dest_dir`).
 
-```{r}
+
+``` r
 res_rg <- tdi_download("sst", c("2026-04-01", "2026-04-03"))
 res_rg
+#> [1] "/tmp/Rtmpr6fLHt/sst_daily_2026-04-01.nc" "/tmp/Rtmpr6fLHt/sst_daily_2026-04-02.nc" "/tmp/Rtmpr6fLHt/sst_daily_2026-04-03.nc"
 ```
 
 Note that if the same request is sent with the same destination directory (`dest_dir`) and with `overwrite = FALSE`, it returns the paths to the files that have already been downloaded.
 
 The time resolution can also be chosen, for instance:
 
-```{r}
+
+``` r
 res_mon  <- tdi_download("chl", c("2025-01-01", "2025-03-01"), "monthly")
 ```
 
 When available, a statistic other than the mean can also be selected:
 
-```{r}
+
+``` r
 tdi_download("sst", 1:3, "climatology", statistic = "sd")
 ```
 
 Informative error messages explain why a request fails, for instance:
 
-```{r, error = TRUE}
+
+``` r
 tdi_download("wrong", 1:3, "climatology", statistic = "sd")
+#> Error in `tdi_download()`:
+#> ! Unknown variable: "wrong".
+#> ℹ Available variables: "chl", "mld", "sic", "sss", "sst", and "wsp".
 tdi_download("sst", 1:3, "climatology", statistic = "wrong")
+#> Error in `match.arg()`:
+#> ! 'arg' should be one of "mean", "count", "sd"
 ```
 
 
@@ -153,8 +220,10 @@ tdi_download("sst", 1:3, "climatology", statistic = "wrong")
 
 A little helper function, `tdi_ping()`, checks that the server is up and running:
 
-```{r}
+
+``` r
 tdi_ping()
+#> <https://erddap.ogsl.ca/erddap/> is up.
 ```
 
 
@@ -170,9 +239,17 @@ For instance: `tdi_fetch("sst", "2026-04-22")` generates the following URL:
 
 The HTTP request is then sent, and the response is parsed and returned as a data frame.
 
-```{r}
+
+``` r
 sst <- tdi_fetch("sst", "2026-04-22")
 sst |> head()
+#>         time latitude longitude sst
+#> 1 2026-04-22 51.90104 -71.29688 NaN
+#> 2 2026-04-22 51.90104 -71.28646 NaN
+#> 3 2026-04-22 51.90104 -71.27604 NaN
+#> 4 2026-04-22 51.90104 -71.26562 NaN
+#> 5 2026-04-22 51.90104 -71.25521 NaN
+#> 6 2026-04-22 51.90104 -71.24479 NaN
 ```
 
 For the datasets handled, the request can be further narrowed: `latitude` and `longitude` select an area, and two dates select a
@@ -183,13 +260,20 @@ period.
 
 For downloaded datasets, `{TDIML}` relies on the default caching behavior of `{rerddap}`, i.e. using session-specific temporary files:
 
-```{r}
+
+``` r
 rerddap::cache_info()
+#> $path
+#> [1] "/tmp/Rtmpr6fLHt/R/rerddap"
+#> 
+#> $no_files
+#> [1] 2
 ```
 
 However, `{TDIML}` caches metadata (calls to `rerddap::info()`) for 1 hour. The option `TDIML.info_max_age` adjusts this duration:
 
-```{r}
+
+``` r
 options(TDIML.info_max_age = 600)  # refresh metadata every 10 minutes
 options(TDIML.info_max_age = 0)    # never reuse cached metadata
 ```
@@ -199,13 +283,17 @@ options(TDIML.info_max_age = 0)    # never reuse cached metadata
 
 `tdi_plot_map()` works with the output of `tdi_fetch()`, for any variable.
 
-```{r}
+
+``` r
 tdi_plot_map(sst)
 ```
 
+![plot of chunk map-sst](figure/map-sst-1.png)
+
 When there is more than one date, each date is drawn as a facet.
 
-```{r, fig.width = 10, fig.height = 3.5}
+
+``` r
 estuary <- tdi_fetch(
   "chl",
   c("2026-06-01", "2026-06-03"),
@@ -215,18 +303,23 @@ estuary <- tdi_fetch(
 tdi_plot_map(estuary)
 ```
 
+![plot of chunk map-facets](figure/map-facets-1.png)
+
 `tdi_plot_map()` can also draw a file downloaded with `tdi_download()`. A daily
 file is a netCDF file with one layer, named after the variable; once read with
 `{terra}`, it only needs to be converted into a data frame with the columns
 `tdi_plot_map()` expects: `time`, `latitude`, `longitude` and the variable.
 
-```{r}
+
+``` r
 ras <- rast(tdi_download("sst", "2026-04-22"))
 sst_file <- as.data.frame(ras, xy = TRUE, na.rm = FALSE)
 names(sst_file)[1:2] <- c("longitude", "latitude")
 sst_file$time <- as.Date(time(ras))
 tdi_plot_map(sst_file)
 ```
+
+![plot of chunk map-downloaded-file](figure/map-downloaded-file-1.png)
 
 Note that `na.rm = FALSE` keeps the cells without data (such as land), which
 are drawn in grey.
