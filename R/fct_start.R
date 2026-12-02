@@ -54,6 +54,25 @@ default_bbox <- function() {
   bbox
 }
 
+# Limit of the golem config called `name` (a whole number, 1 or more);
+# `default` when it is not set.
+config_limit <- function(name, default) {
+  value <- get_golem_config(name) %||% default
+  if (
+    !is.numeric(value) ||
+      length(value) != 1 ||
+      is.na(value) ||
+      value < 1 ||
+      value %% 1 != 0
+  ) {
+    stop(
+      glue::glue("`{name}` in golem-config.yml must be a whole number, 1 or more."),
+      call. = FALSE
+    )
+  }
+  as.integer(value)
+}
+
 # Default date of the request, from the golem config (`default_date`).
 default_date <- function() {
   as.Date(get_golem_config("default_date") %||% (Sys.Date() - 1))

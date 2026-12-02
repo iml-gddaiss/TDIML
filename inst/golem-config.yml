@@ -14,6 +14,11 @@ default:
     lat2: 51.901041
   # default date of the request (YYYY-MM-DD)
   default_date: "2026-04-22"
+  # longest ranges of files downloaded from the file server, or read from the
+  # local folder, at once: days of daily files and months of monthly files
+  # (the climatology has no limit: 12 files at most)
+  max_days_files: 31
+  max_months_files: 12
   path_local: "local_files"
   path_local_rel: yes
 

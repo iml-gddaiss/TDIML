@@ -163,11 +163,12 @@ mod_files_server <- function(id, variable, r) {
   })
 }
 
-# Longest periods downloaded at once: days of a date range (file server and
-# ERDDAP server), and months of a month range.
-max_days_files <- function() 31
+# Longest periods downloaded (or read, for local files) at once: days of a
+# date range and months of a month range of files (config `max_days_files`
+# and `max_months_files`), and days of a date range from the ERDDAP server.
+max_days_files <- function() config_limit("max_days_files", 31)
+max_months_files <- function() config_limit("max_months_files", 12)
 max_days_erddap <- function() 7
-max_months_files <- function() 12
 
 # Number of days of a date range, both ends included.
 n_days <- function(range) {
