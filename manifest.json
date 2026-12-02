@@ -4652,10 +4652,10 @@
       "checksum": "6a6c26e1f969208585e53c83e6012218"
     },
     ".github/workflows/R-CMD-check.yaml": {
-      "checksum": "9dc729cf3822b1c615a932e7e0c67c6f"
+      "checksum": "c138443820b289f01cb41d15d5d0d6bf"
     },
     ".Rbuildignore": {
-      "checksum": "5360cfa845b4dd50d4f83c357e8c3521"
+      "checksum": "7e511fc0b73ba810258962cb488c94e6"
     },
     "app.R": {
       "checksum": "d56fe0288c3a3679ef030cd830527834"
@@ -4883,7 +4883,7 @@
       "checksum": "1c9c0d6bf54c521a9993e0b2d23c5d08"
     },
     "docs/pkgdown.yml": {
-      "checksum": "4f27342a9b502b97842197442abdd7d7"
+      "checksum": "b1d0644947d77883946b2c452fadb45e"
     },
     "docs/reference/dfo_datasets.html": {
       "checksum": "48f3119eab770c321c15bf42806bcf48"
@@ -5140,11 +5140,128 @@
     "inst/app/www/static_docs/disclaimer.md": {
       "checksum": "4182e9d999f3309c65f7728351a8f96d"
     },
+    "inst/extdata/demo_data.R": {
+      "checksum": "4d6264cece8ba0cc33b181711e8bca1e"
+    },
     "inst/extdata/dfo_registry.R": {
-      "checksum": "22611054ef77e35c468d9272392747f9"
+      "checksum": "54e8ff9bcf99b210595c16af0afe5471"
     },
     "inst/golem-config.yml": {
-      "checksum": "79a11d5ab9427886dd3d9c49ed9c90e7"
+      "checksum": "02d4f2f8f4a61ed29a8f0693b4e701e6"
+    },
+    "inst/local_files/climatology/chl/chl_climatology_04.tif": {
+      "checksum": "04a9b5262df2294dc93b9244441c26e0"
+    },
+    "inst/local_files/climatology/mld/mld_climatology_04.tif": {
+      "checksum": "4593628dc6ee29f49299d59dd54ffa57"
+    },
+    "inst/local_files/climatology/sic/sic_climatology_04.tif": {
+      "checksum": "0f2284e650c0d27ce51f363da049f168"
+    },
+    "inst/local_files/climatology/sss/sss_climatology_04.tif": {
+      "checksum": "1b08c3b797df987872c4e29ee3297bf8"
+    },
+    "inst/local_files/climatology/sst/sst_climatology_04.tif": {
+      "checksum": "2038afef8ce07421cadabdef79f6d010"
+    },
+    "inst/local_files/climatology/wsp/wsp_climatology_04.tif": {
+      "checksum": "4a8a52012983c925fe0fd35d8ba5c73a"
+    },
+    "inst/local_files/daily/chl/chl_daily_2026-04-02.nc": {
+      "checksum": "f9acf8b851128187b60a2923f1556625"
+    },
+    "inst/local_files/daily/chl/chl_daily_2026-04-03.nc": {
+      "checksum": "a127f65a9ebe2477cd144f012e46b3aa"
+    },
+    "inst/local_files/daily/chl/chl_daily_2026-04-04.nc": {
+      "checksum": "eadef4f43333b88f1682e4aa78dd6e43"
+    },
+    "inst/local_files/daily/mld/mld_daily_2026-04-01.nc": {
+      "checksum": "4f7679a1433a8677a8b6eef7afbadb94"
+    },
+    "inst/local_files/daily/mld/mld_daily_2026-04-02.nc": {
+      "checksum": "8fdf6a04ad138941f54cd03bdbf8c369"
+    },
+    "inst/local_files/daily/mld/mld_daily_2026-04-03.nc": {
+      "checksum": "613742aa8b00a2d8c023449dfd5b2c27"
+    },
+    "inst/local_files/daily/mld/mld_daily_2026-04-04.nc": {
+      "checksum": "357360b34930ab752b25d4dc47cbec09"
+    },
+    "inst/local_files/daily/mld/mld_daily_2026-04-05.nc": {
+      "checksum": "d3b9e62fac3f80d70100cdf79d8609e7"
+    },
+    "inst/local_files/daily/sic/sic_daily_2026-04-01.nc": {
+      "checksum": "0486e0895ff82f82765cf913c658437a"
+    },
+    "inst/local_files/daily/sic/sic_daily_2026-04-02.nc": {
+      "checksum": "558e9a4578a8308dcec2320d46241dc1"
+    },
+    "inst/local_files/daily/sic/sic_daily_2026-04-03.nc": {
+      "checksum": "9fb890cdf2667dca56602e94aa1bb30a"
+    },
+    "inst/local_files/daily/sic/sic_daily_2026-04-04.nc": {
+      "checksum": "1867971a4819af6c1420621305533bcf"
+    },
+    "inst/local_files/daily/sic/sic_daily_2026-04-05.nc": {
+      "checksum": "48964f366bd46ecf3ba13dbf068805b4"
+    },
+    "inst/local_files/daily/sss/sss_daily_2026-04-02.nc": {
+      "checksum": "bd9e98325f4c136d87a8e4742e65011d"
+    },
+    "inst/local_files/daily/sss/sss_daily_2026-04-03.nc": {
+      "checksum": "ad4ff520332ecc5073ee91817d2457ee"
+    },
+    "inst/local_files/daily/sss/sss_daily_2026-04-04.nc": {
+      "checksum": "d4f8a6397c1bab77c3d946cf140a6718"
+    },
+    "inst/local_files/daily/sst/sst_daily_2026-04-01.nc": {
+      "checksum": "9e06317dd6fda85af4449bf6386828f7"
+    },
+    "inst/local_files/daily/sst/sst_daily_2026-04-02.nc": {
+      "checksum": "4412d2b07ad9ac24335d56e8ab8107a3"
+    },
+    "inst/local_files/daily/sst/sst_daily_2026-04-03.nc": {
+      "checksum": "cff648ae6ae3f51eaa75c7499b043614"
+    },
+    "inst/local_files/daily/sst/sst_daily_2026-04-04.nc": {
+      "checksum": "760f226e34b25953abfa2fd1cb36adcd"
+    },
+    "inst/local_files/daily/sst/sst_daily_2026-04-05.nc": {
+      "checksum": "122aff0367d1df8ee03577e4a786307f"
+    },
+    "inst/local_files/daily/wsp/wsp_daily_2026-04-01.nc": {
+      "checksum": "bef5faa4d672e107b17b54d3029a41d9"
+    },
+    "inst/local_files/daily/wsp/wsp_daily_2026-04-02.nc": {
+      "checksum": "b0c71c14bb5914d3c25b497f39f5dfbf"
+    },
+    "inst/local_files/daily/wsp/wsp_daily_2026-04-03.nc": {
+      "checksum": "4635a23f172019e04ddc87a284caf5f8"
+    },
+    "inst/local_files/daily/wsp/wsp_daily_2026-04-04.nc": {
+      "checksum": "03de146925c25724b571e2f0d57fd513"
+    },
+    "inst/local_files/daily/wsp/wsp_daily_2026-04-05.nc": {
+      "checksum": "912d624b03894f77db558e93ef7aac1f"
+    },
+    "inst/local_files/monthly/chl/chl_monthly_2026-04-01.tif": {
+      "checksum": "4f26d1c6fa6ad23d1db343732e2b2c59"
+    },
+    "inst/local_files/monthly/mld/mld_monthly_2026-04-01.tif": {
+      "checksum": "4f82df858b23a7aab05b070d141c116a"
+    },
+    "inst/local_files/monthly/sic/sic_monthly_2026-04-01.tif": {
+      "checksum": "71e193ad9c9a1eaf35a3b190622f90ee"
+    },
+    "inst/local_files/monthly/sss/sss_monthly_2026-04-01.tif": {
+      "checksum": "73afd4cf6633ee083f3c43f86df55ec3"
+    },
+    "inst/local_files/monthly/sst/sst_monthly_2026-04-01.tif": {
+      "checksum": "228d537dc29779d8e4c58bc7cc4593fc"
+    },
+    "inst/local_files/monthly/wsp/wsp_monthly_2026-04-01.tif": {
+      "checksum": "9f2c06742c867059be988029f84bb8d1"
     },
     "LICENSE": {
       "checksum": "3330b7b2da3879cf3602e3039f7de013"
@@ -5165,22 +5282,22 @@
       "checksum": "0eb05135b86b615529c87f8e0f667774"
     },
     "man/tdi_download.Rd": {
-      "checksum": "c201a46ff1139621cd65e1831ef754f0"
+      "checksum": "5b73557e9d6807aea5104f3286826971"
     },
     "man/tdi_fetch.Rd": {
-      "checksum": "7c370456f7fec453b16ddf6f08381e78"
+      "checksum": "0624638f511291cc1921aaec3d09acd5"
     },
     "man/tdi_file_server.Rd": {
-      "checksum": "9aad46fcc0bef7eab03df0df529124fa"
+      "checksum": "832dbd2e4f6f92c0eb549f0e6e0385b9"
     },
     "man/tdi_ping.Rd": {
-      "checksum": "87f69ed0a2aa5b45d86cc55055ff32ea"
+      "checksum": "594773e3eee08b137cefd4496e85bf0f"
     },
     "man/tdi_plot_map.Rd": {
-      "checksum": "1a9876268cbeeb282344952ff66cb904"
+      "checksum": "88b3f184f19768e32d89a592c85d0a0c"
     },
     "man/tdi_server.Rd": {
-      "checksum": "ca66a5d506a03d2c4823f3266a26a2b1"
+      "checksum": "58ce2c6b2f859e4025506f2624307ad3"
     },
     "man/TDIML-package.Rd": {
       "checksum": "e3390810462119f9c20aed6a3e3e3abe"
@@ -5195,10 +5312,10 @@
       "checksum": "d1f2db2c33d377ddefca0efb675cbdce"
     },
     "R/app_server.R": {
-      "checksum": "253e93cb7761240da9c721fe25a070ec"
+      "checksum": "99b12d3c433bc448d32dc2f4fa22bfb3"
     },
     "R/app_ui.R": {
-      "checksum": "14d62fa2bd5859b166be5c314107d79f"
+      "checksum": "ce1fbee0cbce6521dd29c6833187883f"
     },
     "R/datasets.R": {
       "checksum": "5897e8efe0f79caead0698b4cb3784c8"
@@ -5206,38 +5323,35 @@
     "R/fct_boxplot.R": {
       "checksum": "34af34b8945427f9a340dde5d972c9cd"
     },
+    "R/fct_erddap_server.R": {
+      "checksum": "05287ec6a6ba5ddd3167e22adc1afe79"
+    },
+    "R/fct_file_server.R": {
+      "checksum": "4f0e49fe4e1d5925ef65decb9d1834e2"
+    },
     "R/fct_map.R": {
       "checksum": "ca38d60d2448b732403d840564f27755"
     },
+    "R/fct_plot_map.R": {
+      "checksum": "4291ec9c14b1f8474531e4507e7a540f"
+    },
     "R/fct_shown.R": {
-      "checksum": "9cccff4ffcbe7758a0302233ea88cc2e"
+      "checksum": "a50c5495e15edd9abeddfd16e85f61d8"
     },
     "R/fct_start.R": {
-      "checksum": "b6cc89fb7860a0e39a25cf3ee44aed73"
-    },
-    "R/file_server.R": {
-      "checksum": "1ca2a82918e4d4dd8d8f7572954c0da7"
+      "checksum": "53cdc44076ac10f17b65ca30d5ca550d"
     },
     "R/mod_dialog_disclaimers.R": {
       "checksum": "9e80f007a8334f2a9b253d42803e47c6"
     },
     "R/mod_files.R": {
-      "checksum": "41959fafa89e47525963c7c1f1cad282"
+      "checksum": "79d83883b27cdcfd9c063da7190aa433"
     },
     "R/mod_request.R": {
-      "checksum": "e53fe457b60a8789a20f6c3a4667565f"
-    },
-    "R/ping.R": {
-      "checksum": "a096ea713812b3171633a53be634b7a3"
-    },
-    "R/plot_map.R": {
-      "checksum": "4291ec9c14b1f8474531e4507e7a540f"
+      "checksum": "f6a0d621a45092757d4e298a03b684df"
     },
     "R/run_app.R": {
       "checksum": "af4a94b11d8c89b198ac2ada930ddc23"
-    },
-    "R/server.R": {
-      "checksum": "05287ec6a6ba5ddd3167e22adc1afe79"
     },
     "R/TDIML-package.R": {
       "checksum": "f8ce15d9967b2adfbebdc73165c48afe"
@@ -5267,13 +5381,13 @@
       "checksum": "97152acce3fc94a21a7ab65c4ec23086"
     },
     "tests/testthat/test-app-request.R": {
-      "checksum": "b31275e5cf4970df9d32265710c55884"
+      "checksum": "0b6ac8044b8a4cfcd4c00699b496f5a2"
     },
     "tests/testthat/test-app-shown.R": {
-      "checksum": "91d2f6d1e297141f36b3e02f707d9ff6"
+      "checksum": "412963e344f70dc1b7745a243173e2b9"
     },
     "tests/testthat/test-app-start.R": {
-      "checksum": "49fa41ae547801af435be83571bb9aa2"
+      "checksum": "9b65055a97c67aa0da0bc3c648108a18"
     },
     "tests/testthat/test-ftp_server.R": {
       "checksum": "5f9dd6a66b6e5fad77a0a1abf5c1abb7"
@@ -5288,7 +5402,7 @@
       "checksum": "563ef92da10bab1a2db473f0fd78eaaf"
     },
     "tmp/MAIL.md": {
-      "checksum": "305ae1be70860e138062d93893d3e0a1"
+      "checksum": "6bfdae5e9812cc1f5e11b61353afedb3"
     },
     "vignettes/map-downloaded-file-1.png": {
       "checksum": "54299a8e91c37074b04e2f5b75a8430c"
