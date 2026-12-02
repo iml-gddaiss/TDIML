@@ -1,12 +1,15 @@
 Package: TDIML
 Title: Access Satellite Ocean Data for the Gulf of St. Lawrence
-Version: 0.3.1
+Version: 0.3.1.9000
 Authors@R: c(
     person(
         "Kevin", "Cazelles", role = c("aut", "cre"),
         email = "kevin.cazelles@insileco.io"
     ),
-    person("inSileco", role = c("cph", "fnd"))
+    person(
+        "Juien", "Laliberté", role = c("aut"), email = "julienlaliberte@gmail.com"
+    ),
+    person("MPO - Direction des avis, information et soutien scientifiques", role = c("cph", "fnd"))
     )
 Description: Downloads daily surface ocean conditions for the Estuary and Gulf
     of St. Lawrence from the ERDDAP server of the St. Lawrence Global

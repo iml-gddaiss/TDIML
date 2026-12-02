@@ -5,22 +5,24 @@ agree: "I have read and understood this notice."
 
 ### Hello and welcome 👋
 
-This application downloads daily satellite observations of surface ocean
-conditions for the Estuary and Gulf of St. Lawrence (temperature, salinity,
-chlorophyll-a, sea ice, mixed layer depth, and wind speed) and shows them on an
-interactive map. Choose a variable, an area, and a date or a period, then click
-**Get data**.
+This application shows satellite observations of surface ocean conditions for
+the Estuary and Gulf of St. Lawrence (temperature, salinity, chlorophyll-a, sea
+ice, mixed layer depth, and wind speed) on an interactive map and in a plot.
+Choose a server and a variable, then:
+
+- **File server**: daily maps, monthly maps, or climatologies;
+- **ERDDAP server**: daily maps for a date or a period, and optionally an area.
 
 ### A gentle note before you start
 
-The data come from the ERDDAP server of the
-[St. Lawrence Global Observatory (SLGO)](https://ogsl.ca). They are shown as
-published, for **information and exploration purposes only**:
+The ERDDAP data come from the
+[St. Lawrence Global Observatory (SLGO)](https://ogsl.ca). All data are shown
+as published, for **information and exploration purposes only**:
 
 - clouds and ice hide much of the surface, so maps often have gaps;
 - the latest available date differs between variables;
-- the application depends on the SLGO server and may be slow or unavailable
-  when it is.
+- the application depends on these servers and may be slow or unavailable
+  when they are.
 
 Please check important results against the original sources before relying on
 them for decisions. The application is under active development, so features

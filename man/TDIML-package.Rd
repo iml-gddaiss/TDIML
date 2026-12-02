@@ -36,11 +36,12 @@ minutes.
 Authors:
 \itemize{
   \item Kevin Cazelles \email{kevin.cazelles@insileco.io}
+  \item Juien Laliberté \email{julienlaliberte@gmail.com}
 }
 
 Other contributors:
 \itemize{
-  \item inSileco [copyright holder, funder]
+  \item MPO - Direction des avis, information et soutien scientifiques [copyright holder, funder]
 }
 
 }
