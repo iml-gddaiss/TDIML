@@ -20,9 +20,14 @@ app_ui <- function(request) {
       sidebar = sidebar(
         width = 360,
         mod_request_ui("request"),
-        # the next download is added to the data explored, not replacing them
-        checkboxInput("keep_data", "Keep previous data", value = FALSE),
+        # the next download is added to the data explored, not replacing them;
+        # nothing is downloaded from local files
+        conditionalPanel(
+          "input['request-server'] != 'local'",
+          checkboxInput("keep_data", "Keep previous data", value = FALSE)
+        ),
         hr(),
+        h3("File explorer"),
         # which of the data kept are shown, when there are several kinds
         conditionalPanel(
           "output.several_kinds",

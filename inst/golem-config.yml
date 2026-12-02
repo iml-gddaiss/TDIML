@@ -14,9 +14,13 @@ default:
     lat2: 51.901041
   # default date of the request (YYYY-MM-DD)
   default_date: "2026-04-22"
+  path_local: ""
+  path_local_rel: yes
 
 production:
   app_prod: yes
+  path_local: ""
+  path_local_rel: yes
 
 dev:
   golem_wd: !expr golem::pkg_path()

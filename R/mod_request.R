@@ -3,7 +3,8 @@
 #' @description A Shiny module to choose a server and a variable. From the
 #' file server, files are downloaded with `mod_files_ui()`; from the ERDDAP
 #' server, an area and a date or a period are chosen, and the data downloaded
-#' with [tdi_fetch()] and mapped.
+#' with [tdi_fetch()] and mapped. With local files, no dataset is requested:
+#' only the file explorer is shown (reading the files is not done yet).
 #'
 #' @param id,input,output,session Internal parameters for {shiny}.
 #'
@@ -17,14 +18,23 @@ mod_request_ui <- function(id) {
     radioButtons(
       ns("server"),
       "Server",
-      choices = c("File server" = "file", "ERDDAP server" = "erddap"),
+      choices = c(
+        "File server" = "file",
+        "ERDDAP server" = "erddap",
+        "Local files" = "local"
+      ),
       inline = TRUE
     ),
-    selectInput(
-      ns("variable"),
-      "Variable",
-      choices = stats::setNames(reg$variable, reg$long_name),
-      selected = "sst"
+    # local files need no dataset
+    conditionalPanel(
+      "input.server != 'local'",
+      ns = ns,
+      selectInput(
+        ns("variable"),
+        "Variable",
+        choices = stats::setNames(reg$variable, reg$long_name),
+        selected = "sst"
+      )
     ),
     conditionalPanel(
       "input.server == 'file'",
