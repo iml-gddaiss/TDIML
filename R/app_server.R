@@ -36,16 +36,31 @@ app_server <- function(input, output, session) {
   })
 
   # a new download replaces the data kept, or is added to them ("Keep
-  # previous data"); its first date (or month) is shown
+  # previous data"); its first date (or month) is shown. The data of the
+  # local folder (a list of data, see shown_local()) replace the data kept
+  # and the files explored, so that the zip holds only the files read.
   first_label <- NULL
   observeEvent(r$new, {
-    new <- r$new
-    r$explored <- add_explored(r$explored, new)
-    r$datasets <- add_shown(r$datasets, new, keep = isTRUE(input$keep_data))
+    news <- if (is.null(r$new$source)) r$new else list(r$new)
+    new <- news[[1]]
+    keep <- isTRUE(input$keep_data) && new$source != "local"
+    if (new$source == "local") {
+      r$explored <- no_explored()
+    }
+    for (one in news) {
+      r$explored <- add_explored(r$explored, one)
+      r$datasets <- add_shown(r$datasets, one, keep = keep)
+      keep <- TRUE
+    }
     first_label <<- new$labels[1]
     r$current <- shown_key(new)
     # files from the file server cover the whole grid
-    bbox <- if (new$source == "erddap") area() else NULL
+    bbox <- switch(
+      new$source,
+      erddap = area(),
+      local = raster_bbox(new$raster(new$labels[1])),
+      NULL
+    )
     map_proxy() |> fit_bbox(bbox %||% default_bbox())
   })
 

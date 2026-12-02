@@ -97,24 +97,51 @@ file_urls <- function(variable, time, time_resolution, statistic) {
     as.character()
 }
 
+# File names of the file server, {variable}_{product}_{time}: the product of
+# each time resolution and statistic, and the regular expression of what
+# follows it (see file_urls()).
+file_products <- function() {
+  data.frame(
+    product = c(
+      "daily",
+      "monthly",
+      "monthlycount",
+      "climatology",
+      "climatologystandarddeviation"
+    ),
+    time_resolution = c(
+      "daily",
+      "monthly",
+      "monthly",
+      "climatology",
+      "climatology"
+    ),
+    statistic = c("mean", "mean", "count", "mean", "sd"),
+    time = c(
+      "\\d{4}-\\d{2}-\\d{2}\\.nc",
+      "\\d{4}-\\d{2}-01\\.tif",
+      "\\d{4}-\\d{2}-01\\.tif",
+      "(0[1-9]|1[0-2])\\.tif",
+      "(0[1-9]|1[0-2])\\.tif"
+    )
+  )
+}
+
 # Product part of file names: e.g. "monthlycount" for monthly counts.
 file_product <- function(time_resolution, statistic, call = sys.call(-1)) {
-  products <- list(
-    daily = c(mean = "daily"),
-    monthly = c(mean = "monthly", count = "monthlycount"),
-    climatology = c(mean = "climatology", sd = "climatologystandarddeviation")
-  )[[time_resolution]]
-  if (!statistic %in% names(products)) {
+  products <- file_products()
+  products <- products[products$time_resolution == time_resolution, ]
+  if (!statistic %in% products$statistic) {
     cli::cli_abort(
       c(
         "{.arg statistic} {.val {statistic}} is not available for
           {.val {time_resolution}} files.",
-        "i" = "Use one of {.val {names(products)}}."
+        "i" = "Use one of {.val {products$statistic}}."
       ),
       call = call
     )
   }
-  products[[statistic]]
+  products$product[products$statistic == statistic]
 }
 
 # Every day (or first of every month) from one or two dates.

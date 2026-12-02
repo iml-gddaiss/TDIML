@@ -27,7 +27,7 @@ app_ui <- function(request) {
           checkboxInput("keep_data", "Keep previous data", value = FALSE)
         ),
         hr(),
-        h3("File explorer"),
+        h3("Data explorer"),
         # which of the data kept are shown, when there are several kinds
         conditionalPanel(
           "output.several_kinds",

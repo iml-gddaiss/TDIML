@@ -2,7 +2,8 @@
 #'
 #' @description `r$data` holds the data shown on the map, whichever server
 #' they come from: a list with
-#' * `source`: `"erddap"` or `"file"`;
+#' * `source`: `"erddap"`, `"file"`, or `"local"` (files of the local
+#'   folder, see `shown_local()`);
 #' * `kind`: the kind of data, e.g. `"file_monthly_count"` (see
 #'   `kind_label()`); data of the same variable and kind are shown together
 #'   (see `add_shown()`);
@@ -15,7 +16,8 @@
 #'   `path` and `name` (the name given to the user).
 #'
 #' `shown_erddap()` builds it from [tdi_fetch()]; `shown_files()` from the
-#' files of [tdi_download()].
+#' files of [tdi_download()]; `shown_local()` from the files of the local
+#' folder.
 #'
 #' @noRd
 shown_erddap <- function(values, spec) {
@@ -223,4 +225,124 @@ zip_explored <- function(explored, file) {
   file.copy(explored$path, file.path(dir, explored$name))
   zip::zip(file, explored$name, root = dir)
   invisible(file)
+}
+
+# Folder of the local files (config `path_local`): in the app's files (see
+# app_sys()) when `path_local_rel` is yes, else an absolute path. NULL when
+# it is not set or does not exist.
+local_dir <- function(
+  path = get_golem_config("path_local"),
+  relative = get_golem_config("path_local_rel")
+) {
+  if (is.null(path) || !nzchar(path)) {
+    return(NULL)
+  }
+  if (isTRUE(relative)) {
+    path <- app_sys(path)
+  }
+  if (!nzchar(path) || !dir.exists(path)) {
+    return(NULL)
+  }
+  normalizePath(path)
+}
+
+# Files of `dir` (and its subfolders) the app can show: those named as on the
+# file server (see file_products()), e.g. sst_daily_2026-04-22.nc,
+# chl_monthlycount_2026-04-01.tif or sst_climatology_04.tif, of a known
+# variable. A data frame of `path`, `variable`, `time_resolution`,
+# `statistic`, and `date` (the day of a daily file, the first day of the
+# month of a monthly file, NA for the climatology), one row per file; other
+# files are ignored, and there are none without `dir`.
+list_local_files <- function(dir) {
+  products <- file_products()
+  paths <- list.files(dir %||% character(), recursive = TRUE, full.names = TRUE)
+  name <- basename(paths)
+  # row of file_products() each name matches; NA for none
+  i <- rep(NA_integer_, length(name))
+  for (k in seq_len(nrow(products))) {
+    pattern <- paste0(
+      "^[[:alnum:]]+_",
+      products$product[k],
+      "_",
+      products$time[k],
+      "$"
+    )
+    i[grepl(pattern, name)] <- k
+  }
+  variable <- sub("_.*", "", name)
+  keep <- !is.na(i) & variable %in% tdi_datasets()$variable
+  data.frame(
+    path = paths[keep],
+    variable = variable[keep],
+    time_resolution = products$time_resolution[i[keep]],
+    statistic = products$statistic[i[keep]],
+    # what follows the last "_": a date, or a month (climatology) giving NA
+    date = as.Date(sub(".*_", "", name[keep]), "%Y-%m-%d")
+  )
+}
+
+# Default ranges of the local files (see list_local_files()): `days`, the
+# last max_days_files() days up to the last daily file, and `months`, the
+# last max_months_files() months up to the last monthly file; up to
+# default_date() when there are no such files.
+local_ranges <- function(files) {
+  last <- function(resolution) {
+    date <- files$date[files$time_resolution == resolution]
+    if (length(date) == 0) default_date() else max(date)
+  }
+  end_month <- as.Date(format(last("monthly"), "%Y-%m-01"))
+  start_month <- seq(
+    end_month,
+    by = "-1 month",
+    length.out = max_months_files()
+  )
+  list(
+    days = last("daily") - c(max_days_files() - 1, 0),
+    months = c(start_month[max_months_files()], end_month)
+  )
+}
+
+# Local files (see list_local_files()) within the ranges chosen: daily files
+# of `days`, monthly files of `months` (two dates each, both ends included),
+# and all the files of the climatology (12 months at most).
+filter_local_files <- function(files, days, months) {
+  in_range <- function(date, range) {
+    !is.na(date) & date >= range[1] & date <= range[2]
+  }
+  keep <- files$time_resolution == "climatology" |
+    (files$time_resolution == "daily" & in_range(files$date, days)) |
+    (files$time_resolution == "monthly" & in_range(files$date, months))
+  files[keep, ]
+}
+
+# Data shown from local files (see list_local_files()): a list of the data of
+# each variable, time resolution and statistic (see shown_files()), daily
+# data first, then monthly data and the climatology.
+shown_local <- function(files) {
+  resolution <- factor(
+    files$time_resolution,
+    levels = c("daily", "monthly", "climatology")
+  )
+  groups <- split(
+    files,
+    list(files$variable, files$statistic, resolution),
+    drop = TRUE
+  )
+  lapply(unname(groups), function(group) {
+    args <- as.list(group[1, c("variable", "time_resolution", "statistic")])
+    shown <- shown_files(sort(group$path), args)
+    shown$source <- "local"
+    shown
+  })
+}
+
+# Bounding box of a raster (lng1, lat1, lng2, lat2), as fit_bbox() takes it.
+raster_bbox <- function(rst) {
+  e <- as.vector(terra::ext(rst))
+  list(
+    lng1 = e[["xmin"]],
+    lat1 = e[["ymin"]],
+    lng2 = e[["xmax"]],
+    lat2 = e[["ymax"]]
+  )
 }
