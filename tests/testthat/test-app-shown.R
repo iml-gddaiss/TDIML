@@ -220,7 +220,10 @@ test_that("shown_boxes() gives the boxplot of each map", {
     ggplot2::ggplot_build(p)$layout$panel_scales_y[[1]]$trans$name
   }
   expect_identical(y_trans(p), "log-10")
-  expect_identical(y_trans(plot_boxes(boxes, shown$spec, log = FALSE)), "identity")
+  expect_identical(
+    y_trans(plot_boxes(boxes, shown$spec, log = FALSE)),
+    "identity"
+  )
   expect_null(p$labels$caption)
 
   # values not all positive: the y-axis stays linear, and a caption says why
