@@ -4655,25 +4655,37 @@
       "checksum": "9dc729cf3822b1c615a932e7e0c67c6f"
     },
     ".Rbuildignore": {
-      "checksum": "88197189e8516a3216890d6643ef148a"
+      "checksum": "5360cfa845b4dd50d4f83c357e8c3521"
     },
     "app.R": {
-      "checksum": "08c90e1a7ffc90f56f638ae5bf7bac62"
+      "checksum": "d56fe0288c3a3679ef030cd830527834"
+    },
+    "CODE_OF_CONDUCT.md": {
+      "checksum": "c297eeda6572136ff89e873f0e87d449"
+    },
+    "CONTRIBUTING.md": {
+      "checksum": "d6b743f23a6ec040c87f9eabba859172"
     },
     "data/dfo_registry.rda": {
-      "checksum": "6cdf9dda2a3dde7b35b5b1a3405fbf83"
+      "checksum": "058baee2ad864742c468d4e47c703912"
     },
     "DESCRIPTION": {
-      "checksum": "35931253f761d4e0242c97e248caf34d"
-    },
-    "dev/run_dev.R": {
-      "checksum": "8df723af858ea72d6f2b7616246e6605"
+      "checksum": "dc5dcf1e195be98fa35fcc7c6f8bd69c"
     },
     "docs/404.html": {
-      "checksum": "a9ac75cc1ec81aa5ca81010003b49bc9"
+      "checksum": "28bc24de1ea8a22699487d89da7b991e"
     },
     "docs/404.md": {
       "checksum": "e45a199c78bdf40979245f89c264fcb5"
+    },
+    "docs/articles/figure/map-downloaded-file-1.png": {
+      "checksum": "54299a8e91c37074b04e2f5b75a8430c"
+    },
+    "docs/articles/figure/map-facets-1.png": {
+      "checksum": "61e1464440ef98062b216fcb5e7e12d0"
+    },
+    "docs/articles/figure/map-sst-1.png": {
+      "checksum": "54299a8e91c37074b04e2f5b75a8430c"
     },
     "docs/articles/golfwatch_files/figure-html/unnamed-chunk-4-1.png": {
       "checksum": "ea57f191d67539c9b292855d904e9732"
@@ -4703,16 +4715,61 @@
       "checksum": "b31c6f990783747d74210426a95b4979"
     },
     "docs/articles/index.html": {
-      "checksum": "4c157dc12ec59df28f171e77ca40d89b"
+      "checksum": "94b6885c78197f5201adbea8d2218f9d"
     },
     "docs/articles/index.md": {
-      "checksum": "83259b2a7bc77422a5031c548fd14473"
+      "checksum": "93c14165cda62ef49368c6d832d4332d"
+    },
+    "docs/articles/map-downloaded-file-1.png": {
+      "checksum": "54299a8e91c37074b04e2f5b75a8430c"
+    },
+    "docs/articles/map-facets-1.png": {
+      "checksum": "61e1464440ef98062b216fcb5e7e12d0"
+    },
+    "docs/articles/map-sst-1.png": {
+      "checksum": "54299a8e91c37074b04e2f5b75a8430c"
+    },
+    "docs/articles/TDIML_files/figure-html/unnamed-chunk-11-1.png": {
+      "checksum": "5ddcc34ac9f2fc3083022bb356ed9983"
+    },
+    "docs/articles/TDIML_files/figure-html/unnamed-chunk-12-1.png": {
+      "checksum": "5ddcc34ac9f2fc3083022bb356ed9983"
+    },
+    "docs/articles/TDIML_files/figure-html/unnamed-chunk-13-1.png": {
+      "checksum": "c098838806cd69a4611267ecbfe9258b"
+    },
+    "docs/articles/TDIML_files/figure-html/unnamed-chunk-15-1.png": {
+      "checksum": "5ddcc34ac9f2fc3083022bb356ed9983"
+    },
+    "docs/articles/TDIML_files/figure-html/unnamed-chunk-16-1.png": {
+      "checksum": "c098838806cd69a4611267ecbfe9258b"
+    },
+    "docs/articles/TDIML_files/figure-html/unnamed-chunk-17-1.png": {
+      "checksum": "5ddcc34ac9f2fc3083022bb356ed9983"
+    },
+    "docs/articles/TDIML.html": {
+      "checksum": "0a8c3d424009e3bdfa0daa7d0af7e8f7"
+    },
+    "docs/articles/TDIML.md": {
+      "checksum": "df481fc818243ed8f1809ba9caaa1b2c"
     },
     "docs/authors.html": {
-      "checksum": "660f086eaacf1bb77dc632558ba01b5c"
+      "checksum": "f25efa0e571c880697cdd457037ae387"
     },
     "docs/authors.md": {
-      "checksum": "83c7c85de8e57447dd91f52466749f90"
+      "checksum": "0bad12e77c1940a46c1a0073cb2cc3ee"
+    },
+    "docs/CODE_OF_CONDUCT.html": {
+      "checksum": "a0ff779949478de5a119291b58395299"
+    },
+    "docs/CODE_OF_CONDUCT.md": {
+      "checksum": "044ae43192efc6b7df047850175f5f69"
+    },
+    "docs/CONTRIBUTING.html": {
+      "checksum": "1b63e53d2bdf7549e28ad310b39e8aec"
+    },
+    "docs/CONTRIBUTING.md": {
+      "checksum": "4242b187f0800a8ebe6e798c1cd8579b"
     },
     "docs/deps/bootstrap-5.3.8/bootstrap.bundle.min.js": {
       "checksum": "5cc1b73e70520fa84b1846afe0ec8fb6"
@@ -4793,25 +4850,25 @@
       "checksum": "d0c5399929d81f67cd6d7687880498a6"
     },
     "docs/index.html": {
-      "checksum": "bf9458cd6ad7ba58398b6e5df5700a37"
+      "checksum": "96422390fb8a1a7eb919814a449b231d"
     },
     "docs/index.md": {
-      "checksum": "660bf811e79168d1ff7d60ca5d1d0960"
+      "checksum": "3b15d1707ba351fdc5853e9807b878dd"
     },
     "docs/katex-auto.js": {
       "checksum": "b890f6fad8eb9ce3a32eea2239934274"
     },
     "docs/LICENSE-text.html": {
-      "checksum": "cd7cf65fd988bf0ca05f0aee853ef1b4"
+      "checksum": "940fccdac99acd389109f0e970358b83"
     },
     "docs/LICENSE-text.md": {
-      "checksum": "bccc4b2fa3cb312915542aa9344b02a6"
+      "checksum": "c8dba1230c1a311655142803eb802f14"
     },
     "docs/LICENSE.html": {
-      "checksum": "52f2271d9351d405ca577d5f8b513752"
+      "checksum": "2fca9c146cb25aa69d0abeb36d761871"
     },
     "docs/LICENSE.md": {
-      "checksum": "84714c49c8fa87e9672e45f5ee6bdd71"
+      "checksum": "05632602997853ae47e68865ca1955a7"
     },
     "docs/lightswitch.js": {
       "checksum": "fede8a6a6ba71fd2cacb48c55533a081"
@@ -4820,13 +4877,13 @@
       "checksum": "4759f31f8a585e9af173fc579d730265"
     },
     "docs/llms.txt": {
-      "checksum": "431ccf94a33ddf13bfb544637ed0d8ff"
+      "checksum": "1e73aca43ca09880181c07d4045241c4"
     },
     "docs/pkgdown.js": {
       "checksum": "1c9c0d6bf54c521a9993e0b2d23c5d08"
     },
     "docs/pkgdown.yml": {
-      "checksum": "706b497bf24938ed0c5652d40282b9bd"
+      "checksum": "4f27342a9b502b97842197442abdd7d7"
     },
     "docs/reference/dfo_datasets.html": {
       "checksum": "48f3119eab770c321c15bf42806bcf48"
@@ -4835,10 +4892,10 @@
       "checksum": "05f2f27d4e32112aedc9158b05b8de3a"
     },
     "docs/reference/dfo_registry.html": {
-      "checksum": "f20560c2d034a144c69345bc2327b193"
+      "checksum": "62b0f16153dfd35c5530e8650d5229e2"
     },
     "docs/reference/dfo_registry.md": {
-      "checksum": "51b5fbaf34d21eccfede55bc8baf70e6"
+      "checksum": "21a9ced65e6bb270aa010a75e4ca161a"
     },
     "docs/reference/dfo_server.html": {
       "checksum": "0afd30ced8a3493b92c4961fbfe0da04"
@@ -4847,7 +4904,7 @@
       "checksum": "6648f9a011bb4ae95488995195c405c0"
     },
     "docs/reference/fct_start.html": {
-      "checksum": "cca79ab1cea980230d236d199442cfa4"
+      "checksum": "edec3675e82a7780c5935d7f594c2ea8"
     },
     "docs/reference/fct_start.md": {
       "checksum": "c178cadedc42e60d0007614d772966ad"
@@ -4901,10 +4958,10 @@
       "checksum": "96de216dfcc133f7c8f6c594c8f397db"
     },
     "docs/reference/index.html": {
-      "checksum": "291f21e536e46a582bfc856706b361c6"
+      "checksum": "b10fe8f837fe6ab20fefd7c6a927cabb"
     },
     "docs/reference/index.md": {
-      "checksum": "00ad37768af3d11cc70d45f2bc48fb12"
+      "checksum": "5f38c895145af41cfd36dfc993cda641"
     },
     "docs/reference/plot_map.html": {
       "checksum": "99692b83f446074b1bdd4712a9daa1a8"
@@ -4913,16 +4970,70 @@
       "checksum": "9cd0918c2001b573a50ae485b3559344"
     },
     "docs/reference/run_app.html": {
-      "checksum": "cae3cb70b3b9fb3dba2ba42a5e1e68e4"
+      "checksum": "3d5c51b1096f88c879c58e2fb40518a5"
     },
     "docs/reference/run_app.md": {
       "checksum": "979839d771753ff21f724eaa6ef0c040"
     },
+    "docs/reference/tdi_datasets.html": {
+      "checksum": "1e138f0dd81ca7724ad0d52e3cdf6d42"
+    },
+    "docs/reference/tdi_datasets.md": {
+      "checksum": "d1a422f3b78b50dce57400df331cbea2"
+    },
+    "docs/reference/tdi_download.html": {
+      "checksum": "ee3a846fecf8d436fe4a352c71666ea6"
+    },
+    "docs/reference/tdi_download.md": {
+      "checksum": "e27859d113d5adb2c289b6974d49fa79"
+    },
+    "docs/reference/tdi_fetch.html": {
+      "checksum": "5892db4b0b272cf8f65ea988da5cbfdb"
+    },
+    "docs/reference/tdi_fetch.md": {
+      "checksum": "8021cf24d5001d36a4ed502786d86c15"
+    },
+    "docs/reference/tdi_file_server.html": {
+      "checksum": "f37485f4a6174989170021a19e0eae7b"
+    },
+    "docs/reference/tdi_file_server.md": {
+      "checksum": "32cc6c6cf305b0a4fd43ff840789079b"
+    },
+    "docs/reference/tdi_ping.html": {
+      "checksum": "10cedcf775ed1955ebcc622a98fcd05a"
+    },
+    "docs/reference/tdi_ping.md": {
+      "checksum": "579b9fcc35d8f76357c2b4e55b7ae211"
+    },
+    "docs/reference/tdi_plot_map.html": {
+      "checksum": "1a1466e959deb688738b88bc39040113"
+    },
+    "docs/reference/tdi_plot_map.md": {
+      "checksum": "4c21fd5e308aa77e1dd3431e81c4cbb2"
+    },
+    "docs/reference/tdi_server.html": {
+      "checksum": "ee2e55197bc182bd6fc819453ad980d0"
+    },
+    "docs/reference/tdi_server.md": {
+      "checksum": "694d9c292f12d65975ca08c217b12836"
+    },
+    "docs/reference/TDIML-package.html": {
+      "checksum": "97ab06f210c60870146a3c30835e54ef"
+    },
+    "docs/reference/TDIML-package.md": {
+      "checksum": "0f124b82cff2c21ab753c63d5c710310"
+    },
     "docs/search.json": {
-      "checksum": "568158e10dd01d42eb66869f43c8b3ae"
+      "checksum": "c942638bbc82f91ab2d15a3dce576065"
+    },
+    "docs/SECURITY.html": {
+      "checksum": "e674295c5a2931f37ea220f88d38188c"
+    },
+    "docs/SECURITY.md": {
+      "checksum": "cc3a5992b31c7f66b26057e8a82e4a51"
     },
     "docs/sitemap.xml": {
-      "checksum": "f5c62375386d3803d37821de47e04089"
+      "checksum": "ce28947e35aabc0eb462b6e191936029"
     },
     "docs/STRATEGY.html": {
       "checksum": "de32a9d094a9b69ca513d55c562583d8"
@@ -5021,22 +5132,19 @@
       "checksum": "07582903aa82015d43f2fb718708e5f8"
     },
     "inst/app/www/extra.css": {
-      "checksum": "cc03162c134202c730bad0b8374a96de"
+      "checksum": "02c01e2a77e5e59272d95631cf87a8c7"
     },
     "inst/app/www/favicon.svg": {
       "checksum": "dabd9186aed40969f4688ed8b88d2d8e"
     },
     "inst/app/www/static_docs/disclaimer.md": {
-      "checksum": "0be52d897bf24dce52616678136c43f5"
+      "checksum": "4182e9d999f3309c65f7728351a8f96d"
     },
     "inst/extdata/dfo_registry.R": {
-      "checksum": "56e18e29c792b3060d8665516c8147be"
-    },
-    "inst/extdata/ne_land_crop_sf.gpkg": {
-      "checksum": "d681de773d2d19426a453bbbd7d96d1d"
+      "checksum": "22611054ef77e35c468d9272392747f9"
     },
     "inst/golem-config.yml": {
-      "checksum": "affce792564d43ea69f62b4c6cb5c29e"
+      "checksum": "79a11d5ab9427886dd3d9c49ed9c90e7"
     },
     "LICENSE": {
       "checksum": "3330b7b2da3879cf3602e3039f7de013"
@@ -5045,7 +5153,7 @@
       "checksum": "5e650861017cd3f0dc0729cfffbd687c"
     },
     "man/dfo_registry.Rd": {
-      "checksum": "a8a98a5294ad2dffa9fd76bf16c58c28"
+      "checksum": "df9e3703a14279c2cbde44e31853f078"
     },
     "man/fct_start.Rd": {
       "checksum": "1ae4b89e7a5ecee6ffc70a2426467e91"
@@ -5054,10 +5162,16 @@
       "checksum": "9808c599fcd400b40f5e6b801201c59f"
     },
     "man/tdi_datasets.Rd": {
-      "checksum": "5f9d95d7ae8f97aaa06e9e4e3c922052"
+      "checksum": "0eb05135b86b615529c87f8e0f667774"
+    },
+    "man/tdi_download.Rd": {
+      "checksum": "c201a46ff1139621cd65e1831ef754f0"
     },
     "man/tdi_fetch.Rd": {
       "checksum": "7c370456f7fec453b16ddf6f08381e78"
+    },
+    "man/tdi_file_server.Rd": {
+      "checksum": "9aad46fcc0bef7eab03df0df529124fa"
     },
     "man/tdi_ping.Rd": {
       "checksum": "87f69ed0a2aa5b45d86cc55055ff32ea"
@@ -5069,10 +5183,10 @@
       "checksum": "ca66a5d506a03d2c4823f3266a26a2b1"
     },
     "man/TDIML-package.Rd": {
-      "checksum": "e62a65fac038ebc29547c1bf2b6c417f"
+      "checksum": "e3390810462119f9c20aed6a3e3e3abe"
     },
     "NAMESPACE": {
-      "checksum": "76e8537e5dfd87add27df70f0bf3d3a2"
+      "checksum": "2cadf0c64e36d5683fa00de1896710a1"
     },
     "R/_disable_autoload.R": {
       "checksum": "d41d8cd98f00b204e9800998ecf8427e"
@@ -5081,31 +5195,43 @@
       "checksum": "d1f2db2c33d377ddefca0efb675cbdce"
     },
     "R/app_server.R": {
-      "checksum": "fc1b9faf45c5b990a44f3ba3b921257f"
+      "checksum": "253e93cb7761240da9c721fe25a070ec"
     },
     "R/app_ui.R": {
-      "checksum": "311bbf7ba5f7eb880c327404c31119cf"
+      "checksum": "14d62fa2bd5859b166be5c314107d79f"
     },
     "R/datasets.R": {
-      "checksum": "a5c64a02deaf4209237bef540fc7e8b2"
+      "checksum": "5897e8efe0f79caead0698b4cb3784c8"
+    },
+    "R/fct_boxplot.R": {
+      "checksum": "34af34b8945427f9a340dde5d972c9cd"
     },
     "R/fct_map.R": {
-      "checksum": "d0a2f7a98cf4e722542cdbced0524785"
+      "checksum": "ca38d60d2448b732403d840564f27755"
+    },
+    "R/fct_shown.R": {
+      "checksum": "9cccff4ffcbe7758a0302233ea88cc2e"
     },
     "R/fct_start.R": {
       "checksum": "b6cc89fb7860a0e39a25cf3ee44aed73"
     },
+    "R/file_server.R": {
+      "checksum": "1ca2a82918e4d4dd8d8f7572954c0da7"
+    },
     "R/mod_dialog_disclaimers.R": {
       "checksum": "9e80f007a8334f2a9b253d42803e47c6"
     },
+    "R/mod_files.R": {
+      "checksum": "41959fafa89e47525963c7c1f1cad282"
+    },
     "R/mod_request.R": {
-      "checksum": "274a888566e8929f48b0375bc68076f7"
+      "checksum": "e53fe457b60a8789a20f6c3a4667565f"
     },
     "R/ping.R": {
       "checksum": "a096ea713812b3171633a53be634b7a3"
     },
     "R/plot_map.R": {
-      "checksum": "95f224c93cfd6918e952027321b26b5d"
+      "checksum": "4291ec9c14b1f8474531e4507e7a540f"
     },
     "R/run_app.R": {
       "checksum": "af4a94b11d8c89b198ac2ada930ddc23"
@@ -5114,7 +5240,7 @@
       "checksum": "05287ec6a6ba5ddd3167e22adc1afe79"
     },
     "R/TDIML-package.R": {
-      "checksum": "7c7a42ea36385fd9b86006dfd19ac3cb"
+      "checksum": "f8ce15d9967b2adfbebdc73165c48afe"
     },
     "R/utils_brand.R": {
       "checksum": "51cd232f5fe8bfbebf387a79d4963b56"
@@ -5125,32 +5251,59 @@
     "README.md": {
       "checksum": "f3dac4d09b0bc6042e2ef3f200c924de"
     },
+    "SECURITY.md": {
+      "checksum": "1c18ca48c980292870d0fc4400688330"
+    },
     "tests/testthat.R": {
       "checksum": "894d1ee2b12581a33d7046db6071f264"
+    },
+    "tests/testthat/test-app-files.R": {
+      "checksum": "d634bfb44560427dcddf708b3e77703a"
     },
     "tests/testthat/test-app-logging.R": {
       "checksum": "b54dc32347244013fbe14c0966a99d4c"
     },
     "tests/testthat/test-app-map.R": {
-      "checksum": "fa0e66c0c4c8625284a1791e158df88d"
+      "checksum": "97152acce3fc94a21a7ab65c4ec23086"
     },
     "tests/testthat/test-app-request.R": {
-      "checksum": "14aabeae1f1935364cd4cce443384223"
+      "checksum": "b31275e5cf4970df9d32265710c55884"
+    },
+    "tests/testthat/test-app-shown.R": {
+      "checksum": "91d2f6d1e297141f36b3e02f707d9ff6"
     },
     "tests/testthat/test-app-start.R": {
       "checksum": "49fa41ae547801af435be83571bb9aa2"
     },
+    "tests/testthat/test-ftp_server.R": {
+      "checksum": "5f9dd6a66b6e5fad77a0a1abf5c1abb7"
+    },
     "tests/testthat/test-live.R": {
-      "checksum": "4063eb2f89209687620ece0a40333ec1"
+      "checksum": "db43a70046ce601779217254704b6bbf"
     },
     "tests/testthat/test-plot_map.R": {
       "checksum": "cbf92e4acd3c706a6f24f92ecd0a6454"
     },
     "tests/testthat/test-server.R": {
-      "checksum": "818be35a5dd86c1b26a73e4aab5953d8"
+      "checksum": "563ef92da10bab1a2db473f0fd78eaaf"
+    },
+    "tmp/MAIL.md": {
+      "checksum": "305ae1be70860e138062d93893d3e0a1"
+    },
+    "vignettes/map-downloaded-file-1.png": {
+      "checksum": "54299a8e91c37074b04e2f5b75a8430c"
+    },
+    "vignettes/map-facets-1.png": {
+      "checksum": "61e1464440ef98062b216fcb5e7e12d0"
+    },
+    "vignettes/map-sst-1.png": {
+      "checksum": "54299a8e91c37074b04e2f5b75a8430c"
     },
     "vignettes/TDIML.Rmd": {
-      "checksum": "8d8a012c44a8d5afb1a428cd879eb2e5"
+      "checksum": "77db8b8e42bed1b44319d54c4bae540f"
+    },
+    "vignettes/TDIML.Rmd.orig": {
+      "checksum": "4dd7f67fad736376f84d50dafde2580a"
     }
   },
   "users": null
