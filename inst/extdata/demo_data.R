@@ -1,7 +1,7 @@
 pkgload::load_all(export_all = FALSE, helpers = FALSE, attach_testthat = FALSE)
 # downloaded to path0, then cropped and saved to path1 (same file names)
-path0 <- "inst/demo0"
-path1 <- "inst/demo"
+path0 <- "inst/local_files0"
+path1 <- "inst/local_files"
 for (var in dfo_registry$variable) {
   tdi_download(
     var,
