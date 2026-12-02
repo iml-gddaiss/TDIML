@@ -332,6 +332,7 @@ shown_local <- function(files) {
     args <- as.list(group[1, c("variable", "time_resolution", "statistic")])
     shown <- shown_files(sort(group$path), args)
     shown$source <- "local"
+    shown$time_resolution <- args$time_resolution
     shown
   })
 }

@@ -1,7 +1,6 @@
 default:
   golem_name: TDIML
   golem_version: 0.0.0.9000
-  app_prod: no
   # log level threshold (see R/utils_logging.R): DEBUG, INFO, WARN, ERROR
   log_level: INFO
   # default map view (and "Reset view"), and default area of the request, in
@@ -23,7 +22,6 @@ default:
   path_local_rel: yes
 
 production:
-  app_prod: yes
   path_local: "local_files"
   path_local_rel: yes
 

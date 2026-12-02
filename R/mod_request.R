@@ -4,8 +4,8 @@
 #' file server, files are downloaded with `mod_files_ui()`; from the ERDDAP
 #' server, an area and a date or a period are chosen, and the data downloaded
 #' with [tdi_fetch()] and mapped. With local files, no dataset is requested:
-#' the files of the local folder within a date range and a month range are
-#' read (see `local_inputs()`) and explored.
+#' the files of the local folder are read by the app server, within the
+#' ranges of the data explorer (see `local_range_inputs()`).
 #'
 #' @param id,input,output,session Internal parameters for {shiny}.
 #'
@@ -41,11 +41,6 @@ mod_request_ui <- function(id) {
       "input.server == 'file'",
       ns = ns,
       mod_files_ui(ns("files"))
-    ),
-    conditionalPanel(
-      "input.server == 'local'",
-      ns = ns,
-      local_inputs(ns)
     ),
     conditionalPanel(
       "input.server == 'erddap'",
@@ -89,9 +84,10 @@ mod_request_ui <- function(id) {
 
 #' request Server Functions
 #'
-#' @description Sets `r$new` (see `shown_erddap()`, `shown_files()`, and
-#' `shown_local()`). Returns a reactive: the area
-#' requested (lng1, lat1, lng2, lat2), or `NULL` when a coordinate is missing.
+#' @description Sets `r$new` (see `shown_erddap()` and `shown_files()`).
+#' Returns a list of reactives: `area`, the area requested (lng1, lat1, lng2,
+#' lat2), or `NULL` when a coordinate is missing; and `server`, the server
+#' chosen.
 #'
 #' @noRd
 mod_request_server <- function(id, r) {
@@ -101,32 +97,6 @@ mod_request_server <- function(id, r) {
     area <- reactive({
       request_area(input$lon_min, input$lon_max, input$lat_min, input$lat_max)
     })
-
-    # local files: the files of the local folder within the ranges chosen
-    # are read when the option is chosen, and on "Show data" (files added
-    # since are listed)
-    load_local <- function() {
-      days <- input$local_days
-      months <- c(
-        month_date(input$local_start_year, input$local_start_month),
-        month_date(input$local_end_year, input$local_end_month)
-      )
-      problem <- check_local_ranges(days, months)
-      if (!is.null(problem)) {
-        app_log("WARN", "local", "Invalid request: {problem}")
-        showNotification(problem, type = "warning")
-        return(invisible())
-      }
-      shown <- read_local(days, months)
-      if (length(shown) > 0) {
-        r$new <- shown
-      }
-    }
-    observeEvent(input$server, {
-      req(input$server == "local")
-      load_local()
-    })
-    observeEvent(input$local_fetch, load_local())
 
     observeEvent(input$fetch, {
       args <- list(
@@ -157,7 +127,7 @@ mod_request_server <- function(id, r) {
       r$new <- shown
     })
 
-    area
+    list(area = area, server = reactive(input$server))
   })
 }
 
@@ -248,44 +218,45 @@ condition_text <- function(cnd) {
     paste(collapse = " ")
 }
 
-# Inputs of the local files: a date range for the daily files and a month
-# range for the monthly files, at most max_days_files() days and
-# max_months_files() months (as from the file server); by default, the last
+# Ranges of the local files, in the data explorer: a date range when daily
+# files are shown, a month range when monthly files are shown (none for the
+# climatology, 12 files at most); at most max_days_files() days and
+# max_months_files() months, as from the file server. By default, the last
 # ones of the local folder (see local_ranges()).
-local_inputs <- function(ns) {
-  files <- list_local_files(local_dir())
-  ranges <- local_ranges(files)
-  tagList(
-    dateRangeInput(
-      ns("local_days"),
-      "Daily files",
-      start = ranges$days[1],
-      end = ranges$days[2]
+local_range_inputs <- function() {
+  ranges <- local_ranges(list_local_files(local_dir()))
+  shown <- function(resolution) {
+    glue::glue("output.local_resolution == '{resolution}'")
+  }
+  conditionalPanel(
+    paste(shown("daily"), "||", shown("monthly")),
+    conditionalPanel(
+      shown("daily"),
+      dateRangeInput(
+        "local_days",
+        "Date range",
+        start = ranges$days[1],
+        end = ranges$days[2]
+      ),
+      myhelptxt(glue::glue("At most {max_days_files()} days."))
     ),
-    myhelptxt(glue::glue("At most {max_days_files()} days.")),
-    tags$label(class = "control-label", "Monthly files"),
-    year_month_inputs(
-      ns("local_start_year"),
-      ns("local_start_month"),
-      ranges$months[1],
-      prefix = "Start"
+    conditionalPanel(
+      shown("monthly"),
+      year_month_inputs(
+        "local_start_year",
+        "local_start_month",
+        ranges$months[1],
+        prefix = "Start"
+      ),
+      year_month_inputs(
+        "local_end_year",
+        "local_end_month",
+        ranges$months[2],
+        prefix = "End"
+      ),
+      myhelptxt(glue::glue("At most {max_months_files()} months."))
     ),
-    year_month_inputs(
-      ns("local_end_year"),
-      ns("local_end_month"),
-      ranges$months[2],
-      prefix = "End"
-    ),
-    myhelptxt(glue::glue(
-      "At most {max_months_files()} months. All the months of the climatology are read."
-    )),
-    input_task_button(
-      ns("local_fetch"),
-      label = "Show data",
-      icon = icon("eye"),
-      label_busy = "Reading...",
-      type = "primary"
-    )
+    actionButton("local_apply", "Apply range", icon = icon("rotate"))
   )
 }
 
@@ -298,17 +269,23 @@ check_local_ranges <- function(days, months) {
 
 # Data of the files of the local folder within `days` and `months` (see
 # filter_local_files() and shown_local()); an empty list, with a
-# notification, when there are none (or no folder).
+# notification, when there are none (or no folder), or when the ranges leave
+# the daily or monthly files out.
 read_local <- function(days, months) {
   dir <- local_dir()
-  files <- filter_local_files(list_local_files(dir), days, months)
-  if (nrow(files) == 0) {
-    app_log(
-      "WARN",
-      "local",
-      "No local file in {dir %||% 'no folder (see path_local)'} for the ranges chosen"
-    )
-    showNotification("No local file for the ranges chosen.", type = "warning")
+  all <- list_local_files(dir)
+  files <- filter_local_files(all, days, months)
+  # a time resolution left without file could not be shown again to change
+  # its range
+  missing <- setdiff(all$time_resolution, files$time_resolution)
+  if (nrow(all) == 0 || length(missing) > 0) {
+    problem <- if (nrow(all) == 0) {
+      "No local file."
+    } else {
+      glue::glue("No {missing[1]} file in the range chosen.")
+    }
+    app_log("WARN", "local", "{problem} ({dir %||% 'no folder, see path_local'})")
+    showNotification(problem, type = "warning")
     return(list())
   }
   start <- Sys.time()

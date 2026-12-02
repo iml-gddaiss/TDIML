@@ -34,6 +34,8 @@ app_ui <- function(request) {
           selectInput("variable_shown", "Variable", choices = NULL),
           selectInput("resolution_shown", "Time resolution", choices = NULL)
         ),
+        # local files: range of the time resolution shown
+        local_range_inputs(),
         selectInput("date_shown", "Date shown", choices = NULL),
         uiOutput("data_summary"),
         actionButton("reset_view", "Reset view", icon = icon("rotate-left"))

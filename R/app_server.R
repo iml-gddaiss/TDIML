@@ -22,8 +22,41 @@ app_server <- function(input, output, session) {
   # disclaimer
   mod_dialog_disclaimers_server("show_dialog", r)
 
-  # request: sets r$new and returns the area requested
-  area <- mod_request_server("request", r)
+  # request: sets r$new and returns the area requested and the server chosen
+  request <- mod_request_server("request", r)
+  area <- request$area
+
+  # local files: read when the option is chosen, and on "Apply range" (files
+  # added since are listed), within the ranges of the data explorer
+  load_local <- function() {
+    days <- input$local_days
+    months <- c(
+      month_date(input$local_start_year, input$local_start_month),
+      month_date(input$local_end_year, input$local_end_month)
+    )
+    problem <- check_local_ranges(days, months)
+    if (!is.null(problem)) {
+      app_log("WARN", "local", "Invalid request: {problem}")
+      showNotification(problem, type = "warning")
+      return(invisible())
+    }
+    shown <- read_local(days, months)
+    if (length(shown) > 0) {
+      r$new <- shown
+    }
+  }
+  observeEvent(request$server(), {
+    req(request$server() == "local")
+    load_local()
+  })
+  observeEvent(input$local_apply, load_local())
+
+  # time resolution of the local files shown, to show its range ("" for
+  # other data)
+  output$local_resolution <- reactive({
+    if (identical(r$data$source, "local")) r$data$time_resolution else ""
+  })
+  outputOptions(output, "local_resolution", suspendWhenHidden = FALSE)
 
   # map
   output$map <- leaflet::renderLeaflet(base_map())
@@ -38,7 +71,8 @@ app_server <- function(input, output, session) {
   # a new download replaces the data kept, or is added to them ("Keep
   # previous data"); its first date (or month) is shown. The data of the
   # local folder (a list of data, see shown_local()) replace the data kept
-  # and the files explored, so that the zip holds only the files read.
+  # and the files explored, so that the zip holds only the files read; the
+  # data shown stay the same kind when the local files have it (new range).
   first_label <- NULL
   observeEvent(r$new, {
     news <- if (is.null(r$new$source)) r$new else list(r$new)
@@ -51,6 +85,14 @@ app_server <- function(input, output, session) {
       r$explored <- add_explored(r$explored, one)
       r$datasets <- add_shown(r$datasets, one, keep = keep)
       keep <- TRUE
+    }
+    same <- new$source == "local" &&
+      identical(r$data$source, "local") &&
+      isTRUE(r$current %in% names(r$datasets))
+    if (same) {
+      # keeps the date shown when it is still in the range
+      first_label <<- NULL
+      return(invisible())
     }
     first_label <<- new$labels[1]
     r$current <- shown_key(new)
