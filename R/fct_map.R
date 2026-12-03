@@ -1,9 +1,7 @@
 #' Map helpers
 #'
 #' @description `base_map()` creates the map; `add_raster_layer()` draws a
-#' raster on it (see `show_layer()`), `add_data_layer()` one date of the data
-#' returned by [tdi_fetch()], and `add_request_area()` the outline of the area
-#' requested.
+#' raster on it, and `add_request_area()` the outline of the area requested.
 #'
 #' @noRd
 base_map <- function() {
@@ -100,16 +98,6 @@ scaled_palette <- function(values, option = "viridis") {
   )
   attr(pal, "domain") <- domain
   pal
-}
-
-# Draw one date of `data` on a leaflet map (or proxy), with its legend.
-add_data_layer <- function(map, data, spec, date) {
-  add_raster_layer(
-    map,
-    data_to_raster(data, spec$variable, date),
-    data_palette(data, spec$variable, spec$trans, spec$palette),
-    spec
-  )
 }
 
 # Draw a raster of the values of `spec` on a leaflet map (or proxy), with its

@@ -26,8 +26,3 @@ utils::globalVariables(
   c("label", "ymin", "lower", "middle", "upper", "ymax", "highlight")
 )
 
-
-# access to file in extdata
-path_extdata <- function(...) {
-  system.file("extdata", ..., package = "TDIML")
-}
