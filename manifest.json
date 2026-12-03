@@ -4655,7 +4655,7 @@
       "checksum": "c138443820b289f01cb41d15d5d0d6bf"
     },
     ".Rbuildignore": {
-      "checksum": "7e511fc0b73ba810258962cb488c94e6"
+      "checksum": "3b436982344ae67f57471668599a7380"
     },
     "app.R": {
       "checksum": "d56fe0288c3a3679ef030cd830527834"
@@ -5330,7 +5330,7 @@
       "checksum": "4f0e49fe4e1d5925ef65decb9d1834e2"
     },
     "R/fct_map.R": {
-      "checksum": "ca38d60d2448b732403d840564f27755"
+      "checksum": "2b410a74dc91e57b8070769d2ad7af49"
     },
     "R/fct_plot_map.R": {
       "checksum": "4291ec9c14b1f8474531e4507e7a540f"
@@ -5354,7 +5354,7 @@
       "checksum": "af4a94b11d8c89b198ac2ada930ddc23"
     },
     "R/TDIML-package.R": {
-      "checksum": "f8ce15d9967b2adfbebdc73165c48afe"
+      "checksum": "d0ce5ad7b6c5102651557b9b66401067"
     },
     "R/utils_brand.R": {
       "checksum": "51cd232f5fe8bfbebf387a79d4963b56"
@@ -5363,7 +5363,7 @@
       "checksum": "874c7029cd8f53d65b7ce4c64723e39c"
     },
     "README.md": {
-      "checksum": "f3dac4d09b0bc6042e2ef3f200c924de"
+      "checksum": "9267aa6ded42370b46fa3daed3e620a7"
     },
     "SECURITY.md": {
       "checksum": "1c18ca48c980292870d0fc4400688330"
@@ -5378,7 +5378,7 @@
       "checksum": "b54dc32347244013fbe14c0966a99d4c"
     },
     "tests/testthat/test-app-map.R": {
-      "checksum": "97152acce3fc94a21a7ab65c4ec23086"
+      "checksum": "bc63dba3d69019495839a8c3ab525e6d"
     },
     "tests/testthat/test-app-request.R": {
       "checksum": "0b6ac8044b8a4cfcd4c00699b496f5a2"
@@ -5402,7 +5402,7 @@
       "checksum": "563ef92da10bab1a2db473f0fd78eaaf"
     },
     "tmp/MAIL.md": {
-      "checksum": "6bfdae5e9812cc1f5e11b61353afedb3"
+      "checksum": "d83eea6d31ce0ae5b8ddf191c6eb0740"
     },
     "vignettes/map-downloaded-file-1.png": {
       "checksum": "54299a8e91c37074b04e2f5b75a8430c"
