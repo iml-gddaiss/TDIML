@@ -51,3 +51,18 @@ test_that("condition_text() gives cli messages as plain text", {
   )
   expect_identical(condition_text(e), "Unknown variable: \"x\". Try \"sst\".")
 })
+
+test_that("check_local_ranges() applies the limits of the file server", {
+  days <- as.Date(c("2026-04-01", "2026-04-05"))
+  months <- as.Date(c("2026-01-01", "2026-04-01"))
+  expect_null(check_local_ranges(days, months))
+  expect_match(
+    check_local_ranges(as.Date(c("2026-01-01", "2026-03-01")), months),
+    "31 days at most"
+  )
+  expect_match(
+    check_local_ranges(days, as.Date(c("2025-01-01", "2026-04-01"))),
+    "12 months at most"
+  )
+  expect_match(check_local_ranges(rev(days), months), "must come before")
+})

@@ -232,3 +232,119 @@ test_that("shown_boxes() gives the boxplot of each map", {
   expect_identical(y_trans(p0), "identity")
   expect_match(p0$labels$caption, "log scale needs values above zero")
 })
+
+test_that("local_dir() finds the folder of the local files", {
+  dir <- withr::local_tempdir()
+  expect_identical(local_dir(dir, relative = FALSE), normalizePath(dir))
+  expect_null(local_dir("", relative = FALSE))
+  expect_null(local_dir(file.path(dir, "none"), relative = FALSE))
+  expect_null(local_dir("no_such_folder", relative = TRUE))
+  # the default config: a folder of the app's files
+  expect_identical(local_dir(), normalizePath(app_sys("local_files")))
+})
+
+test_that("list_local_files() lists the files the app can show", {
+  dir <- withr::local_tempdir()
+  dir.create(file.path(dir, "sub"))
+  file.create(file.path(
+    dir,
+    c(
+      "sub/sst_daily_2026-04-22.nc",
+      "chl_monthlycount_2026-04-01.tif",
+      "sst_climatologystandarddeviation_12.tif",
+      # unknown variable, wrong time or product, other file
+      "foo_daily_2026-04-22.nc",
+      "sst_daily_04.nc",
+      "sst_monthly_2026-04-15.tif",
+      "sst_weekly_2026-04-01.tif",
+      "notes.txt"
+    )
+  ))
+  files <- list_local_files(dir)
+  expect_identical(
+    basename(files$path),
+    c(
+      "chl_monthlycount_2026-04-01.tif",
+      "sst_climatologystandarddeviation_12.tif",
+      "sst_daily_2026-04-22.nc"
+    )
+  )
+  expect_identical(files$variable, c("chl", "sst", "sst"))
+  expect_identical(files$time_resolution, c("monthly", "climatology", "daily"))
+  expect_identical(files$statistic, c("count", "sd", "mean"))
+  expect_identical(nrow(list_local_files(withr::local_tempdir())), 0L)
+})
+
+test_that("shown_local() shows the local files by variable and kind", {
+  dir <- withr::local_tempdir()
+  fake_files(
+    dir,
+    c(
+      "sst_climatology_04.tif",
+      "chl_monthly_2025-01-01.tif",
+      "chl_monthly_2025-02-01.tif"
+    )
+  )
+  shown <- shown_local(list_local_files(dir))
+  expect_identical(
+    vapply(shown, shown_key, ""),
+    c("chl/file_monthly_mean", "sst/file_climatology_mean")
+  )
+  expect_identical(shown[[1]]$labels, c("2025-01", "2025-02"))
+  expect_identical(shown[[1]]$source, "local")
+  expect_identical(
+    raster_bbox(shown[[2]]$raster("April")),
+    list(lng1 = -63, lat1 = 48, lng2 = -62, lat2 = 49)
+  )
+})
+
+test_that("filter_local_files() keeps the files of the ranges chosen", {
+  dir <- withr::local_tempdir()
+  file.create(file.path(
+    dir,
+    c(
+      "sst_daily_2026-04-01.nc",
+      "sst_daily_2026-04-05.nc",
+      "sst_monthly_2026-01-01.tif",
+      "sst_monthlycount_2026-04-01.tif",
+      "sst_climatology_04.tif"
+    )
+  ))
+  files <- list_local_files(dir)
+  expect_identical(
+    files$date,
+    as.Date(c(NA, "2026-04-01", "2026-04-05", "2026-01-01", "2026-04-01"))
+  )
+  kept <- filter_local_files(
+    files,
+    days = as.Date(c("2026-04-02", "2026-04-05")),
+    months = as.Date(c("2026-03-01", "2026-04-01"))
+  )
+  expect_identical(
+    basename(kept$path),
+    c(
+      "sst_climatology_04.tif",
+      "sst_daily_2026-04-05.nc",
+      "sst_monthlycount_2026-04-01.tif"
+    )
+  )
+})
+
+test_that("local_ranges() gives the last days and months of the local files", {
+  dir <- withr::local_tempdir()
+  days <- format(seq(as.Date("2026-01-01"), by = "day", length.out = 40))
+  months <- format(seq(as.Date("2025-01-01"), by = "month", length.out = 15))
+  file.create(file.path(
+    dir,
+    c(
+      paste0("sst_daily_", days, ".nc"),
+      paste0("sst_monthly_", months, ".tif")
+    )
+  ))
+  ranges <- local_ranges(list_local_files(dir))
+  expect_identical(ranges$days, as.Date(c("2026-01-10", "2026-02-09")))
+  expect_identical(ranges$months, as.Date(c("2025-04-01", "2026-03-01")))
+  # no file: around the default date
+  none <- local_ranges(list_local_files(NULL))
+  expect_identical(none$days[2], default_date())
+})

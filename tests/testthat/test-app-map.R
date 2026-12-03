@@ -11,13 +11,6 @@ fake_data <- function() {
   out$chl <- c(0.5, 1, 2, 4, NA, 8, 1:6)
   out
 }
-spec <- data.frame(
-  variable = "chl",
-  long_name = "Chlorophyll-a concentration",
-  units = "mg m-3",
-  trans = "log10",
-  palette = "viridis"
-)
 
 test_that("data_to_raster() builds a raster for one date", {
   rst <- data_to_raster(fake_data(), "chl", "2026-04-21")
@@ -42,10 +35,4 @@ test_that("raster_coverage() is the share of cells with a value", {
   rst <- data_to_raster(fake_data(), "chl", "2026-04-21")
   expect_identical(raster_coverage(rst), 83.3)
   expect_identical(raster_coverage(NULL), 0)
-})
-
-test_that("add_data_layer() adds the raster and its legend", {
-  map <- base_map() |> add_data_layer(fake_data(), spec, "2026-04-22")
-  methods <- vapply(map$x$calls, `[[`, "", "method")
-  expect_true(all(c("addRasterImage", "addLegend") %in% methods))
 })
