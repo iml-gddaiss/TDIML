@@ -1,6 +1,6 @@
 # TDIML
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/inSileco/TDIML/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/inSileco/TDIML/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/inSileco/TDIML/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/iml-gddaiss/TDIML/actions/workflows/R-CMD-check.yaml)
 [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 <!-- badges: end -->
 
@@ -20,7 +20,7 @@ maps.
 
 ```r
 # install.packages("pak")
-pak::pak("inSileco/TDIML")
+pak::pak("iml-gddaiss/TDIML")
 ```
 
 ## Usage
